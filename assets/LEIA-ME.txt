@@ -1,0 +1,1 @@
+Kit preliminar de recortes da matriz. Os painéis de perfil e comandos ainda contêm elementos estáticos; não são camadas finais limpas. Texturas são amostras, não padrões seamless. CSS de referência, não integrado. Proporção normativa 889:1770. Arena demonstrativa sem IA.

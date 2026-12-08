@@ -1,0 +1,5 @@
+/* Aplicar aos elementos reais da arena após integração. */
+.arena-card, .arena-slot, .arena-deck, .arena-cemetery { aspect-ratio: 889 / 1770; box-sizing: border-box; height: auto; }
+.arena-card img { width: 100%; height: 100%; object-fit: contain; }
+.arena-territory { display: grid; grid-template-columns: 1fr 5fr 1fr; align-items: center; }
+.arena-card-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: .5rem; }
