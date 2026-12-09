@@ -420,4 +420,10 @@ body.fx-viewport main > #forja{height:100%}
 #forja .fx-actions button{white-space:nowrap}
 }
 @media(min-width:761px) and (max-width:999px){body.fx-viewport{height:auto;overflow:auto}body.fx-viewport main,body.fx-viewport main > #forja{overflow:visible}#forja .fx-stage{height:auto;min-height:calc(100dvh - 90px)}#forja .fx-editor{height:auto;grid-template-columns:minmax(0,1fr) minmax(140px,22vw) minmax(0,1fr)}}
+</style><style id="fxAnvilFinishV11">
+#forja .fx-stage::before,#forja .fx-stage::after{content:none;background:none}
+#forja .fx-actions{background:none}
+#forja .fx-stage>.fx-anvil{position:absolute;right:8px;bottom:5px;width:min(19vw,340px);height:auto;max-height:155px;object-fit:contain;object-position:right bottom;transform:none;opacity:1;pointer-events:none;z-index:3}
+@media(min-width:1000px){#forja .fx-stage>.fx-anvil{max-width:calc((100% - min(100% - 48px,1250px))/2 + 48px)}}
+@media(max-width:999px){#forja .fx-stage>.fx-anvil{width:min(16vw,140px);max-height:90px}}
 </style></body></html>
