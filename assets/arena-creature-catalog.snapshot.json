@@ -1,8 +1,7 @@
 {
-  "status": "historical snapshot; refresh before live activation",
-  "source": "tharis-doom-manager/data/balance/library-local-snapshot.json",
-  "sourceBlob": "ca00f43c33dd748efa98c876dfe0718939460541",
-  "sourceSha256": "380818444ff165b52cb4e77034931b853388e32004e6cde5d224d656881a9839",
+  "status": "verified against supplied domestic export",
+  "source": "biblioteca-local.json",
+  "sourceSha256": "2eb68fc2b7adbb0f59a10543e3b6d2d73dd3da84efa7de92c9aa74c7615f0e1a",
   "records": [
     {
       "image": "6ff27b36-69b7-4657-89f5-e7727852eaa0.webp",
