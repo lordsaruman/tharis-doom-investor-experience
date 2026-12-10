@@ -163,3 +163,14 @@ test('lab audio lifecycle and trails',async({page})=>{
  await page.locator('#stop').click();await expect(page.locator('body')).toHaveAttribute('data-audio','closed');await expect(page.locator('.ghost,.spark')).toHaveCount(0);
  await page.locator('#speed').selectOption('2');await page.locator('#play').click();await expect(page.locator('#status')).toHaveText('Concluído.');await expect(page.locator('body')).toHaveAttribute('data-audio','closed');await expect(page.locator('#metrics')).toContainText('Quadros:');
 });
+
+test('lab measured audio context and timing at three speeds',async({page})=>{
+ await page.addInitScript(()=>{const Original=window.AudioContext;window.labContexts=[];window.AudioContext=class extends Original{constructor(...args){super(...args);window.labContexts.push(this)}}});
+ await page.goto('http://127.0.0.1:8765/assets/arena-lab.html');await page.locator('#audio').check();
+ for(const speed of ['.5','1','2']){
+ await page.locator('#speed').selectOption(speed);await page.locator('#play').click();await expect.poll(()=>page.evaluate(()=>window.labContexts.at(-1)?.state)).toBe('running');
+ await expect(page.locator('#status')).toHaveText('Concluído.',{timeout:10000});await expect.poll(()=>page.evaluate(()=>window.labContexts.at(-1)?.state)).toBe('closed');
+ const impact=Number(await page.locator('body').getAttribute('data-impact-ms'));expect(impact).toBeGreaterThan(0);expect(Math.abs(impact-150/Number(speed))).toBeLessThan(150);
+ const metrics=await page.locator('#metrics').innerText();expect(metrics).toContain('FPS médio');console.log('LAB_MEASUREMENT',JSON.stringify({speed,impact,metrics}));
+ }
+});
