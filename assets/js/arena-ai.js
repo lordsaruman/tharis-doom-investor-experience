@@ -100,6 +100,7 @@ function planTurn(s,actor="enemy"){
  // Diversify first actions so equivalent summon slots do not monopolize the beam.
  const candidates=selectCandidates(ranked);
  for(const first of candidates){
+  if(first.type==="endTurn"){if(!best||first.score>best.score)best={first,second:null,score:first.score};continue;}
   const copy=JSON.parse(JSON.stringify(s));applyCandidate(copy,actor,first);
   const p=copy.players[actor];
   const canContinue=p.field.some(u=>u?.ready)|| (p.field.some(u=>!u)&&p.hand.some(c=>c.cost<=p.supplies));
