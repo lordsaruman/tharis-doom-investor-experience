@@ -168,3 +168,7 @@ Approved auxiliary AI and tests integrated into preview only. Main untouched; Ef
 ## Production release and guard-loss checkpoint
 {"production":{"deployment":"dpl_B9tZqWEV2vAu1T5BNAoDnFeUw9uN","commit":"c592889096876cfbf930882d995f875cb4e430b9","domain":"tharis-doom-player-beta.vercel.app","status":"READY","engine":48596093400,"browser":48596093810},"auxiliary":{"failed":48596564951,"implementation":"0b2912cfbcae44b01d60cb3f49988f443d761f5a","tests":"3302df8823d2ce761662c04838ab6fabdbf53965","runs":[{"id":48596990306,"name":"Arena auxiliary engine","status":"in_progress","conclusion":null,"run_number":24,"jobs_url":"https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48596990306/jobs","logs_url":"https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48596990306/logs","workflow_id":448667181}]},"main":"untouched","effekseer":"standby"}
 Production alias verified via Vercel API; deployed browser smoke test pending. Guard-loss heuristic experimental, not released.
+
+## Next-turn risk checkpoint
+{"approvedAuxRun":48596990306,"integrated":"4df97591bf59d21019cb3e4621ff0f8d92ca1c3e","experimental":"b2018e358a58d5c47a8caab6ac4005387736f276","productionHttp":{"root":200,"ai":200,"session":200},"productionBrowser":"pending","promotion":"pending integrated regressions"}
+HTTP smoke passed on permanent domain; interactive browser not yet tested. Main untouched; Effekseer standby.
