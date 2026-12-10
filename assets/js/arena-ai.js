@@ -8,13 +8,23 @@ function predictRisk(s,actor,from,to){
  if(!unit||copy.phase!=="playing")return 0;
  rules.endTurn(copy,actor);
  if(copy.phase!=="playing"||copy.active!==other)return 0;
- // Resolve legal responses on the isolated board, stopping at elimination.
- for(let k=0;k<10;k++){
-  const w=copy.players[other].field[k];
-  if(copy.phase!=="playing"||!copy.players[actor].field[from])break;
-  if(w?.ready&&w.card.attack>0&&rules.canTargetOfficial(copy,other,k,from))rules.attack(copy,other,k,from);
+ // Explore bounded response sequences, including attacks on the rear guard.
+ const seen=new Set();let budget=128;
+ function search(board){
+  if(!board.players[actor].field[from])return true;
+  if(board.phase!=="playing"||budget--<=0)return false;
+  const key=JSON.stringify(board.players);
+  if(seen.has(key))return false;seen.add(key);
+  const targets=from>=5?[from,from-5]:[from];
+  for(const target of targets)for(let k=0;k<10;k++){
+   const w=board.players[other].field[k];
+   if(!w?.ready||w.card.attack<=0||!rules.canTargetOfficial(board,other,k,target))continue;
+   const next=JSON.parse(JSON.stringify(board));rules.attack(next,other,k,target);
+   if(search(next))return true;
+  }
+  return false;
  }
- return copy.players[actor].field[from]?0:1;
+ return search(copy)?1:0;
 }
 function choose(s,actor="enemy"){
  if(s.phase!=="playing"||s.active!==actor)return null;
