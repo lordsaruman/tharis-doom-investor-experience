@@ -475,6 +475,9 @@ const svg=make('svg',{class:'td-art-regions','aria-hidden':'true'}),g=make('g',{
 const regions=[['water','M807 238 L840 231 L832 274 L824 291 L805 291 Z M807 314 L842 307 L832 356 L824 367 L795 366 Z M872 385 L893 382 L882 407 L871 426 L856 428 Z M447 444 L474 444 L483 511 L460 520 Z'],['banner','M996 137 L1044 112 L1058 312 L1040 371 L1016 326 Z M922 269 L942 256 L950 336 L939 361 L928 335 Z']];
 for(const [name,d] of regions){const clip=make('clipPath',{id:'td-home-clip-'+name});clip.append(make('path',{d}));defs.append(clip);const image=make('image',{href:'assets/inicio/inicio-cenario-meredith-v3.png',width:1100,height:619,'clip-path':'url(#td-home-clip-'+name+')',class:'td-art-'+name,style:'filter:brightness(1.3)'});const group=make('g',{'clip-path':'url(#td-home-clip-'+name+')'});image.removeAttribute('clip-path');image.classList.add('td-art-texture');group.append(image);g.append(group)}
 function layout(){const s=getComputedStyle(h),w=h.clientWidth,ht=h.clientHeight;if(!w||!ht)return;const sizes=s.backgroundSize.split(',').at(-1).trim(),pos=s.backgroundPosition.split(',').at(-1).trim().split(/\s+/);const scale=sizes==='cover'?Math.max(w/1100,ht/619):sizes.startsWith('100%')?w/1100:Math.max(w/1100,ht/619);const offset=(v,space)=>v?.endsWith('%')?space*parseFloat(v)/100:v?.endsWith('px')?parseFloat(v):v==='left'||v==='top'?0:v==='right'||v==='bottom'?space:space/2;svg.setAttribute('viewBox','0 0 '+w+' '+ht);g.setAttribute('transform','translate('+offset(pos[0],w-1100*scale)+' '+offset(pos[1],ht-619*scale)+') scale('+scale+')')}
+// Local texture motion: retain original silhouette and avoid moving face or armor.
+for(const [name,d] of [['hair','M192 87 Q151 95 128 155 Q107 190 76 221 L93 238 Q122 216 144 182 Q159 132 199 108 Z M79 241 Q48 267 24 303 Q8 336 33 349 L48 328 Q30 319 55 289 L91 258 Z'],['cape','M96 350 L127 342 Q88 414 0 478 L0 452 Q57 408 96 350 Z M401 439 Q452 535 547 619 L508 619 Q438 548 401 439 Z']]){
+const clip=make('clipPath',{id:'td-home-clip-'+name});clip.append(make('path',{d}));defs.append(clip);const group=make('g',{'clip-path':'url(#td-home-clip-'+name+')'});group.append(make('image',{href:'assets/inicio/inicio-cenario-meredith-v3.png',width:1100,height:619,class:'td-art-'+name+' td-art-texture'}));g.append(group)}
 new ResizeObserver(layout).observe(h);layout();
 })();</script><style id="tdHomePhysicalV4">
 #inicio .td-art-water.td-art-texture{animation:tdWaterFlow 2.6s linear infinite;filter:brightness(1.12)!important}
@@ -482,4 +485,9 @@ new ResizeObserver(layout).observe(h);layout();
 @keyframes tdWaterFlow{0%{transform:translateY(-3px);opacity:0}25%{opacity:.55}75%{opacity:.55}100%{transform:translateY(5px);opacity:0}}
 @keyframes tdBannerSway{0%,100%{transform:translateX(-1px);opacity:.25}50%{transform:translateX(2px);opacity:.55}}
 @media(prefers-reduced-motion:reduce){#inicio .td-art-texture{animation:none!important}}
+</style><style id="tdHomeCharacterV5">
+#inicio .td-art-hair{animation:tdHairTexture 5.4s ease-in-out infinite}
+#inicio .td-art-cape{animation:tdCapeTexture 7.2s ease-in-out infinite}
+@keyframes tdHairTexture{0%,100%{transform:translate(0,0);opacity:0}50%{transform:translate(-1.2px,.7px);opacity:.45}}
+@keyframes tdCapeTexture{0%,100%{transform:translate(0,0);opacity:0}50%{transform:translate(-1.5px,1px);opacity:.4}}
 </style></body></html>
