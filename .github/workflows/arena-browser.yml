@@ -1,7 +1,7 @@
 name: Arena browser regression
 on:
   push:
-    branches: [preview/arena-pve]
+    branches: [preview/arena-pve, preview/arena-functional-next]
     paths:
       - 'assets/**'
       - 'index.html'
