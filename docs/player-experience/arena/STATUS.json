@@ -622,5 +622,21 @@
     "local": "independent execution pending",
     "main": "untouched",
     "effekseer": "standby"
+  },
+  "profileCheckpoint": {
+    "approved": [
+      48605213167,
+      48605232435
+    ],
+    "tests": {
+      "principal": 46,
+      "auxiliary": 51
+    },
+    "chromium": 48605213465,
+    "profiles": "not integrated",
+    "local": "pending",
+    "main": "untouched",
+    "effekseer": "standby",
+    "release": "batch"
   }
 }

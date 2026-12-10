@@ -207,3 +207,6 @@ Full-match tests added on auxiliary branch; promotion awaits Chromium.
 
 ## Full-match approval and asymmetric scenarios
 {"approvedRuns":[48604983667,48604496551],"engineTests":47,"vercel":{"status":402,"retryAfter":86400,"preview":"dpl_TdndzeE4H2UfoHrZbEu5eQNEL9uU"},"asymmetric":"not integrated","local":"independent execution pending","main":"untouched","effekseer":"standby"}
+
+## Asymmetric approval and AI profiles
+{"approved":[48605213167,48605232435],"tests":{"principal":46,"auxiliary":51},"chromium":48605213465,"profiles":"not integrated","local":"pending","main":"untouched","effekseer":"standby","release":"batch"}
