@@ -1,7 +1,7 @@
 {
   "base": "1b473ba42ae673ced60da2a83d7c54b0ef159bd4",
   "branch": "preview/arena-pve",
-  "active": "A08.7",
+  "active": "B00",
   "status": "in_progress",
   "completed": [
     "branch isolation",
@@ -15,12 +15,14 @@
     "A08.2 automated panel regression passed",
     "A08.3 automated regression passed",
     "A08.4 tutorial rematch automated regression passed",
-    "A08.5.2 automated acceptance: engine 48573143039 and Chromium 48573143101 success"
+    "A08.5.2 automated acceptance: engine 48573143039 and Chromium 48573143101 success",
+    "A08 automated acceptance: engine 48574432470 and Chromium 48574432526 success"
   ],
   "pending": [
     "manual audiovisual playtest",
-    "A08 free battle and statistics",
-    "final normative confirmation"
+    "final normative confirmation",
+    "AI movement strategy",
+    "B00 browser validation and audiovisual manual review"
   ],
   "castles": false,
   "creaturesOnly": true,
@@ -30,7 +32,7 @@
   "runtimeChanges": true,
   "structuralChanges": true,
   "controller": "assets/js/arena-controller.js",
-  "lastImplementationCommit": "8e26e3c0fc63e5cf1ed25afa3797509ddf2be748",
+  "lastImplementationCommit": "b4c993d0b2da515fd481cc804dd274a6e5912968",
   "parallelWork": {
     "A01": "integrated; regression passed",
     "A02": "integrated; regression passed",
@@ -39,7 +41,8 @@
     "A05": "summon/attack/pass integrated; movement strategy pending",
     "A06": "approved hybrid victory, 15 rounds, one point per elimination, equal score draw; regression passed",
     "A07": "automated acceptance passed; manual audiovisual review pending",
-    "A08": "Visual statistics dashboard published; consolidated regression pending"
+    "A08": "automated acceptance passed",
+    "B00": "isolated lab published; validation pending"
   },
   "positionalPolicy": "official approved",
   "testRun": {
@@ -96,8 +99,8 @@
     {
       "id": 48574432526,
       "name": "Arena browser regression",
-      "status": "pending",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "success",
       "run_number": 72,
       "jobs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48574432526/jobs",
       "logs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48574432526/logs",
@@ -106,8 +109,8 @@
     {
       "id": 48574432470,
       "name": "Arena PvE tests",
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "success",
       "run_number": 105,
       "jobs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48574432470/jobs",
       "logs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48574432470/logs",
