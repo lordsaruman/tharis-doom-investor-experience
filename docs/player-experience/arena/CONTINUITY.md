@@ -219,3 +219,5 @@ Full-match tests added on auxiliary branch; promotion awaits Chromium.
 
 ## Governança transversal obrigatória
 Consultar `docs/governance/ERROR_PROTOCOL.md` e `docs/governance/ERROR_REGISTRY.json` no início de cada retomada e diante de erros; atualizar registros junto aos commits.
+
+B03 independent combat tests integrated from 9b4d90c after 48619051490 (58/58); also executed against principal engine. No experimental mouse/controller changes included.

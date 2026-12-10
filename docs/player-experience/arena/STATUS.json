@@ -781,5 +781,13 @@
     "offensive": "integrated pending combined regression",
     "defensive": "original retained",
     "selector": "pending"
+  },
+  "b03Independent": {
+    "approvedAuxRun": 48619051490,
+    "tests": 58,
+    "scope": "combat event order, mutual lethal, identities, atomic repeated attack rejection",
+    "mouse": "pending",
+    "main": "untouched",
+    "effekseer": "standby"
   }
 }
