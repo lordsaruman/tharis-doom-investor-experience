@@ -1,0 +1,53 @@
+name: Import cinematic layers
+on:
+  push:
+    branches: ['preview/abertura-cinematografica']
+    paths: ['.github/workflows/cinema-import.yml','assets/inicio/cinema/Tharis-Camadas-Cinematograficas.zip']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - run: |
+          python - <<'PY'
+          import zipfile, pathlib, json
+          from PIL import Image
+          root=pathlib.Path('assets/inicio/cinema')
+          dest=root/'layers'
+          dest.mkdir(exist_ok=True)
+          expected=['bandeira-direita','bandeira-esquerda','bandeira-distante','cabelo-mechas','dragao','cenario-sem-elementos']+['cachoeira-%02d'%i for i in range(1,6)]
+          with zipfile.ZipFile(root/'Tharis-Camadas-Cinematograficas.zip') as z:
+              assert z.testzip() is None
+              names={pathlib.PurePosixPath(n).name:n for n in z.namelist() if not n.endswith('/')}
+              report={}
+              for stem in expected:
+                  name=stem+'.png'
+                  p=dest/name
+                  p.write_bytes(z.read(names[name]))
+                  with Image.open(p) as im:
+                      im.load()
+                      assert im.format=='PNG'
+                      alpha=im.convert('RGBA').getchannel('A').getextrema()
+                      if stem!='cenario-sem-elementos': assert alpha[0]==0 and alpha[1]>0, name
+                      report[name]={'size':im.size,'alpha':alpha}
+              for name,n in names.items():
+                  if name.endswith(('.json','.txt','.md')): (dest/name).write_bytes(z.read(n))
+              (dest/'validation.json').write_text(json.dumps(report,indent=2))
+              print(json.dumps(report,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: validated-cinema-layers
+          path: assets/inicio/cinema/layers/
+      - run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add assets/inicio/cinema/layers
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Import validated cinematic layers"
+          git pull --rebase origin preview/abertura-cinematografica
+          git push origin HEAD:preview/abertura-cinematografica
