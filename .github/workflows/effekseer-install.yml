@@ -1,0 +1,51 @@
+name: Install native Effekseer
+on:
+  push:
+    branches: [preview/arena-pve]
+    paths: ['.github/workflows/effekseer-install.yml']
+permissions:
+  contents: write
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: preview/arena-pve
+      - name: Download and verify official archive
+        run: |
+          set -eu
+          base=https://github.com/effekseer/Effekseer/releases/download/1808
+          mkdir -p /tmp/effekseer
+          cd /tmp/effekseer
+          curl -fsSL --retry 3 "$base/EffekseerForWebGL1.80.8.zip" -o EffekseerForWebGL1.80.8.zip
+          curl -fsSL --retry 3 "$base/SHA256SUMS" -o SHA256SUMS
+          grep 'EffekseerForWebGL1.80.8.zip$' SHA256SUMS > verified.sum
+          sha256sum -c verified.sum
+          unzip -q EffekseerForWebGL1.80.8.zip -d extracted
+          find extracted -type f | sort
+      - name: Install complete distribution and verify files
+        run: |
+          set -eu
+          dest=assets/effekseer/vendor
+          mkdir -p "$dest"
+          cp -R /tmp/effekseer/extracted/. "$dest/"
+          cp /tmp/effekseer/verified.sum "$dest/SHA256SUMS"
+          find "$dest" -iname '*.wasm' | grep .
+          find "$dest" -iname '*.js' | grep .
+          find "$dest" -iname '*license*' | grep .
+          python3 - <<'PY'
+          import pathlib,json
+          root=pathlib.Path('assets/effekseer')
+          files=list((root/'vendor').rglob('*'))
+          data={k:[p.relative_to(root).as_posix() for p in files if p.is_file() and p.suffix.lower() in exts] for k,exts in [('effects',{'.efk','.efkefc'}),('wasm',{'.wasm'}),('scripts',{'.js'}),('examples',{'.html'})]}
+          (root/'inventory.json').write_text(json.dumps(data,indent=2))
+          print(json.dumps(data,indent=2))
+          PY
+      - name: Commit verified distribution
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/effekseer
+          git diff --cached --quiet || git commit -m 'vendor: install verified Effekseer WebGL 1.80.8'
+          git push origin HEAD:preview/arena-pve
