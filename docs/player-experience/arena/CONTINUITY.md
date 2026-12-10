@@ -199,3 +199,7 @@ Do not trigger production deployments until quota clears; group approved changes
 ## Reposition and benchmark checkpoint
 {"browser":48600542664,"browserConclusion":null,"optimization":48600676793,"optimizationConclusion":null,"benchmarkAndReposition":"219adf9d9d3b7c853bf2345524a2a03333b92a4a","runs":[{"id":48600844740,"name":"Arena auxiliary engine","status":"queued","conclusion":null,"run_number":45,"jobs_url":"https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48600844740/jobs","logs_url":"https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48600844740/logs","workflow_id":448667181}],"release":"batched; no Vercel request","main":"untouched","effekseer":"standby"}
 Timing diagnostic not a performance guarantee. Keep principal unchanged until browser concludes.
+
+## Action opportunity cost checkpoint
+{"chromium":48600542664,"chromiumSteps":"success; job status in_progress","approvedOptimization":48600676793,"integrated":"0f111ffae790bd96c387b9d94d92def4069da3b0","benchmark":48600844740,"benchmarkStatus":"queued","actionCost":"67a78313b3641d7a883298f4bf935d9074524b5c","release":"batch; no production deployment","main":"untouched","effekseer":"standby"}
+Benchmark measurement pending; new cost weights experimental.
