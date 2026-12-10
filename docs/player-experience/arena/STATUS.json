@@ -33,7 +33,7 @@
     "A04": "attack, retaliation, persistent damage, destruction and graveyard implemented; explicit target policy required; tests authored not executed",
     "A05": "deterministic summon/attack/pass AI implemented; movement strategy and execution tests pending",
     "A06": "elimination and round limit implemented; one point per destroyed opposing creature and equal score draw provisional; tests authored not executed",
-    "A07": "historical domestic snapshot recovered; 19 approved creatures matched by UUID.webp; refresh required before live activation"
+    "A07": "user supplied domestic export verified; 19 matching approved creatures unchanged; catalog refreshed; live DOM integration next"
   },
   "positionalPolicy": "official approved",
   "testRun": {
