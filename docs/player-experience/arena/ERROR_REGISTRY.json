@@ -67,17 +67,21 @@
       "symptom": "Reopen retains filled slot; Chromium 48609744453",
       "cause": "Hypothesis: queued close event invalidates generation during asynchronous catalog fetch",
       "solution": "Guard stale close during pending opening; clear guard when modal opens",
-      "status": "pending-validation",
-      "recurrences": 1
+      "status": "mitigated",
+      "recurrences": 1,
+      "evidence": "48612141633 clean reopen passed; cause not independently reproduced"
     },
     {
       "id": "ERR-007",
       "category": "Arena/test",
       "symptom": "Player swap fixture loses front creature before swap",
-      "cause": "Observed empty slot; hypothesis: unrestricted enemy combat destroys fixture unit",
-      "solution": "Use expensive enemy deck in swap-only fixture, retaining real session and rules",
+      "cause": "Not established. Missing front unit despite enemy cost restriction; investigate selection and dispatch before readiness.",
+      "solution": "Instrument real session dispatch, round, supplies, field and graveyard; assert card selection and successful summon immediately; keyboard activation avoids overlapping hand pointer geometry.",
       "status": "pending-validation",
-      "recurrences": 1
+      "recurrences": 2,
+      "attempts": [
+        "Enemy cost 10 fixture: failed again in 48612141633"
+      ]
     }
   ]
 }

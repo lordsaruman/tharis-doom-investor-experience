@@ -263,3 +263,5 @@ Consultar `docs/governance/ERROR_PROTOCOL.md` e `docs/governance/ERROR_REGISTRY.
 Chromium 48609744453: 18 passed, 2 failed. ERR-006/007 candidate fixes; pending grouped regression. No integration yet.
 
 48-match comparative benchmark: defensive 5 wins/7 losses unchanged, deaths 204→203, moves 7→8, swaps 2→3; 12 balanced traces identical. Engine 48612141475 success. Browser in_progress null.
+
+48612141633: 19/20; reopen passed, swap failed despite enemy cost restriction. Instrument actual session dispatch and assert summon immediately; pending CI.
