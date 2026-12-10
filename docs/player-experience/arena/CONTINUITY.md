@@ -227,3 +227,7 @@ Performance regression observed; no release until reviewed. Local clone blocked 
 ## Paired benchmark and portable runner
 {"approved":[48602839970,48602840105,48602902951],"meanMs":{"principal":37.3065,"auxiliary":28.607},"approvedSource":"123c320900744ad3bbd13fd1251bd635b2736942","experimental":"4c486fd9dc200dc6966801c26862bfe26a465c4a","localRunner":"scripts/arena-local-regression.cjs; not executed locally","pairedBenchmark":"pending","release":"batch","main":"untouched","effekseer":"standby"}
 Run node scripts/arena-local-regression.cjs from a complete checkout. Local execution not verified.
+
+## Mutable board cloning and paired benchmark
+{"approved":[48603766743,48603696868],"chromium":[{"status":"in_progress","conclusion":null}],"pairedMs":{"ranking":7.481,"planning":36.747},"experimental":"6711a5d1f787cfb7cef252827f2eda9cf0a3fe05","runs":[{"id":48604148266,"name":"Arena auxiliary engine","status":"in_progress","conclusion":null,"run_number":69,"jobs_url":"https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48604148266/jobs","logs_url":"https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48604148266/logs","workflow_id":448667181}],"local":"Node v22.16.0 verified; connector file reads succeeded; local test execution not completed","release":"batch","main":"untouched","effekseer":"standby"}
+Await regression and comparative benchmark before integrating clone optimization. Portable runner now invoked by auxiliary CI.
