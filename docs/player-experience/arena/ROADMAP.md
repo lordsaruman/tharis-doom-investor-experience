@@ -19,3 +19,6 @@ Nenhuma regressão visual; ações inválidas não alteram estado; animações n
 - B00.1: página isolada, reprodução, cancelamento, velocidade, movimento reduzido e medição de duração.
 - B00.2: testes específicos, comparação com efeitos reais, áudio e diagnóstico de desempenho.
 - B00.3: homologação do laboratório antes de B01.
+
+## B01 — Ambiente
+B00 homologado automaticamente. B01.1 auditoria estática concluída (ENVIRONMENT.md); B01.2 profundidade, B01.3 iluminação, B01.4 partículas, B01.5 integração, B01.6 qualidade, B01.7 homologação.
