@@ -1,7 +1,7 @@
 {
   "base": "1b473ba42ae673ced60da2a83d7c54b0ef159bd4",
   "branch": "preview/arena-pve",
-  "active": "A07.8",
+  "active": "A07.9",
   "status": "in_progress",
   "completed": [
     "branch isolation",
@@ -33,7 +33,7 @@
     "A04": "attack, retaliation, persistent damage, destruction and graveyard implemented; explicit target policy required; tests authored not executed",
     "A05": "deterministic summon/attack/pass AI implemented; movement strategy and execution tests pending",
     "A06": "elimination and round limit implemented; one point per destroyed opposing creature and equal score draw provisional; tests authored not executed",
-    "A07": "Full browser match passed; combat test failed because no legal target at round 3; test waits through enemy round 3 for shadows expiry; summon cancellation test added; rerun pending"
+    "A07": "3/4 browser tests passed; combat FX and cleanup assertions passed before stale target locator timeout; fixed slot locator and combat cancellation test published; rerun pending"
   },
   "positionalPolicy": "official approved",
   "testRun": {
@@ -42,9 +42,9 @@
     "conclusion": "success"
   },
   "browserRun": {
-    "id": 48568761127,
+    "id": 48569173388,
     "conclusion": "failure",
-    "passed": 2,
+    "passed": 3,
     "failed": 1
   }
 }
