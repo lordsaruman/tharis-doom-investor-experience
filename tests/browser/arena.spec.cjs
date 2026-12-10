@@ -147,3 +147,11 @@ test('history cross-tab writes and portal filters',async({page,context})=>{
  await page.locator('#tdHistoryMode').selectOption('free');await expect(page.locator('#tdHistoryList details')).toHaveCount(1);await page.locator('#tdHistoryList summary').click();await expect(page.locator('#tdHistoryList table')).toBeVisible();
  await page.locator('#tdHistoryOutcome').selectOption('draw');await expect(page.locator('#tdHistoryList details')).toHaveCount(0);await expect(page.locator('#tdArenaHistory [role=status]')).toHaveText('Nenhuma partida encontrada.');
 });
+
+test('audiovisual lab replay, cancel, reduced motion and diagnostics',async({page})=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('http://127.0.0.1:8765/assets/arena-lab.html');
+ await page.locator('#speed').selectOption('2');await page.locator('#play').click();await expect(page.locator('.ghost')).toHaveCount(1);await page.locator('#stop').click();await expect(page.locator('.ghost,.spark')).toHaveCount(0);await expect(page.locator('#source')).toBeVisible();await expect(page.locator('#status')).toHaveText('Cancelado.');
+ await page.locator('#play').click();await expect(page.locator('#status')).toHaveText('Concluído.');await expect(page.locator('#metrics')).toContainText('FPS médio');await expect(page.locator('.ghost,.spark')).toHaveCount(0);
+ for(const effect of ['summon','draw']){await page.locator('#effect').selectOption(effect);await page.locator('#play').click();await expect(page.locator('#status')).toHaveText('Concluído.')}
+ await page.locator('#reduced').check();await page.locator('#play').click();await expect(page.locator('#status')).toHaveText('Concluído sem movimento.');await expect(page.locator('.ghost,.spark')).toHaveCount(0);expect(errors).toEqual([]);
+});
