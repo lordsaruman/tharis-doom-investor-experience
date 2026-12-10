@@ -47,7 +47,7 @@ function repositionGain(s,actor,type,from,to){
  return before-exposure(copy,actor);
 }
 function actionCost(unit){return unit?.ready?Math.min(2,Math.max(0,unit.card.attack)*.25):0;}
-const profiles=Object.freeze({balanced:Object.freeze({attack:1,summon:1,move:1,swap:1,endTurn:1}),offensive:Object.freeze({attack:1.4,summon:1.1,move:.8,swap:.8,endTurn:1}),defensive:Object.freeze({attack:.8,summon:1,move:1.6,swap:1.6,endTurn:1})});
+const profiles=Object.freeze({balanced:Object.freeze({attack:1,summon:1,move:1,swap:1,endTurn:1}),offensive:Object.freeze({attack:1.6,summon:1.1,move:.7,swap:.7,endTurn:1}),defensive:Object.freeze({attack:.8,summon:1,move:1.6,swap:1.6,endTurn:1})});
 function rankActions(s,actor="enemy",profile="balanced"){
  if(!Object.hasOwn(profiles,profile))throw new RangeError("unknown AI profile");
  if(s.phase!=="playing"||s.active!==actor)return [];
