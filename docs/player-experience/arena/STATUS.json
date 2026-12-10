@@ -33,7 +33,7 @@
     "A04": "attack, retaliation, persistent damage, destruction and graveyard implemented; explicit target policy required; tests authored not executed",
     "A05": "deterministic summon/attack/pass AI implemented; movement strategy and execution tests pending",
     "A06": "elimination and round limit implemented; one point per destroyed opposing creature and equal score draw provisional; tests authored not executed",
-    "A07": "session bridge created and loaded before legacy controller; no DOM commands wired; regression CI pending"
+    "A07": "strict catalog adapter loaded; verified published creature stats unavailable in inspected PE catalog; DOM integration blocked; CI pending"
   },
   "positionalPolicy": "official approved",
   "testRun": {
