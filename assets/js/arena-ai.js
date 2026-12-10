@@ -30,6 +30,17 @@ function predictRisk(s,actor,from,to){
  }
  return search(copy)?1:0;
 }
+function exposure(s,actor){
+ const other=actor==="enemy"?"player":"enemy",p=s.players[actor],q=s.players[other];
+ const damage=q.field.reduce((sum,w)=>sum+(w?Math.max(0,w.card.attack):0),0);
+ return p.field.reduce((sum,w,k)=>sum+(w&&rules.canTargetOfficial(s,other,0,k)&&damage>=w.life?1+w.card.attack*.25:0),0);
+}
+function repositionGain(s,actor,type,from,to){
+ const copy=JSON.parse(JSON.stringify(s));
+ const before=exposure(copy,actor);
+ rules[type](copy,actor,from,to);
+ return before-exposure(copy,actor);
+}
 function choose(s,actor="enemy"){
  if(s.phase!=="playing"||s.active!==actor)return null;
  const p=s.players[actor],q=s.players[actor==="enemy"?"player":"enemy"],options=[];
@@ -62,13 +73,13 @@ function choose(s,actor="enemy"){
  for(let j=0;j<5;j++){const rear=p.field[j+5];if(p.field[j]||!rear||rear===u||rear.shadows||rear.life>=u.life||i===j+5)continue;
  if(i<5&&p.field[i+5])continue;
  if(!q.field.some(v=>v&&v.card.attack>=rear.life))continue;
- options.push({type:"move",from:i,to:j,score:1});}}
+ options.push({type:"move",from:i,to:j,score:1+Math.max(0,repositionGain(s,actor,"move",i,j))});}}
  // Swap a threatened front unit with a healthier rear ally, only when both can act.
  for(let j=0;j<5;j++){const a=p.field[j],b=p.field[j+5];if(!a?.ready||!b?.ready||a.shadows||b.shadows)continue;
  const threats=q.field.filter(v=>v&&v.card.attack>=a.life&&v.card.attack<b.life);
- if(threats.length&&b.life>a.life)options.push({type:"swap",from:j,to:j+5,score:1+Math.min(3,threats.length)});}
+ if(threats.length&&b.life>a.life)options.push({type:"swap",from:j,to:j+5,score:1+Math.min(3,threats.length)+Math.max(0,repositionGain(s,actor,"swap",j,j+5))});}
  options.sort((a,b)=>b.score-a.score);return options[0]||{type:"endTurn"};
 }
 function step(s,actor="enemy"){const a=choose(s,actor);if(!a)return [];switch(a.type){case "attack":return rules.attack(s,actor,a.from,a.to);case "swap":return rules.swap(s,actor,a.from,a.to);case "move":return rules.move(s,actor,a.from,a.to);case "summon":return rules.summon(s,actor,a.handIndex,a.slot);default:return rules.endTurn(s,actor);}}
-const api=Object.freeze({choose,step,predictRisk});if(typeof module==="object"&&module.exports)module.exports=api;else root.TharisArenaAI=api;
+const api=Object.freeze({choose,step,predictRisk,repositionGain});if(typeof module==="object"&&module.exports)module.exports=api;else root.TharisArenaAI=api;
 })(typeof globalThis!=="undefined"?globalThis:this);
