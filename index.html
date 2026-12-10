@@ -545,4 +545,16 @@ new MutationObserver(()=>{if(h.hidden)stop()}).observe(h,{attributes:true,attrib
 #inicio .td-dragon-layer{visibility:hidden}
 #inicio .td-home-sun,#inicio .td-cinema-layer,#inicio .ambient{filter:none!important;backdrop-filter:none!important}
 #inicio .center{animation:none!important}
-</style></body></html>
+</style><style id="tdHomeOrganicV13">
+#inicio .td-organic-flow{animation:tdOrganicFlow 1.6s linear infinite}
+@keyframes tdOrganicFlow{to{stroke-dashoffset:-24}}
+#inicio .td-organic-banner{animation:tdOrganicWind 3.7s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}
+@keyframes tdOrganicWind{0%,100%{transform:skewX(-2deg)}50%{transform:skewX(3deg)}}
+#inicio[hidden] .td-organic-flow,#inicio[hidden] .td-organic-banner,#inicio.td-home-paused .td-organic-flow,#inicio.td-home-paused .td-organic-banner{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){#inicio .td-organic-flow,#inicio .td-organic-banner{animation:none}}
+</style><script id="tdHomeOrganicV13Script">(()=>{
+const svg=document.querySelector('#inicio .td-art-regions'),g=svg?.querySelector(':scope > g');if(!g)return;
+const ns='http://www.w3.org/2000/svg',make=(tag,a)=>{const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(a))e.setAttribute(k,v);return e};
+const flow=make('g',{class:'td-organic-water'});
+for(const [d,phase] of [['M819 243 Q817 257 815 270',0],['M826 244 Q824 257 821 272',-.5],['M819 319 Q817 335 813 348',-.8],['M828 319 Q826 335 822 349',-.2]]){const p=make('path',{d,fill:'none',stroke:'#d7e5e6','stroke-width':'.65','stroke-opacity':'.48','stroke-dasharray':'4 8','stroke-linecap':'round',class:'td-organic-flow'});p.style.animationDelay=phase+'s';flow.append(p)}g.append(flow);
+})();</script></body></html>
