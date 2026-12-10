@@ -117,3 +117,5 @@ B01.2 accepted: Chromium 48577289144 12/12, engine 48577288744 success. Lab FPS 
 
 ## B01.4
 B01.3 engine 48578091426 18/18; Chromium 48578091476 still running at inspection; consolidated suite retains lighting test. Added 18 fixed CSS particles (6 embers, 8 dust, 4 arcane), 2px, opacity peaks .48/.24/.4, transform and opacity only, no timers, pointer-transparent and aria-hidden, disabled on close and reduced motion. Runtime 360fd7ef5bf787c48f838a98bce182b154c4f6d3; test e8bb5200558a14a32dd40f6dc699e232edcce67e checks counts, computed opacity, motion preference, pass and close. New CI pending; previous run may be canceled by concurrency. Visual review and full arena performance measurement remain pending. Main and engine untouched.
+
+B01.3 final browser result 48578091476: success. B01.4 engine 48578595936 success; browser 48578595889 in progress. Await consolidated browser acceptance before marking B01.4 complete.
