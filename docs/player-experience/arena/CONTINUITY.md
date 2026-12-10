@@ -283,3 +283,7 @@ Commit 0a6be372c653f4a7d5cb7c29aeede708231b9d6c adds zero attack, denied target 
 
 ## B03 combat identity checkpoint
 Previous engine 48663438189 passed; browser 48663438244 in progress at inspection. Attack declaration includes sourceInstanceId and targetInstanceId (7b00637b); dedicated test ecd68e2f. New grouped CI pending. Main untouched; Effekseer standby.
+
+## B03 interaction checkpoint
+{"implementation":"106e58400845347e81ab7af76266a3990c4828ec","tests":"eb56bf5f049c4e3c493eb8bf1a52e8d45d3116e7","validation":"pending; static smoke checks only, dedicated browser behavior tests required","main":"untouched","effekseer":"standby"}
+Selection cancellation, legal reposition highlights and unavailable swap feedback implemented. Visual acceptance pending.
