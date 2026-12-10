@@ -10,5 +10,6 @@ for(const name of names)test('native effect '+name,async({page})=>{
  await page.evaluate(()=>{for(const [id,v] of Object.entries({scale:'2',speed:'1.5',color:'#ff8844',x:'1',y:'1',rotation:'30'})){const el=document.getElementById(id);el.value=v;el.dispatchEvent(new Event('input'))}});
  await page.waitForTimeout(2200);
  const metrics=await page.locator('#metrics').innerText();console.log('EFFEKSEER',name,metrics);expect(metrics).toMatch(/FPS [0-9.]+ \| p95 [0-9.]+ ms/);
+ await page.evaluate(()=>{window.__effekseerProbe={changed:0}});await expect.poll(()=>page.evaluate(()=>window.__effekseerProbe.changed),{timeout:10000}).toBeGreaterThan(10);await page.evaluate(()=>{delete window.__effekseerProbe});
  await page.locator('#stop').click();await expect(page.locator('#status')).toHaveAttribute('data-state','ready');expect(errors).toEqual([]);
 });
