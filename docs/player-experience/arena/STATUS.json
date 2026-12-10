@@ -416,5 +416,15 @@
     },
     "productionBrowser": "pending",
     "promotion": "pending integrated regressions"
+  },
+  "simulationCheckpoint": {
+    "engine": 48597313258,
+    "browser": 48597314052,
+    "browserStatus": "in_progress",
+    "browserConclusion": null,
+    "simulation": "87d4131937620ece0afa34875fd3936915e41a26",
+    "tests": "536f31691ef51828781d612538495115e7d80653",
+    "runs": [],
+    "productionInteractive": "pending"
   }
 }
