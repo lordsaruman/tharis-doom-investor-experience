@@ -49,3 +49,6 @@ Controller commits c45ca825e025552259b87b15d1552f1f2d21a0fb and 7cacaae9b3622140
 
 ## A07.4 stabilization
 Controller commit 335d95743a278018145deac67686d33e9aed4ea1 restores 620ms automatic draw flights for both sides, registers summon flight for cancellation, improves insufficient supplies/protected target feedback, inspection and demo labels. Full-match test commit b10ede708314a4fb486619769d4f1766ef122671 simulates 100 seeded matches with 40-card decks from verified catalog and checks conservation, life, hand/supply limits, scores and 15-round cap. CI pending at checkpoint; browser validation remains required. Mirrored deck and player-first live policy still provisional. No art changes.
+
+## A07.5
+100 full-match simulations passed CI run 48567194915 job 149225098353. Added Playwright Chromium smoke test and separate browser workflow, first run 48567842719 pending. Keyboard enemy targeting and preview feedback improved. PLAYTEST.md documents isolated local preview. No public deployment or browser approval yet. Next inspect browser CI logs and correct failures before visual approval.
