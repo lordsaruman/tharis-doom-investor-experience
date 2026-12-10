@@ -4,14 +4,14 @@ on:
     branches: [preview/arena-pve]
 jobs:
   chromium:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: npm install --no-save --package-lock=false @playwright/test@1.51.1
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install chromium
       - run: |
           python3 -m http.server 8765 > /tmp/arena-http.log 2>&1 &
           npx playwright test tests/browser/arena.spec.cjs --timeout=90000 --reporter=line
