@@ -47,7 +47,7 @@
     "A02": "integrated; regression passed",
     "A03": "summon, movement and swap integrated; regression passed",
     "A04": "official targeting and combat integrated; regression passed",
-    "A05": "summon/attack/pass integrated; movement strategy pending",
+    "A05": "summon/attack/pass integrated; defensive movement implemented, CI pending",
     "A06": "approved hybrid victory, 15 rounds, one point per elimination, equal score draw; regression passed",
     "A07": "automated acceptance passed; manual audiovisual review pending",
     "A08": "automated acceptance passed",
@@ -254,6 +254,8 @@
     "mode": "functional-first",
     "resumeFrom": "B02.2",
     "next": "Review functional gaps, AI movement strategy, full portal gameplay and regression; defer advanced visual work",
-    "preserveRoadmap": true
+    "preserveRoadmap": true,
+    "lastFunctionalCommit": "186eca4db8fb6717cae7ff11e045dbc09627f0ac",
+    "testCommit": "c7434b7612a7e934d9c838fd6feff372a8a99313"
   }
 }
