@@ -25,3 +25,6 @@ Static vignette (24% edge opacity), subtle board inset shadow and warm central g
 
 ## B01.3
 B01.2 accepted: Chromium 48577289144 12/12, engine 48577288744 success. Lab FPS 59.8/59.6/59.3 at .5/1/2x; impact 309.3/153.8/77.3ms. B01.3 adds two pointer-transparent pseudo-elements on existing effects layer, warm and arcane gradients, opacity-only animation 5.7s/4.8s, open-dialog gating and reduced-motion override. Existing flames/gem and artwork unchanged. Test commit 9c92c75938d84ae8ba6e257ed1a5df0c6da0640d verifies computed animations, pointer transparency, reduced motion, pass and close. CI pending; visual review and actual arena GPU/frame measurements pending. Main untouched.
+
+## B01.4
+B01.3 engine 48578091426 18/18; Chromium 48578091476 still running at inspection; consolidated suite retains lighting test. Added 18 fixed CSS particles (6 embers, 8 dust, 4 arcane), 2px, opacity peaks .48/.24/.4, transform and opacity only, no timers, pointer-transparent and aria-hidden, disabled on close and reduced motion. Runtime 360fd7ef5bf787c48f838a98bce182b154c4f6d3; test e8bb5200558a14a32dd40f6dc699e232edcce67e checks counts, computed opacity, motion preference, pass and close. New CI pending; previous run may be canceled by concurrency. Visual review and full arena performance measurement remain pending. Main and engine untouched.
