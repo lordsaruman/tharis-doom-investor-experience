@@ -1,7 +1,7 @@
 {
   "base": "1b473ba42ae673ced60da2a83d7c54b0ef159bd4",
   "branch": "preview/arena-pve",
-  "active": "B00",
+  "active": "B00.2",
   "status": "in_progress",
   "completed": [
     "branch isolation",
@@ -16,7 +16,8 @@
     "A08.3 automated regression passed",
     "A08.4 tutorial rematch automated regression passed",
     "A08.5.2 automated acceptance: engine 48573143039 and Chromium 48573143101 success",
-    "A08 automated acceptance: engine 48574432470 and Chromium 48574432526 success"
+    "A08 automated acceptance: engine 48574432470 and Chromium 48574432526 success",
+    "B00.1 accumulated regression passed: 48575055368 / 48575055337"
   ],
   "pending": [
     "manual audiovisual playtest",
@@ -32,7 +33,7 @@
   "runtimeChanges": true,
   "structuralChanges": true,
   "controller": "assets/js/arena-controller.js",
-  "lastImplementationCommit": "b4c993d0b2da515fd481cc804dd274a6e5912968",
+  "lastImplementationCommit": "3555f7f3ded10441a67ebbc3ad425bb802412100",
   "parallelWork": {
     "A01": "integrated; regression passed",
     "A02": "integrated; regression passed",
@@ -42,7 +43,7 @@
     "A06": "approved hybrid victory, 15 rounds, one point per elimination, equal score draw; regression passed",
     "A07": "automated acceptance passed; manual audiovisual review pending",
     "A08": "automated acceptance passed",
-    "B00": "isolated lab published; validation pending"
+    "B00": "production-derived sound and impact, frame diagnostics and dedicated browser test published; CI pending"
   },
   "positionalPolicy": "official approved",
   "testRun": {
@@ -114,6 +115,28 @@
       "run_number": 105,
       "jobs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48574432470/jobs",
       "logs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48574432470/logs",
+      "workflow_id": 448477542
+    }
+  ],
+  "labRuns": [
+    {
+      "id": 48575529935,
+      "name": "Arena browser regression",
+      "status": "pending",
+      "conclusion": null,
+      "run_number": 75,
+      "jobs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48575529935/jobs",
+      "logs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48575529935/logs",
+      "workflow_id": 448503075
+    },
+    {
+      "id": 48575529803,
+      "name": "Arena PvE tests",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 108,
+      "jobs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48575529803/jobs",
+      "logs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48575529803/logs",
       "workflow_id": 448477542
     }
   ]
