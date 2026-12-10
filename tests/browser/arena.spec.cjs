@@ -24,7 +24,7 @@ test('combat animation, persistent damage and clean reopen',async({page})=>{
  const idle=()=>expect(dialog).toHaveAttribute('data-busy','false',{timeout:60000});
  await open();await idle();
  await page.locator('#tdPassFlag').click();await idle();
- await page.locator('#tdBattleHand button').first().click();await own.first().click();await idle();
+ await page.locator('#tdBattleHand button').first().click();await own.first().click();await expect(dialog.locator('.td-b01-response[data-kind="summon"]')).toBeAttached();await idle();
  await page.locator('#tdPassFlag').click();await idle();
  await expect(own.first()).toHaveAttribute('data-ready','true');
  await expect(dialog.locator('[aria-label="Campo adversário"] [data-targetable="true"]')).toHaveCount(0);
@@ -40,7 +40,8 @@ test('combat animation, persistent damage and clean reopen',async({page})=>{
  const before=Number(await fixed.getAttribute('data-life'));
  await target.click();
  await expect(dialog.locator('.td-combat-fx').first()).toBeAttached({timeout:5000});
- await idle();await expect(dialog.locator('.td-arena-flight')).toHaveCount(0);
+ await expect(dialog.locator('.td-b01-response[data-kind="impact"]')).toBeAttached();await expect(dialog.locator('.td-b01-response')).toHaveCSS('pointer-events','none');
+ await idle();await expect(dialog.locator('.td-arena-flight')).toHaveCount(0);await expect(dialog.locator('.td-b01-response')).toHaveCount(0);
  const after=await fixed.getAttribute('data-life');expect(after===''||Number(after)<before).toBeTruthy();
  await page.locator('#tdBattleExit').click();await expect(dialog).not.toBeVisible();
  await open();await idle();await expect(dialog.locator('[aria-label="Seu campo"] [data-filled="true"]')).toHaveCount(0);
