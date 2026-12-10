@@ -62,3 +62,6 @@ Runs 48610217002 e 48610478605 todos jobs success. Beta atualizada artefato 1643
 
 ## Atualização 14
 c73c3faaebed9f577dff8b13ea787cb25f038533 separa benchmark sem vídeo; aafff4fbf4be39ada1813ad294616d6a61ccc252 executa ambos. 489b9fb2f8f8b07946213ee6d07a353db02c7f09 remove filtros animados caros, sujeito a revisão visual. Vercel projeto tharis-doom-player-beta existente compartilhado com Arena, último deploy cancelado e SSO ativo; não alterar produção nem proteção. Métricas, áudio por escuta, execução independente e publicação online ainda pendentes.
+
+## Atualização 15
+Pages independente lordsaruman/tharis-doom-cinema-beta, workflow f7a675cf7fcb2f8d5a17f4d5dddcf62421fa5f96, run 48613389917 segunda tentativa todos passos success. URL https://lordsaruman.github.io/tharis-doom-cinema-beta/#inicio; acesso HTTP externo não confirmado (ferramenta indisponível). Publicação fixa 489b9fb2f8f8b07946213ee6d07a353db02c7f09. Run 48612022189 todos jobs success; artefato 16436702460 recuperado e JSONs lidos: sem vídeo desktop mediana 16.7ms p95 33.4ms nav 237.8ms; mobile 16.7/16.8/194.8; reduced 16.7/16.8/182.9; overflow false todos. Desktop com vídeo mediana 33.4ms p95 50.1ms. Próximo: validação visual pelo usuário, reduzir p95 desktop, revisar recortes e áudio. Nenhuma alteração na main original.
