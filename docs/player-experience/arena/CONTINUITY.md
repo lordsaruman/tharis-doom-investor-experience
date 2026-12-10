@@ -134,3 +134,6 @@ Confirmed browser 48582542358 cancelled and 48582802667 pending without jobs via
 
 ## Beta 1 online
 Vercel project tharis-doom-player-beta (prj_t25scTttxKTF7BPzmOJfcEo3b81v), deployment dpl_AjqgAqaKfq7TgXZysBwP5AJsVuAp READY, source preview/arena-pve at 60c6f10cb6720173ad588856f2dbed8d7306d991. Verified domain https://tharis-doom-player-beta.vercel.app; authenticated HTTP 200 for index, catalog and controller, graphics selector and ambientResponse present. Git integration requested with build ignore for all other branches; automatic push deployment not yet independently verified. Default Vercel authentication retained. Main untouched. Browser gameplay and B01 acceptance remain pending.
+
+## Functional-first priority — user decision
+Effekseer integration on standby; preserve all assets, tests and measurements in STATUS.json. Resume only after functional Arena stabilization and explicit authorization. Original active checkpoint B02.2 retained. Prioritize unresolved gameplay, AI movement, portal-to-match flow, normative confirmation and functional regressions. Defer complex visual polish; preserve existing animations. No roadmap renumbering or main merge.
