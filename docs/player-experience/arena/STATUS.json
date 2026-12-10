@@ -1,7 +1,7 @@
 {
   "base": "1b473ba42ae673ced60da2a83d7c54b0ef159bd4",
   "branch": "preview/arena-pve",
-  "active": "B01.7",
+  "active": "B02.2",
   "status": "in_progress",
   "completed": [
     "branch isolation",
@@ -22,7 +22,9 @@
     "B01.1 static environment audit",
     "B01.2 automated acceptance: Chromium 48577289144 12/12; engine 48577288744 success",
     "B01.3 automated acceptance: Chromium 48578091476 success; engine 48578091426 18/18",
-    "B01.4/B01.5 consolidated acceptance: Chromium 48579025574 14/14, engine 48579025910 success"
+    "B01.4/B01.5 consolidated acceptance: Chromium 48579025574 14/14, engine 48579025910 success",
+    "B01.7 automated acceptance: Chromium 48582802667 16/16; engine 48582802830 18/18; six measurements ~60 FPS, max gap 16.8ms",
+    "B02.1 audit of live draw/summon/combat and paint"
   ],
   "pending": [
     "manual audiovisual playtest",
@@ -39,7 +41,7 @@
   "runtimeChanges": true,
   "structuralChanges": true,
   "controller": "assets/js/arena-controller.js",
-  "lastImplementationCommit": "1fedb250e36daeae8b4a623af8f305d7403ae552",
+  "lastImplementationCommit": "4e5f88d9c1247d24c5223d3ff4c5df637d158952",
   "parallelWork": {
     "A01": "integrated; regression passed",
     "A02": "integrated; regression passed",
@@ -50,7 +52,8 @@
     "A07": "automated acceptance passed; manual audiovisual review pending",
     "A08": "automated acceptance passed",
     "B00": "automated acceptance passed",
-    "B01": "browser 48582542358 cancelled; consolidated 48582802667 pending with no jobs; engine 48582802830 passed; B02 gated"
+    "B01": "automated accepted; manual visual pending",
+    "B02": "weighted draw and summon easing implemented; CI pending"
   },
   "positionalPolicy": "official approved",
   "testRun": {
@@ -170,7 +173,8 @@
     },
     {
       "id": 48582802667,
-      "status": "pending"
+      "conclusion": "success",
+      "passed": 16
     },
     {
       "id": 48582802830,
