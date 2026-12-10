@@ -1,0 +1,160 @@
+{
+  "status": "historical snapshot; refresh before live activation",
+  "source": "tharis-doom-manager/data/balance/library-local-snapshot.json",
+  "sourceBlob": "ca00f43c33dd748efa98c876dfe0718939460541",
+  "sourceSha256": "380818444ff165b52cb4e77034931b853388e32004e6cde5d224d656881a9839",
+  "records": [
+    {
+      "image": "6ff27b36-69b7-4657-89f5-e7727852eaa0.webp",
+      "type": "creature",
+      "cost": 5,
+      "attack": 3,
+      "defense": 3,
+      "life": 4
+    },
+    {
+      "image": "a6c10c0e-3051-4677-bb3d-15250b866082.webp",
+      "type": "creature",
+      "cost": 7,
+      "attack": 6,
+      "defense": 6,
+      "life": 7
+    },
+    {
+      "image": "e97abc0a-e6c9-45fa-8e9f-ee4855a32cd5.webp",
+      "type": "creature",
+      "cost": 6,
+      "attack": 5,
+      "defense": 4,
+      "life": 5
+    },
+    {
+      "image": "33f0668a-0dfd-46ab-9c71-1c405899b32f.webp",
+      "type": "creature",
+      "cost": 7,
+      "attack": 4,
+      "defense": 5,
+      "life": 6
+    },
+    {
+      "image": "2068d85d-8689-42d8-bd41-c5c658f3640b.webp",
+      "type": "creature",
+      "cost": 3,
+      "attack": 2,
+      "defense": 3,
+      "life": 3
+    },
+    {
+      "image": "527f909c-49cd-4d6a-9148-4a6752258cd4.webp",
+      "type": "creature",
+      "cost": 8,
+      "attack": 6,
+      "defense": 7,
+      "life": 6
+    },
+    {
+      "image": "bd0dba43-a030-4a11-aa34-261c2e442cbd.webp",
+      "type": "creature",
+      "cost": 3,
+      "attack": 2,
+      "defense": 2,
+      "life": 2
+    },
+    {
+      "image": "8b691de2-8fd5-4e18-a1c8-d646b4cd8179.webp",
+      "type": "creature",
+      "cost": 10,
+      "attack": 7,
+      "defense": 8,
+      "life": 10
+    },
+    {
+      "image": "7e6e9be9-d422-4178-b44e-5df90255a925.webp",
+      "type": "creature",
+      "cost": 4,
+      "attack": 2,
+      "defense": 2,
+      "life": 3
+    },
+    {
+      "image": "40649796-4b5d-4af4-990a-1a6fec3169bc.webp",
+      "type": "creature",
+      "cost": 6,
+      "attack": 4,
+      "defense": 3,
+      "life": 4
+    },
+    {
+      "image": "3b37517e-0b42-4540-bc5a-6a0983935e41.webp",
+      "type": "creature",
+      "cost": 7,
+      "attack": 7,
+      "defense": 7,
+      "life": 7
+    },
+    {
+      "image": "f1257bdf-69bb-4f7a-8a9e-91084d8b70be.webp",
+      "type": "creature",
+      "cost": 9,
+      "attack": 5,
+      "defense": 6,
+      "life": 7
+    },
+    {
+      "image": "d00e296c-4cd3-4f56-8c26-9c29c6999479.webp",
+      "type": "creature",
+      "cost": 7,
+      "attack": 6,
+      "defense": 7,
+      "life": 7
+    },
+    {
+      "image": "5b6dd351-5e31-44c0-9e18-a169e7176528.webp",
+      "type": "creature",
+      "cost": 3,
+      "attack": 2,
+      "defense": 2,
+      "life": 4
+    },
+    {
+      "image": "6e0ff03b-5421-496c-9abf-9dc977c4f88f.webp",
+      "type": "creature",
+      "cost": 8,
+      "attack": 7,
+      "defense": 8,
+      "life": 7
+    },
+    {
+      "image": "3fd323b9-17b7-47c5-a40e-b90b235caf9b.webp",
+      "type": "creature",
+      "cost": 8,
+      "attack": 8,
+      "defense": 7,
+      "life": 7
+    },
+    {
+      "image": "4471925f-c68b-458c-9ea0-1691cabf0a24.webp",
+      "type": "creature",
+      "cost": 3,
+      "attack": 2,
+      "defense": 2,
+      "life": 3
+    },
+    {
+      "image": "f066979a-dc1f-490c-adff-d8ca2c06edb8.webp",
+      "type": "creature",
+      "cost": 6,
+      "attack": 3,
+      "defense": 3,
+      "life": 5
+    },
+    {
+      "image": "10ab45ba-0e0b-4c99-af1d-e8f83328d1d7.webp",
+      "type": "creature",
+      "cost": 2,
+      "attack": 1,
+      "defense": 1,
+      "life": 2
+    }
+  ]
+}
