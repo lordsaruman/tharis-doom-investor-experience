@@ -209,3 +209,11 @@ test('ambient particles are bounded, noninteractive and stop on close',async({pa
  await page.emulateMedia({reducedMotion:'reduce'});expect((await read()).every(x=>x[0]==='none'&&x[2]===0)).toBeTruthy();
  await page.emulateMedia({reducedMotion:'no-preference'});await page.locator('#tdPassFlag').click();await expect(dialog).toHaveAttribute('data-busy','false',{timeout:60000});await page.locator('#tdBattleExit').click();await expect(dialog).not.toBeVisible();expect((await read()).every(x=>x[0]==='none')).toBeTruthy();
 });
+
+test('graphics quality budgets and persistence',async({page})=>{
+ await page.goto('http://127.0.0.1:8765/index.html');
+ const enter=()=>page.evaluate(async()=>{const d=await fetch('assets/arena-creature-catalog.snapshot.json').then(r=>r.json());await window.tharisEnterArena({name:'Quality',cards:Array(40).fill(d.records.reduce((a,b)=>a.cost<b.cost?a:b).image)},{name:'Tester'});});
+ await enter();const dialog=page.locator('#tdBattle'),select=page.locator('#tdBattleQuality');await expect(dialog).toHaveAttribute('data-busy','false');
+ for(const [quality,count] of [['high',18],['medium',9],['low',0]]){await select.selectOption(quality);await expect(dialog).toHaveAttribute('data-quality',quality);await expect(dialog.locator('.td-b01-particle:visible')).toHaveCount(count);}
+ await page.locator('#tdPassFlag').click();await expect(dialog).toHaveAttribute('data-busy','false',{timeout:60000});await page.locator('#tdBattleExit').click();await page.reload();await enter();await expect(select).toHaveValue('low');await select.selectOption('high');await expect(dialog.locator('.td-b01-particle:visible')).toHaveCount(18);
+});
