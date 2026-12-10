@@ -21,18 +21,19 @@
   "creaturesOnly": true,
   "abilities": false,
   "characteristics": false,
-  "victoryCondition": "hybrid approved; explicit maxRounds required to enable",
+  "victoryCondition": "hybrid approved; default 15 rounds; one point per elimination; equal score draw",
   "runtimeChanges": false,
   "structuralChanges": true,
   "controller": "assets/js/arena-controller.js",
-  "lastImplementationCommit": "4120ae191c3e85ad377476a3c816dd55388044ea",
+  "lastImplementationCommit": "72c8171294ade3939c89fc4b37e827d10fb096c6",
   "parallelWork": {
     "A01": "isolated state and event bus created; tests authored, not executed; not integrated",
     "A02": "initial hands, turn progression and supplies implemented; tests authored, not executed; isolated",
     "A03": "summon, unique instance IDs, readiness and movement to empty slots implemented; swap pending; tests authored not executed",
     "A04": "attack, retaliation, persistent damage, destruction and graveyard implemented; explicit target policy required; tests authored not executed",
     "A05": "deterministic summon/attack/pass AI implemented; movement strategy and execution tests pending",
-    "A06": "elimination and round limit implemented; one point per destroyed opposing creature and equal score draw provisional; tests authored not executed"
+    "A06": "elimination and round limit implemented; one point per destroyed opposing creature and equal score draw provisional; tests authored not executed",
+    "A07": "isolated nonblocking tutorial observer and tests created; CI workflow published, execution not confirmed; no UI integration"
   },
   "positionalPolicy": "official approved"
 }
