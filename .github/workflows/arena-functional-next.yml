@@ -2,6 +2,10 @@ name: Arena auxiliary engine
 on:
   push:
     branches: [preview/arena-functional-next]
+    paths:
+      - 'assets/js/**'
+      - 'tests/**'
+      - '.github/workflows/arena-functional-next.yml'
   workflow_dispatch:
 jobs:
   engine:
