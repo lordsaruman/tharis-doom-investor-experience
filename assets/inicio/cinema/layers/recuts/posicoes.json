@@ -1,0 +1,68 @@
+{
+  "original": [
+    1672,
+    941
+  ],
+  "layers": {
+    "bandeira-esquerda": {
+      "x": 61,
+      "y": 153,
+      "width": 92,
+      "height": 243
+    },
+    "bandeira-direita": {
+      "x": 1508,
+      "y": 157,
+      "width": 111,
+      "height": 415
+    },
+    "bandeira-distante": {
+      "x": 1401,
+      "y": 384,
+      "width": 37,
+      "height": 165
+    },
+    "cachoeira-01": {
+      "x": 1229,
+      "y": 348,
+      "width": 55,
+      "height": 87
+    },
+    "cachoeira-02": {
+      "x": 1210,
+      "y": 472,
+      "width": 71,
+      "height": 98
+    },
+    "cachoeira-03": {
+      "x": 1302,
+      "y": 580,
+      "width": 61,
+      "height": 87
+    },
+    "cachoeira-04": {
+      "x": 673,
+      "y": 669,
+      "width": 63,
+      "height": 124
+    },
+    "cachoeira-05": {
+      "x": 1319,
+      "y": 750,
+      "width": 28,
+      "height": 46
+    },
+    "cabelo-mechas": {
+      "x": 26,
+      "y": 238,
+      "width": 206,
+      "height": 323
+    },
+    "dragao": {
+      "x": 1104,
+      "y": 73,
+      "width": 222,
+      "height": 120
+    }
+  }
+}
