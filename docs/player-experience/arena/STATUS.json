@@ -26,7 +26,7 @@
   "runtimeChanges": true,
   "structuralChanges": true,
   "controller": "assets/js/arena-controller.js",
-  "lastImplementationCommit": "319a247d7f5283a501e55bf9d4388924da449f5c",
+  "lastImplementationCommit": "de0d2d8aedd56f3408807177c9b17a7026d8c7cd",
   "parallelWork": {
     "A01": "integrated; regression passed",
     "A02": "integrated; regression passed",
@@ -35,7 +35,7 @@
     "A05": "summon/attack/pass integrated; movement strategy pending",
     "A06": "approved hybrid victory, 15 rounds, one point per elimination, equal score draw; regression passed",
     "A07": "automated acceptance passed; manual audiovisual review pending",
-    "A08": "starting isolated match statistics"
+    "A08": "A08.1 isolated final statistics module and unit test published; CI pending; UI and free battle pending"
   },
   "positionalPolicy": "official approved",
   "testRun": {
