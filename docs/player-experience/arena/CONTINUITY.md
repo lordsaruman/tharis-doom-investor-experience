@@ -14,3 +14,6 @@ Created assets/js/arena-state.js and tests/arena-state.test.cjs. State factory a
 
 ## A02 turn foundation
 Implemented startMatch/endTurn, initial five cards, normal draw at own turn start (including first round, provisional timing), hand cap ten, empty deck skip, supplies min(round,10), first player configurable. Printed attributes capped at ten; life zero rejected for PE. Tests authored in tests/arena-turns.test.cjs, not executed. Deck order supplied by caller; shuffle and automatic pass pending. No integration. Next: summon, instance identity, action readiness and movement. A00 browser regression remains open.
+
+## A03 summon and movement
+Unique instance IDs per participant/deck index, summon validates turn, hand, slot and supplies before mutation; units start unready and refresh next own turn; movement to empty slot consumes action. Tests in tests/arena-summon.test.cjs authored, not run. Occupied-slot swap and positional constraints pending. Next: validate swap and combat targeting against manual, implement attack/retaliation/destruction. No integration; A00 browser gate remains open.
