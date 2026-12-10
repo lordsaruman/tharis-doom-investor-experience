@@ -38,7 +38,7 @@
       "symptom": "Resposta encerrada sem operações GitHub",
       "cause": "Não determinada; indisponibilidade do conector não comprovada",
       "solution": "Executar operação concreta, consultar resultados, dividir trabalho e usar caminhos alternativos; não atribuir falha sem evidência",
-      "evidence": "Commits 142b3a9 e 405a467 publicados após retomada",
+      "evidence": "Commits 142b3a9 e 405a467 publicados após retomada; successful writes 0a6be372, 23a776e4, 7b00637b, ecd68e2f; engine run 48663438189 success. Root cause remains undetermined.",
       "status": "mitigated",
       "recurrences": null
     },
