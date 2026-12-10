@@ -1,0 +1,12 @@
+const assert=require("node:assert/strict");
+const {createState,startMatch,endTurn,summon,move}=require("../assets/js/arena-state.js");
+const card={id:"same",cost:1,attack:2,defense:1,life:3};
+const s=createState({playerDeck:[card,card],enemyDeck:[card],firstPlayer:"player"});
+startMatch(s);const p=s.players.player;
+assert.notEqual(p.hand[0].instanceId,p.hand[1].instanceId);
+summon(s,"player",0,0);assert.equal(p.supplies,0);assert.equal(p.field[0].ready,false);
+const before=JSON.stringify(s);assert.throws(()=>summon(s,"player",0,1));assert.throws(()=>move(s,"player",0,1));assert.equal(JSON.stringify(s),before);
+endTurn(s,"player");assert.throws(()=>move(s,"player",0,1));endTurn(s,"enemy");
+assert.equal(p.field[0].ready,true);move(s,"player",0,1);assert.equal(p.field[0],null);assert.equal(p.field[1].ready,false);
+assert.throws(()=>move(s,"player",1,2));summon(s,"player",0,0);assert.equal(p.field[0].life,3);
+console.log("Arena summon tests passed");
