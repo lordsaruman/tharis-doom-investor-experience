@@ -24,4 +24,17 @@ for name,points in polys.items():
     rgba[:,:,3]=mask
     assert cv2.imwrite(str(out/(name+'.png')),rgba)
     manifest['layers'][name]={'x':x,'y':y,'width':w,'height':h}
+# Refined original-pixel water masks; exclude warm foreground and vegetation.
+for name,pts in {'cachoeira-04':[(676,673),(686,674),(696,674),(708,673),(711,691),(715,718),(719,744),(724,767),(727,792),(692,792),(678,770),(669,751),(673,723)],'cachoeira-05':[(1318,750),(1328,750),(1338,751),(1346,750),(1344,757),(1338,759),(1332,760),(1330,768),(1328,779),(1322,785),(1317,782),(1316,767)]}.items():
+    pts=np.array(pts,np.int32)
+    x,y,w,h=cv2.boundingRect(pts)
+    mask=np.zeros((h,w),np.uint8)
+    cv2.fillPoly(mask,[pts-[x,y]],255)
+    roi=src[y:y+h,x:x+w]
+    b,g,r=cv2.split(roi.astype(np.float32))
+    mask=np.minimum(mask,np.clip((b-r+8)*18,0,255).astype(np.uint8))
+    rgba=cv2.cvtColor(roi,cv2.COLOR_BGR2BGRA)
+    rgba[:,:,3]=cv2.GaussianBlur(mask,(3,3),.45)
+    assert cv2.imwrite(str(out/(name+'.png')),rgba)
+    manifest['layers'][name]={'x':x,'y':y,'width':w,'height':h}
 (out/'posicoes.json').write_text(json.dumps(manifest,indent=2))
