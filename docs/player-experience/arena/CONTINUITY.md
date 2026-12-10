@@ -277,3 +277,6 @@ B03 independent functional coverage: simultaneous lethal combat, graveyard ident
 48619051642 pointerdown DIV, pointerup IMG index 6, click DIV; stabilize button hitbox by moving transforms to image only. Visual and mouse acceptance pending. Principal 48619395926 and 48619395974 passed.
 
 ERR-007 resolved; principal post-integration engine 48646102227 and Chromium 48646102216 passed. Visual review pending.
+
+## B03 combat edge-case regression checkpoint
+Commit 0a6be372c653f4a7d5cb7c29aeede708231b9d6c adds zero attack, denied target atomicity and lethal defender retaliation tests. CI validation pending; no new runtime behavior claimed. Main untouched; Effekseer standby.
