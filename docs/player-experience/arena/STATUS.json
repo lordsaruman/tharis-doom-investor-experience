@@ -189,8 +189,8 @@
     "testCommit": "7978c9ad3b88e98cf78599970521cd98cc586935",
     "deployment": "dpl_EyxsZ6YUQCyJsirVMFLGM41vpu5U",
     "httpStatus": 200,
-    "browserAcceptance": "8/9 initial; framebuffer regression pending",
-    "patch": "33 effects not acquired; bundle HTTP 403",
+    "browserAcceptance": "8/9 repeated; Ring Shape2 unresolved; latest run pending",
+    "patch": "Official editor Sample folder identified by Patch README as origin of 33/99; inventory workflow published; exact mapping pending",
     "initialRun": 48589939515,
     "measurements": [
       {
@@ -238,6 +238,14 @@
         "fps": 58.1,
         "p95": 16.8
       }
-    ]
+    ],
+    "latestRuns": [
+      48590298545,
+      48590335204,
+      48590415012
+    ],
+    "optimizationCommit": "e46e263084fd7168cb93c4130200e2792e1c8062",
+    "sampleInventoryCommit": "8c8b6c012c9a14105a313c239b18cc043a65559f",
+    "arenaEngineRegression": "18/18 on all three reviewed commits"
   }
 }
