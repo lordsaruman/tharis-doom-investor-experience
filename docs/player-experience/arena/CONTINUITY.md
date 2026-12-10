@@ -72,3 +72,6 @@ Run 48570341351 job 149236333675: 5 passed in 51.8s, including persistent damage
 
 ## A08.1
 Published isolated arena-statistics.js (de0d2d8aedd56f3408807177c9b17a7026d8c7cd) and test (4c005ab72138754f7128a9d504b31daf64cd2d0b). Summary derives winner, reason, rounds, scores, destroyed/lost and remaining zones from finished authoritative state; no persistence or UI wiring yet. Next verify CI, integrate result panel and free battle/restart without changing existing FX. Local-only statistics proposed; no backend changes.
+
+## A08.2
+Result panel module defced3ca5fa6b709ed4b2143e78040a705b9971, scoped CSS 21fcb9688323b95ab4c8d70939251d98a72d4e53, index wiring 5714add04818f78736ca56bcb297dbb90931a13e, controller 55fbbea665796ac6a9ab82abe2391cb2aaa0e552, browser assertions 3b0e4b48b1dcb131c8c214cf61fa9bede94b4b06. Panel derives all values from finished state, resets on close/start, focuses heading, offers exit. Reuses existing stone texture; no art or combat FX changes. Engine CI 48571030045 success; browser 48571030107 pending. Manual visual approval pending. Next verify browser, then A08.3 free battle mode.
