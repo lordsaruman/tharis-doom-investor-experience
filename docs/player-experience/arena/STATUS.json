@@ -955,5 +955,27 @@
     "selector": "portal free mode only; balanced default; replay preserves profile; pending browser regression",
     "main": "untouched",
     "effekseer": "standby"
+  },
+  "defensiveBenchmark": {
+    "baseline": {
+      "wins": 5,
+      "losses": 7,
+      "kills": 190,
+      "deaths": 204,
+      "move": 7,
+      "swap": 2
+    },
+    "refined": {
+      "wins": 5,
+      "losses": 7,
+      "kills": 190,
+      "deaths": 203,
+      "move": 8,
+      "swap": 3
+    },
+    "matches": 48,
+    "balancedIdenticalTraces": 12,
+    "engineRun": 48612141475,
+    "browserRun": 48612141633
   }
 }

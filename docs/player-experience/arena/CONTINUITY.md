@@ -261,3 +261,5 @@ Antes de repetir uma operação que falhou, consultar `ERROR_REGISTRY.json`. Bus
 Consultar `docs/governance/ERROR_PROTOCOL.md` e `docs/governance/ERROR_REGISTRY.json` no início de cada retomada e diante de erros; atualizar registros junto aos commits.
 
 Chromium 48609744453: 18 passed, 2 failed. ERR-006/007 candidate fixes; pending grouped regression. No integration yet.
+
+48-match comparative benchmark: defensive 5 wins/7 losses unchanged, deaths 204→203, moves 7→8, swaps 2→3; 12 balanced traces identical. Engine 48612141475 success. Browser in_progress null.
