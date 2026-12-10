@@ -22,3 +22,14 @@ Nenhuma regressão visual; ações inválidas não alteram estado; animações n
 
 ## B01 — Ambiente
 B00 homologado automaticamente. B01.1 auditoria estática concluída (ENVIRONMENT.md); B01.2 profundidade, B01.3 iluminação, B01.4 partículas, B01.5 integração, B01.6 qualidade, B01.7 homologação.
+
+## Entregas jogáveis (aprovadas)
+As cinco entregas agrupam, sem substituir ou renumerar, todas as etapas, subetapas, decisões e checkpoints anteriores. Os testes continuam internos; avaliação do usuário por entrega jogável.
+- Beta 1: A00–A08, B00–B01, incluindo pendências de homologação e revisão manual explicitadas em STATUS.json.
+- Beta 2: B02–B03 (física e combate). B02.1 auditoria; .2 peso; .3 mão; .4 compra; .5 invocação; .6 flutuação; .7 inércia; .8 movimentação e troca; .9 testes.
+- Beta 3: B04–B05 (partículas e áudio).
+- Beta 4: B06–B08 (interface, ilustrações, cinematografia).
+- Beta 5: B09 (otimização e homologação final), incluindo pendências transversais.
+As subdivisões futuras ainda não definidas permanecem abertas. Nenhuma pendência é descartada. B00.4 e B00.5 permanecem registradas em CONTINUITY.md.
+## Publicação experimental
+Branch exclusiva preview/arena-pve; main preservada. Hospedagem independente proposta via projeto Vercel separado, com integração Git e branch de produção preview/arena-pve, sem alterar a hospedagem oficial. Publicação automática a cada push relevante após configuração do provedor. Não há URL beta verificada ainda; conexão/configuração externa pendente. Beta 1 é experimental e não implica homologação B01.
