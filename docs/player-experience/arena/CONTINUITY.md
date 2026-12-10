@@ -269,3 +269,5 @@ Chromium 48609744453: 18 passed, 2 failed. ERR-006/007 candidate fixes; pending 
 48612891776 Chromium 20/20, keyboard swap trace confirmed. Added identical mouse variant to isolate input modality. Pending grouped validation.
 
 48613729278: 20/21; mouse selection fails before summon. Candidate pointer capture removal and pointerleave cleanup; pending validation.
+
+48614796115: 20/21, pointer capture removal ineffective; reverted. Capture pointer targets and selection indices. Engine 48614796183 passed.

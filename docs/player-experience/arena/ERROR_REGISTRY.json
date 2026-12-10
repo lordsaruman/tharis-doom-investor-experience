@@ -76,13 +76,14 @@
       "category": "Arena/test",
       "symptom": "Player swap fixture loses front creature before swap",
       "cause": "Confirmed failure before summon: mouse click leaves aria-pressed=false while keyboard succeeds. Candidate mechanism: pointer capture changes click target/sequence or suppresses selection.",
-      "solution": "Remove unnecessary pointer capture for hand long-press; cancel hold on pointer leave; retain paired mouse and keyboard regressions.",
+      "solution": "Capture actual pointer event targets, selected indices, suppression and hint before assertion; avoid speculative runtime changes.",
       "status": "pending-validation",
-      "recurrences": 3,
+      "recurrences": 4,
       "attempts": [
         "Enemy cost 10 fixture: failed again in 48612141633",
         "Keyboard activation and immediate summon assertions passed; mouse comparison pending",
-        "48613729278: 20/21; mouse fails at first card selection, keyboard passes"
+        "48613729278: 20/21; mouse fails at first card selection, keyboard passes",
+        "48614796115: pointer capture removal failed, 20/21; reverted candidate"
       ],
       "evidence": "48612891776: 20/20; trace confirms summons slots 0 and 1, both ready round 4, graveyard 0. Keyboard selection passed; mouse cause not yet established."
     }

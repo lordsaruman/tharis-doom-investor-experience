@@ -977,5 +977,12 @@
     "balancedIdenticalTraces": 12,
     "engineRun": 48612141475,
     "browserRun": 48612141633
+  },
+  "pointerInvestigation": {
+    "failedRun": 48614796115,
+    "engine": 48614796183,
+    "status": "pending event trace",
+    "main": "untouched",
+    "effekseer": "standby"
   }
 }
