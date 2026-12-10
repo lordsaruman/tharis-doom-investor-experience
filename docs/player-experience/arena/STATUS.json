@@ -25,10 +25,11 @@
   "runtimeChanges": false,
   "structuralChanges": true,
   "controller": "assets/js/arena-controller.js",
-  "lastImplementationCommit": "6e9cefc7b2ae0459ace94a573e572ad7ace1eec4",
+  "lastImplementationCommit": "5a9e73b4651700e9b82fb261c9212df7c1079c38",
   "parallelWork": {
     "A01": "isolated state and event bus created; tests authored, not executed; not integrated",
     "A02": "initial hands, turn progression and supplies implemented; tests authored, not executed; isolated",
-    "A03": "summon, unique instance IDs, readiness and movement to empty slots implemented; swap pending; tests authored not executed"
+    "A03": "summon, unique instance IDs, readiness and movement to empty slots implemented; swap pending; tests authored not executed",
+    "A04": "attack, retaliation, persistent damage, destruction and graveyard implemented; explicit target policy required; tests authored not executed"
   }
 }
