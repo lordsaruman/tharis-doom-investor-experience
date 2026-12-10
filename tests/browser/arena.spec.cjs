@@ -196,3 +196,15 @@ test('ambient lighting respects reduced motion and arena lifecycle',async({page}
  await page.emulateMedia({reducedMotion:'reduce'});expect((await read()).map(x=>x.name)).toEqual(['none','none']);
  await page.emulateMedia({reducedMotion:'no-preference'});await page.locator('#tdPassFlag').click();await expect(dialog).toHaveAttribute('data-busy','false',{timeout:60000});await page.locator('#tdBattleExit').click();await expect(dialog).not.toBeVisible();expect((await read()).map(x=>x.name)).toEqual(['none','none']);
 });
+
+test('ambient particles are bounded, noninteractive and stop on close',async({page})=>{
+ await page.goto('http://127.0.0.1:8765/index.html');
+ await page.evaluate(async()=>{const d=await fetch('assets/arena-creature-catalog.snapshot.json').then(r=>r.json());await window.tharisEnterArena({name:'Particles',cards:Array(40).fill(d.records.reduce((a,b)=>a.cost<b.cost?a:b).image)},{name:'Tester'});});
+ const dialog=page.locator('#tdBattle');await expect(dialog).toHaveAttribute('data-busy','false');
+ const layer=dialog.locator('.td-b01-particles');await expect(layer).toHaveAttribute('aria-hidden','true');await expect(layer).toHaveCSS('pointer-events','none');
+ const particles=layer.locator('.td-b01-particle');await expect(particles).toHaveCount(18);await expect(layer.locator('.ember')).toHaveCount(6);await expect(layer.locator('.dust')).toHaveCount(8);await expect(layer.locator('.arcane')).toHaveCount(4);
+ const read=()=>particles.evaluateAll(es=>es.map(e=>{const s=getComputedStyle(e);return [s.animationName,s.pointerEvents,Number(s.opacity)]}));
+ await page.emulateMedia({reducedMotion:'no-preference'});expect((await read()).every(x=>x[0]==='tdB01Drift'&&x[1]==='none'&&x[2]<=.49)).toBeTruthy();
+ await page.emulateMedia({reducedMotion:'reduce'});expect((await read()).every(x=>x[0]==='none'&&x[2]===0)).toBeTruthy();
+ await page.emulateMedia({reducedMotion:'no-preference'});await page.locator('#tdPassFlag').click();await expect(dialog).toHaveAttribute('data-busy','false',{timeout:60000});await page.locator('#tdBattleExit').click();await expect(dialog).not.toBeVisible();expect((await read()).every(x=>x[0]==='none')).toBeTruthy();
+});
