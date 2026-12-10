@@ -174,3 +174,15 @@ test('lab measured audio context and timing at three speeds',async({page})=>{
  const metrics=await page.locator('#metrics').innerText();expect(metrics).toContain('FPS médio');console.log('LAB_MEASUREMENT',JSON.stringify({speed,impact,metrics}));
  }
 });
+
+test('environment depth preserves artwork, geometry and interaction',async({page})=>{
+ await page.goto('http://127.0.0.1:8765/index.html');
+ await page.evaluate(async()=>{const d=await fetch('assets/arena-creature-catalog.snapshot.json').then(r=>r.json());await window.tharisEnterArena({name:'Depth',cards:Array(40).fill(d.records.reduce((a,b)=>a.cost<b.cost?a:b).image)},{name:'Tester'});});
+ const dialog=page.locator('#tdBattle');await expect(dialog).toHaveAttribute('data-busy','false');
+ for(const [width,height] of [[1280,720],[1024,768],[1920,1080]]){
+ await page.setViewportSize({width,height});
+ const data=await page.evaluate(()=>{const layout=document.querySelector('#tdBattle .td-arena-layout'),board=layout.querySelector('.td-board'),style=document.getElementById('tdArenaDepthB01'),slot=board.querySelector('.td-arena-slot');const rect=e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]};const before=[rect(layout),rect(board),rect(slot)];const bg=getComputedStyle(layout).backgroundImage,overlay=getComputedStyle(board,'::before').pointerEvents;style.sheet.disabled=true;const after=[rect(layout),rect(board),rect(slot)];style.sheet.disabled=false;return {before,after,bg,overlay}});
+ expect(data.before).toEqual(data.after);expect(data.bg).toContain('arena-cenario-medieval-v5.webp');expect(data.bg).toContain('radial-gradient');expect(data.overlay).toBe('none');
+ }
+ await page.locator('#tdPassFlag').click();await expect(dialog).toHaveAttribute('data-busy','false',{timeout:60000});await page.locator('#tdBattleHand button').first().click();const slot=dialog.locator('[aria-label="Seu campo"] .td-arena-slot').first();await slot.click();await expect(slot).toHaveAttribute('data-filled','true');await page.locator('#tdBattleExit').click();await expect(dialog).not.toBeVisible();
+});
