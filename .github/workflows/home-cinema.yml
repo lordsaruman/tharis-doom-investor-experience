@@ -60,3 +60,19 @@ jobs:
         with:
           name: home-cinema-results
           path: home-results/
+  beta-package:
+    needs: browser
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install opencv-python-headless numpy
+      - run: python docs/home-cinema/dragon-layers.py
+      - run: |
+          mkdir beta
+          cp index.html beta/
+          cp -a assets beta/
+          printf '%s\n' 'Preview cinematografica. Execute python -m http.server 8080 nesta pasta e abra http://localhost:8080/#inicio' > beta/LEIA-ME.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: home-cinema-beta
+          path: beta/
