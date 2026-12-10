@@ -5,6 +5,7 @@ on:
     paths:
       - 'assets/js/**'
       - 'tests/**'
+      - 'scripts/arena-local-regression.cjs'
       - '.github/workflows/arena-functional-next.yml'
   workflow_dispatch:
 jobs:
@@ -16,4 +17,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/arena-*.test.cjs
+      - run: node scripts/arena-local-regression.cjs

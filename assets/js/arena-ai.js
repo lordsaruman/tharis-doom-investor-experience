@@ -1,8 +1,13 @@
 (function(root){
 "use strict";
 const rules=typeof module==="object"&&module.exports?require("./arena-state.js"):root.TharisArenaState;
+// Cards are read-only to the Arena rules; clone mutable zones and unit wrappers.
+function cloneBoard(s){
+ const participant=p=>({...p,deck:p.deck.slice(),hand:p.hand.slice(),graveyard:p.graveyard.slice(),field:p.field.map(u=>u?{...u}:null)});
+ return {...s,players:{player:participant(s.players.player),enemy:participant(s.players.enemy)}};
+}
 function predictRisk(s,actor,from,to){
- const copy=JSON.parse(JSON.stringify(s)),other=actor==="enemy"?"player":"enemy";
+ const copy=cloneBoard(s),other=actor==="enemy"?"player":"enemy";
  rules.attack(copy,actor,from,to);
  const unit=copy.players[actor].field[from];
  if(!unit||copy.phase!=="playing")return 0;
@@ -23,7 +28,7 @@ function predictRisk(s,actor,from,to){
   for(const target of targets)for(let k=0;k<10;k++){
    const w=board.players[other].field[k];
    if(!w?.ready||w.card.attack<=0||!rules.canTargetOfficial(board,other,k,target))continue;
-   const next=JSON.parse(JSON.stringify(board));rules.attack(next,other,k,target);
+   const next=cloneBoard(board);rules.attack(next,other,k,target);
    if(search(next))return true;
   }
   return false;
@@ -36,7 +41,7 @@ function exposure(s,actor){
  return p.field.reduce((sum,w,k)=>sum+(w&&rules.canTargetOfficial(s,other,0,k)&&damage>=w.life?1+w.card.attack*.25:0),0);
 }
 function repositionGain(s,actor,type,from,to){
- const copy=JSON.parse(JSON.stringify(s));
+ const copy=cloneBoard(s);
  const before=exposure(copy,actor);
  rules[type](copy,actor,from,to);
  return before-exposure(copy,actor);
@@ -101,7 +106,7 @@ function planTurn(s,actor="enemy"){
  const candidates=selectCandidates(ranked);
  for(const first of candidates){
   if(first.type==="endTurn"){if(!best||first.score>best.score)best={first,second:null,score:first.score};continue;}
-  const copy=JSON.parse(JSON.stringify(s));applyCandidate(copy,actor,first);
+  const copy=cloneBoard(s);applyCandidate(copy,actor,first);
   const p=copy.players[actor];
   const canContinue=p.field.some(u=>u?.ready)|| (p.field.some(u=>!u)&&p.hand.some(c=>c.cost<=p.supplies));
   const second=first.type!=="endTurn"&&copy.phase==="playing"&&copy.active===actor?(canContinue?rankActions(copy,actor)[0]:{type:"endTurn",score:0}):null;
