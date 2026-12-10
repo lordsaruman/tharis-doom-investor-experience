@@ -146,3 +146,6 @@ Engine 48593361858 passed; prior browser 48593361885 last observed in progress. 
 
 ## Enemy swap browser coverage
 Test commit 63460382b4d6e3e2759d12dd8aa46beb2f5add50 uses deterministic session fixture with real AI, rules and controller. Runs 48594265984 and 48594265973 pending. Prior Chromium 48593760967 still at HTTP server startup. Permanent Beta alias resolves to old production commit 60c6f10cb6720173ad588856f2dbed8d7306d991; promotion deferred until browser acceptance. No runtime changes. Main untouched; Effekseer standby.
+
+## Chromium diagnostics checkpoint
+Engine 48594265973 success; Chromium 48594265984 in progress at combined HTTP/test step; logs returned BlobNotFound. Workflow 07c789e8e7a9e1fb47cfd472753f187adbc1e1ed separates bounded HTTP readiness from grouped Playwright tests and failure diagnostics. Root cause not proven. New runs: [{"id":48594561063,"status":"in_progress","conclusion":null},{"id":48594561058,"status":"pending","conclusion":null}]. Stable Beta promotion gated on browser success. Main untouched; Effekseer standby.
