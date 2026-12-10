@@ -111,3 +111,6 @@ B00 automated acceptance passed: engine 48576257697 18/18, Chromium 48576257853 
 
 ## B01.2
 Static vignette (24% edge opacity), subtle board inset shadow and warm central gradient, occupied slot contact shadow excluding hover/focus. Scoped CSS tdArenaDepthB01 after legacy cascade; original image and geometry preserved by design. Browser test compares geometry with stylesheet enabled/disabled at 1280x720, 1024x768, 1920x1080, checks background and pointer events, summons and exits. Final runtime commit 0c2d70a80ebe55871bb44873d0d4a2c33418dac1. CI pending; rendered visual review pending. Three relevant commits required for cascade correction; concurrency policy retained. No engine or art changes, main untouched.
+
+## B01.3
+B01.2 accepted: Chromium 48577289144 12/12, engine 48577288744 success. Lab FPS 59.8/59.6/59.3 at .5/1/2x; impact 309.3/153.8/77.3ms. B01.3 adds two pointer-transparent pseudo-elements on existing effects layer, warm and arcane gradients, opacity-only animation 5.7s/4.8s, open-dialog gating and reduced-motion override. Existing flames/gem and artwork unchanged. Test commit 9c92c75938d84ae8ba6e257ed1a5df0c6da0640d verifies computed animations, pointer transparency, reduced motion, pass and close. CI pending; visual review and actual arena GPU/frame measurements pending. Main untouched.
