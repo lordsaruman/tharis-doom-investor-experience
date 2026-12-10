@@ -69,3 +69,6 @@ Run 48569173388: 3 passed, 1 failed. Summon cancellation and full match passed. 
 
 ## A07 automated acceptance / A08 opening
 Run 48570341351 job 149236333675: 5 passed in 51.8s, including persistent damage and combat cancellation/reopen. Engine run 48570341016 job 149236332529 passed. A07 automated gate accepted under user authorization; manual audiovisual review remains pending. A08.1 begins isolated match statistics; no main merge.
+
+## A08.1
+Published isolated arena-statistics.js (de0d2d8aedd56f3408807177c9b17a7026d8c7cd) and test (4c005ab72138754f7128a9d504b31daf64cd2d0b). Summary derives winner, reason, rounds, scores, destroyed/lost and remaining zones from finished authoritative state; no persistence or UI wiring yet. Next verify CI, integrate result panel and free battle/restart without changing existing FX. Local-only statistics proposed; no backend changes.
