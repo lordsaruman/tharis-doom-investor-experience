@@ -108,3 +108,6 @@ B00.3 engine 48575933274 passed; browser 48575933130 running at inspection. Comm
 
 ## B00.5 / B01.1
 B00 automated acceptance passed: engine 48576257697 18/18, Chromium 48576257853 job 149257491922 11/11 in 1.5m. Measurements recorded in ENVIRONMENT.md and STATUS.json. B01.1 static audit complete; next B01.2 depth/composition. No runtime changes or redundant CI. Manual acoustic/visual review and AI/normative pending preserved. Main untouched.
+
+## B01.2
+Static vignette (24% edge opacity), subtle board inset shadow and warm central gradient, occupied slot contact shadow excluding hover/focus. Scoped CSS tdArenaDepthB01 after legacy cascade; original image and geometry preserved by design. Browser test compares geometry with stylesheet enabled/disabled at 1280x720, 1024x768, 1920x1080, checks background and pointer events, summons and exits. Final runtime commit 0c2d70a80ebe55871bb44873d0d4a2c33418dac1. CI pending; rendered visual review pending. Three relevant commits required for cascade correction; concurrency policy retained. No engine or art changes, main untouched.
