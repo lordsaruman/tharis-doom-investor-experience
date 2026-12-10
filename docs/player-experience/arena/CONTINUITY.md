@@ -105,3 +105,6 @@ B00.2 engine 48575529803 passed; browser 48575529935 was running at inspection. 
 
 ## B00.4
 B00.3 engine 48575933274 passed; browser 48575933130 running at inspection. Commit f5745862869eb83016b71f971f4d0d2913a1f0a7 observes actual resume/close completion and visual impact elapsed time. Test 5811215cd9b46006cfda411e0cf77db8e7c3d131 instruments real AudioContext states at 0.5x, 1x, 2x, logs LAB_MEASUREMENT with FPS and impact delay; provisional 150ms CI scheduling tolerance, not an audiovisual latency acceptance threshold. Actual acoustic output and synchronization not yet measured. Verify CI logs before accepting B00 or starting B01. Production unchanged; manual review and prior pending items retained.
+
+## B00.5 / B01.1
+B00 automated acceptance passed: engine 48576257697 18/18, Chromium 48576257853 job 149257491922 11/11 in 1.5m. Measurements recorded in ENVIRONMENT.md and STATUS.json. B01.1 static audit complete; next B01.2 depth/composition. No runtime changes or redundant CI. Manual acoustic/visual review and AI/normative pending preserved. Main untouched.
