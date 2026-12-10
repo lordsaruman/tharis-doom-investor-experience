@@ -1,7 +1,7 @@
 {
   "base": "1b473ba42ae673ced60da2a83d7c54b0ef159bd4",
   "branch": "preview/arena-pve",
-  "active": "B01.4",
+  "active": "B01.5",
   "status": "in_progress",
   "completed": [
     "branch isolation",
@@ -38,7 +38,7 @@
   "runtimeChanges": true,
   "structuralChanges": true,
   "controller": "assets/js/arena-controller.js",
-  "lastImplementationCommit": "e8bb5200558a14a32dd40f6dc699e232edcce67e",
+  "lastImplementationCommit": "2e9d6e099132af1c772510d470277e21d27c3da2",
   "parallelWork": {
     "A01": "integrated; regression passed",
     "A02": "integrated; regression passed",
@@ -49,7 +49,7 @@
     "A07": "automated acceptance passed; manual audiovisual review pending",
     "A08": "automated acceptance passed",
     "B00": "automated acceptance passed",
-    "B01": "B01.3 accepted; B01.4 browser pending"
+    "B01": "B01.5 response implemented; consolidated CI pending"
   },
   "positionalPolicy": "official approved",
   "testRun": {
