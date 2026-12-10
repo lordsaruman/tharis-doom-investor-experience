@@ -1,7 +1,7 @@
 {
   "base": "1b473ba42ae673ced60da2a83d7c54b0ef159bd4",
   "branch": "preview/arena-pve",
-  "active": "B01.2",
+  "active": "B01.3",
   "status": "in_progress",
   "completed": [
     "branch isolation",
@@ -19,7 +19,8 @@
     "A08 automated acceptance: engine 48574432470 and Chromium 48574432526 success",
     "B00.1 accumulated regression passed: 48575055368 / 48575055337",
     "B00 automated acceptance: 48576257697 (18/18), 48576257853 (11/11)",
-    "B01.1 static environment audit"
+    "B01.1 static environment audit",
+    "B01.2 automated acceptance: Chromium 48577289144 12/12; engine 48577288744 success"
   ],
   "pending": [
     "manual audiovisual playtest",
@@ -36,7 +37,7 @@
   "runtimeChanges": true,
   "structuralChanges": true,
   "controller": "assets/js/arena-controller.js",
-  "lastImplementationCommit": "0c2d70a80ebe55871bb44873d0d4a2c33418dac1",
+  "lastImplementationCommit": "9c92c75938d84ae8ba6e257ed1a5df0c6da0640d",
   "parallelWork": {
     "A01": "integrated; regression passed",
     "A02": "integrated; regression passed",
@@ -47,7 +48,7 @@
     "A07": "automated acceptance passed; manual audiovisual review pending",
     "A08": "automated acceptance passed",
     "B00": "automated acceptance passed",
-    "B01": "depth CSS and geometry/interaction test published; CI pending"
+    "B01": "warm and arcane lighting implemented; regression pending"
   },
   "positionalPolicy": "official approved",
   "testRun": {
