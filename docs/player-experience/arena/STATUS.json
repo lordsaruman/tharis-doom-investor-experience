@@ -570,5 +570,24 @@
     "release": "batch",
     "main": "untouched",
     "effekseer": "standby"
+  },
+  "cloneApproved": {
+    "approved": [
+      48604148266,
+      48603767031
+    ],
+    "source": "6711a5d1f787cfb7cef252827f2eda9cf0a3fe05",
+    "pairedMs": {
+      "ranking": 0.714,
+      "planning": 3.411
+    },
+    "previousMs": {
+      "ranking": 7.481,
+      "planning": 36.747
+    },
+    "local": "portable runner approved in CI; independent execution pending",
+    "release": "batch",
+    "main": "untouched",
+    "effekseer": "standby"
   }
 }
