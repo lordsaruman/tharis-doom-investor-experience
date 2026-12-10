@@ -17,7 +17,7 @@ function createState(config){
  if(!config||!Array.isArray(config.playerDeck)||!Array.isArray(config.enemyDeck))throw new TypeError("decks required");
  const first=config.firstPlayer;
  if(first!=="player"&&first!=="enemy")throw new RangeError("firstPlayer");
- return {phase:"setup",round:1,active:first,firstPlayer:first,players:{player:participant("player",config.playerDeck),enemy:participant("enemy",config.enemyDeck)},result:null};
+ return {phase:"setup",round:1,active:first,firstPlayer:first,players:{player:participant("player",config.playerDeck),enemy:participant("enemy",config.enemyDeck)},result:null,maxRounds:config.maxRounds===undefined?null:integer(config.maxRounds,"maxRounds",1,1000)};
 }
 function createEventBus(){
  const listeners=new Set();
@@ -34,6 +34,20 @@ function beginTurn(s,events){
  const card=draw(p);
  events.push({type:card?"card.drawn":"draw.skipped",player:s.active});
 }
+function remaining(p){return p.deck.length+p.hand.length+p.field.filter(Boolean).length;}
+function finishMatch(s,events,reason,winner){
+ s.phase="finished";s.result={reason,winner,round:s.round,score:{player:s.players.enemy.graveyard.length,enemy:s.players.player.graveyard.length}};
+ events.push({type:"match.finished",...s.result});return true;
+}
+function checkElimination(s,events){
+ if(s.maxRounds===null)return false;
+ const p=remaining(s.players.player),e=remaining(s.players.enemy);
+ return (!p||!e)?finishMatch(s,events,"elimination",p===e?null:p?"player":"enemy"):false;
+}
+function finishByScore(s,events){
+ const p=s.players.enemy.graveyard.length,e=s.players.player.graveyard.length;
+ return finishMatch(s,events,"round_limit",p===e?null:p>e?"player":"enemy");
+}
 function startMatch(s){
  if(s.phase!=="setup")throw new Error("match already started");
  const events=[];
@@ -41,12 +55,15 @@ function startMatch(s){
   for(let i=0;i<5;i++)draw(p);
   events.push({type:"hand.initialized",player:p.id,count:p.hand.length});
  }
- s.phase="playing";beginTurn(s,events);return events;
+ s.phase="playing";if(!checkElimination(s,events))beginTurn(s,events);return events;
 }
 function endTurn(s,actor){
  if(s.phase!=="playing"||actor!==s.active)throw new Error("invalid turn");
  const events=[{type:"turn.ended",player:actor,round:s.round}];
- s.active=actor==="player"?"enemy":"player";
+ const next=actor==="player"?"enemy":"player";
+ if(checkElimination(s,events))return events;
+ if(next===s.firstPlayer&&s.maxRounds!==null&&s.round>=s.maxRounds){finishByScore(s,events);return events;}
+ s.active=next;
  if(s.active===s.firstPlayer){s.round++;events.push({type:"round.started",round:s.round});}
  beginTurn(s,events);return events;
 }
@@ -93,7 +110,7 @@ function attack(s,actor,from,to,canTarget=canTargetOfficial){
  for(const [owner,slot,unit] of [[q,to,target],[p,from,source]]){
   if(unit.life===0){owner.field[slot]=null;owner.graveyard.push(unit.card);events.push({type:"creature.destroyed",player:owner.id,slot,instanceId:unit.card.instanceId});}
  }
- events.push({type:"attack.resolved",player:actor,from,to});return events;
+ events.push({type:"attack.resolved",player:actor,from,to});checkElimination(s,events);return events;
 }
 const api=Object.freeze({createState,createEventBus,startMatch,endTurn,summon,move,swap,attack,canTargetOfficial});
 if(typeof module==="object"&&module.exports)module.exports=api;
