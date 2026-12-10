@@ -8,8 +8,13 @@ function predictRisk(s,actor,from,to){
  if(!unit||copy.phase!=="playing")return 0;
  rules.endTurn(copy,actor);
  if(copy.phase!=="playing"||copy.active!==other)return 0;
- const damage=copy.players[other].field.reduce((sum,w,k)=>sum+(w?.ready&&rules.canTargetOfficial(copy,other,k,from)?w.card.attack:0),0);
- return damage>=unit.life?1:0;
+ // Resolve legal responses on the isolated board, stopping at elimination.
+ for(let k=0;k<10;k++){
+  const w=copy.players[other].field[k];
+  if(copy.phase!=="playing"||!copy.players[actor].field[from])break;
+  if(w?.ready&&w.card.attack>0&&rules.canTargetOfficial(copy,other,k,from))rules.attack(copy,other,k,from);
+ }
+ return copy.players[actor].field[from]?0:1;
 }
 function choose(s,actor="enemy"){
  if(s.phase!=="playing"||s.active!==actor)return null;
