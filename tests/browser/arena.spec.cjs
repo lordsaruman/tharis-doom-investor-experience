@@ -237,13 +237,14 @@ test('B01 graphics comparative frame measurements',async({page})=>{
 test('player swap preserves instance identities and consumes both actions',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});
  await page.goto('http://127.0.0.1:8765/index.html');
+ await page.evaluate(()=>{window.TharisArenaAI={...window.TharisArenaAI,step:(s,actor)=>window.TharisArenaState.endTurn(s,actor)};});
  await page.evaluate(async()=>{const data=await fetch('assets/arena-creature-catalog.snapshot.json').then(r=>r.json());const cheap=data.records.reduce((a,b)=>a.cost<b.cost?a:b);await window.tharisEnterArena({name:'Swap test',cards:Array(40).fill(cheap.image)},{name:'Tester'},{mode:'free'});});
  const d=page.locator('#tdBattle'),own=d.locator('[aria-label="Seu campo"] .td-arena-slot'),pass=page.locator('#tdPassFlag');
  const idle=()=>expect(d).toHaveAttribute('data-busy','false',{timeout:30000});
  await idle();await pass.click();await idle();
- await page.locator('#tdBattleHand button').first().click();await own.nth(0).click();await idle();
+ await page.locator('#tdBattleHand button').first().click();await own.nth(0).click();await idle();await expect(own.nth(0)).toHaveAttribute('data-filled','true');
  await pass.click();await idle();
- await page.locator('#tdBattleHand button').first().click();await own.nth(1).click();await idle();
+ await page.locator('#tdBattleHand button').first().click();await own.nth(1).click();await idle();await expect(own.nth(1)).toHaveAttribute('data-filled','true');
  await pass.click();await idle();
  await expect(own.nth(0)).toHaveAttribute('data-ready','true');await expect(own.nth(1)).toHaveAttribute('data-ready','true');
  const a=await own.nth(0).getAttribute('data-instance-id'),b=await own.nth(1).getAttribute('data-instance-id');expect(a).toBeTruthy();expect(b).toBeTruthy();expect(a).not.toBe(b);
