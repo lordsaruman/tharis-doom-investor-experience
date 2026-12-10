@@ -171,3 +171,7 @@ Approved auxiliary AI and tests integrated into preview only. Main untouched; Ef
 ## Threat evaluation checkpoint
 {"integratedEngine":48596093400,"integratedBrowser":48596093810,"previousBrowser":"cancelled","threatImplementation":"a5a8ad26375a9a5dca24fedf49c35ebeee68dda6","threatTest":"c2fb7e27128abd8bdb57fe4b537868f308f27bfa","runs":[],"promotion":"pending"}
 Keep preview/arena-pve unchanged while integrated Chromium runs to avoid cancellation. Threat heuristic experimental; main untouched; Effekseer standby.
+
+## Positional threat checkpoint
+{"approvedThreatRun":48596354034,"integratedBrowser":48596093810,"browserStatus":"in_progress","browserConclusion":null,"positionFix":"43164e98ebb37c4ef132239907ecd1598b8cd2eb","test":"ea504200f4b4fa84adf610bbfeafb2cf629b90ee","runs":[],"promotion":"pending"}
+Official target policy reused for immediate risk. Main untouched; Effekseer standby.
