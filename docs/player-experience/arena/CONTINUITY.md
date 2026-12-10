@@ -256,3 +256,6 @@ Full-match tests added on auxiliary branch; promotion awaits Chromium.
 
 ## Protocolo obrigatório de recorrências
 Antes de repetir uma operação que falhou, consultar `ERROR_REGISTRY.json`. Buscar por sintomas, código e componente. Aplicar soluções verificadas, registrar tentativas e resultados, atualizar recorrências apenas quando observadas. Se não houver correspondência, investigar causa, registrar evidências e continuar atividades independentes. Não declarar solução homologada sem validação. Ler este protocolo em toda retomada. Preservar main e Effekseer em standby.
+
+## Governança transversal obrigatória
+Consultar `docs/governance/ERROR_PROTOCOL.md` e `docs/governance/ERROR_REGISTRY.json` no início de cada retomada e diante de erros; atualizar registros junto aos commits.
