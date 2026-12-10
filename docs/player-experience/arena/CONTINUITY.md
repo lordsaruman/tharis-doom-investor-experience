@@ -20,3 +20,6 @@ Unique instance IDs per participant/deck index, summon validates turn, hand, slo
 
 ## A04 combat resolution
 Manual V4.5 R03.05 checked directly. Attack validates active actor, ready source, occupied enemy target and explicit target policy before mutation. Damage then retaliation even if lethal, then destruction and graveyard; ordered events returned. No default targeting policy: R03.02/R05.01–02 positional protections pending PE confirmation. Swap remains pending. tests/arena-combat.test.cjs authored, not executed. Next: establish target policy, expand combat tests, execute suite before integration, then AI. A00 browser gate open. No castles or printed abilities.
+
+## A04/A05 approved positional rules and AI
+User approved official positional rules. R02.05, R03.02, R05.01–02: rear slots 5–9, front 0–4 (adapter mapping to verify), natural shadows until own turn, front ally protection, swap consumes both actions. Attack enforces official targeting even with custom predicate. AI chooses legal summons and positive-score attacks or pass; deterministic heuristic, movement strategy pending. Tests authored, not executed. No integration. Next: victory/draw policy approval, run all tests, refine AI to avoid stalemates, browser gate. No castles.
