@@ -339,19 +339,19 @@
     }
   },
   "parallelValidation": {
-    "mainTest": "b3e9d2049ac0881d2bf6e21194ef5e8e57682475",
-    "mainEngine": 48595321962,
-    "mainBrowser": 48595321934,
-    "mainBrowserStatus": "in_progress",
-    "auxFailedRun": 48595366660,
-    "auxFix": "696b37bd8c0a2ea348f560c1e4419ee9e12c8534",
-    "auxRuns": [
+    "approvedAux": "696b37bd8c0a2ea348f560c1e4419ee9e12c8534",
+    "approvedRun": 48595538819,
+    "browserRun": 48595321934,
+    "browserStatus": "completed",
+    "efficiencyCommit": "5899a714ad2f23ee10253402375bb9e0aad01405",
+    "testCommit": "c8b91773926b73e6ecd7a67846df6e72a15fae3f",
+    "newRuns": [
       {
-        "id": 48595538819,
+        "id": 48595803860,
         "status": "in_progress",
         "conclusion": null
       }
     ],
-    "integration": "pending"
+    "integration": "pending browser gate"
   }
 }
