@@ -1,0 +1,36 @@
+name: Effekseer editor sample inventory
+on:
+  push:
+    branches: [preview/arena-pve]
+    paths: ['.github/workflows/effekseer-samples.yml']
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Retrieve official editor and enumerate sample projects
+        run: |
+          set -eu
+          mkdir -p /tmp/editor inventory
+          curl -fsSL https://api.github.com/repos/effekseer/Effekseer/releases/tags/1808 -o inventory/release.json
+          python3 - <<'PY'
+          import json,urllib.request,pathlib,hashlib
+          assets=json.load(open('inventory/release.json'))['assets']
+          candidates=[a for a in assets if 'linux' in a['name'].lower() and a['name'].lower().endswith(('.zip','.tar.gz','.tgz'))]
+          print([(a['name'],a['size']) for a in candidates])
+          assert len(candidates)==1
+          a=candidates[0]
+          p=pathlib.Path('/tmp/editor')/a['name']
+          urllib.request.urlretrieve(a['browser_download_url'],p)
+          assert a['digest']=='sha256:'+hashlib.sha256(p.read_bytes()).hexdigest()
+          pathlib.Path('inventory/archive.txt').write_text(str(p))
+          PY
+          archive=$(cat inventory/archive.txt)
+          case "$archive" in *.zip) unzip -Z1 "$archive";; *) tar -tf "$archive";; esac > inventory/files.txt
+          grep -Ei 'sample/.*(efkproj|\.efk$|license|licence)' inventory/files.txt | tee inventory/samples.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: official-editor-inventory
+          path: inventory/
