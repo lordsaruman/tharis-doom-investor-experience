@@ -65,3 +65,6 @@ c73c3faaebed9f577dff8b13ea787cb25f038533 separa benchmark sem vídeo; aafff4fbf4
 
 ## Atualização 15
 Pages independente lordsaruman/tharis-doom-cinema-beta, workflow f7a675cf7fcb2f8d5a17f4d5dddcf62421fa5f96, run 48613389917 segunda tentativa todos passos success. URL https://lordsaruman.github.io/tharis-doom-cinema-beta/#inicio; acesso HTTP externo não confirmado (ferramenta indisponível). Publicação fixa 489b9fb2f8f8b07946213ee6d07a353db02c7f09. Run 48612022189 todos jobs success; artefato 16436702460 recuperado e JSONs lidos: sem vídeo desktop mediana 16.7ms p95 33.4ms nav 237.8ms; mobile 16.7/16.8/194.8; reduced 16.7/16.8/182.9; overflow false todos. Desktop com vídeo mediana 33.4ms p95 50.1ms. Próximo: validação visual pelo usuário, reduzir p95 desktop, revisar recortes e áudio. Nenhuma alteração na main original.
+
+## Camadas independentes V14
+Importação 48628146457 success; 11 PNGs, 10 com alpha, manifesto posicoes.json. Fundo 1671x941 normalizado para 1672x941. Canvas integrado em 24cfc8ba46eed529780b9c34c0d35fb9ed66b2f5; testes adaptados em 11ec5fac864c6c6d71a360013d3f9f770990faa2; deformação aproximada das asas por tiras e ajuste água em 0bcd6cf2e7f9beddedea0d42d4ae3ad700246b36. Pendente regressão e inspeção de vídeos, qualidade dos recortes, publicação Pages somente após aprovação. Main não modificada.
