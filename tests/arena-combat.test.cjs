@@ -1,0 +1,12 @@
+const assert=require("node:assert/strict");
+const {createState,startMatch,endTurn,summon,attack}=require("../assets/js/arena-state.js");
+const card={id:"a",cost:1,attack:3,defense:3,life:3};
+const s=createState({playerDeck:[card],enemyDeck:[card],firstPlayer:"player"});
+startMatch(s);summon(s,"player",0,0);endTurn(s,"player");summon(s,"enemy",0,0);endTurn(s,"enemy");
+const before=JSON.stringify(s);assert.throws(()=>attack(s,"player",0,0,()=>false));assert.equal(JSON.stringify(s),before);
+const events=attack(s,"player",0,0,()=>true);
+assert.equal(s.players.player.field[0],null);assert.equal(s.players.enemy.field[0],null);
+assert.equal(s.players.player.graveyard.length,1);assert.equal(s.players.enemy.graveyard.length,1);
+assert.equal(events.filter(e=>e.type==="creature.destroyed").length,2);
+assert.ok(events.findIndex(e=>e.type==="creature.retaliated")<events.findIndex(e=>e.type==="creature.destroyed"));
+console.log("Arena combat tests passed");
