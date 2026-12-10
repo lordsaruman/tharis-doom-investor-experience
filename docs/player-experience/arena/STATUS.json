@@ -253,7 +253,7 @@
   "executionPriority": {
     "mode": "functional-first",
     "resumeFrom": "B02.2",
-    "next": "Resolve Chromium startup stall, validate both swaps, then promote verified Beta deployment only",
+    "next": "Validate isolated HTTP readiness and grouped Chromium; correct failures before promoting Beta alias",
     "preserveRoadmap": true,
     "lastFunctionalCommit": "a12a131b3da6c0ec1d21502cfc0c144d4f4788ff",
     "testCommit": "63460382b4d6e3e2759d12dd8aa46beb2f5add50"
@@ -301,13 +301,36 @@
     },
     "enemySwapTest": "63460382b4d6e3e2759d12dd8aa46beb2f5add50",
     "latestRuns": [
-      48594265984,
-      48594265973
+      {
+        "id": 48594561063,
+        "name": "Arena PvE tests",
+        "status": "in_progress",
+        "conclusion": null,
+        "run_number": 144,
+        "jobs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48594561063/jobs",
+        "logs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48594561063/logs",
+        "workflow_id": 448477542
+      },
+      {
+        "id": 48594561058,
+        "name": "Arena browser regression",
+        "status": "pending",
+        "conclusion": null,
+        "run_number": 111,
+        "jobs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48594561058/jobs",
+        "logs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48594561058/logs",
+        "workflow_id": 448503075
+      }
     ],
     "stableAlias": {
       "sha": "60c6f10cb6720173ad588856f2dbed8d7306d991",
       "state": "READY",
       "outdated": true
+    },
+    "workflowFix": "07c789e8e7a9e1fb47cfd472753f187adbc1e1ed",
+    "enemySwapEngineRun": {
+      "id": 48594265973,
+      "conclusion": "success"
     }
   }
 }
