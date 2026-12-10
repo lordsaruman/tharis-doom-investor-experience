@@ -5,18 +5,25 @@
   "status": "in_progress",
   "completed": [
     "branch isolation",
-    "initial roadmap"
+    "initial roadmap",
+    "integrity check",
+    "static dependency mapping",
+    "initial normative mapping",
+    "controller extraction",
+    "exact reconstruction verification"
   ],
   "pending": [
-    "normative validation",
     "visual baseline",
-    "regression tests",
-    "module extraction"
+    "browser regression tests",
+    "final normative confirmation"
   ],
   "castles": false,
   "creaturesOnly": true,
   "abilities": false,
   "characteristics": false,
   "victoryCondition": "pending_approval",
-  "runtimeChanges": false
+  "runtimeChanges": false,
+  "structuralChanges": true,
+  "controller": "assets/js/arena-controller.js",
+  "lastImplementationCommit": "3ead5cc6f82a1129eeef021a958cc228602373e0"
 }
