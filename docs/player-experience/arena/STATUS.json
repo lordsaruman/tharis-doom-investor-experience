@@ -1,7 +1,7 @@
 {
   "base": "1b473ba42ae673ced60da2a83d7c54b0ef159bd4",
   "branch": "preview/arena-pve",
-  "active": "B00.4",
+  "active": "B01.2",
   "status": "in_progress",
   "completed": [
     "branch isolation",
@@ -17,13 +17,16 @@
     "A08.4 tutorial rematch automated regression passed",
     "A08.5.2 automated acceptance: engine 48573143039 and Chromium 48573143101 success",
     "A08 automated acceptance: engine 48574432470 and Chromium 48574432526 success",
-    "B00.1 accumulated regression passed: 48575055368 / 48575055337"
+    "B00.1 accumulated regression passed: 48575055368 / 48575055337",
+    "B00 automated acceptance: 48576257697 (18/18), 48576257853 (11/11)",
+    "B01.1 static environment audit"
   ],
   "pending": [
     "manual audiovisual playtest",
     "final normative confirmation",
     "AI movement strategy",
-    "B00 browser validation and audiovisual manual review"
+    "B00 manual listening and acoustic latency",
+    "B01 rendered visual baseline"
   ],
   "castles": false,
   "creaturesOnly": true,
@@ -43,7 +46,8 @@
     "A06": "approved hybrid victory, 15 rounds, one point per elimination, equal score draw; regression passed",
     "A07": "automated acceptance passed; manual audiovisual review pending",
     "A08": "automated acceptance passed",
-    "B00": "Actual AudioContext state and measured impact test published; CI pending"
+    "B00": "automated acceptance passed",
+    "B01": "static audit complete; depth and composition next"
   },
   "positionalPolicy": "official approved",
   "testRun": {
@@ -118,5 +122,42 @@
       "workflow_id": 448477542
     }
   ],
-  "labRuns": []
+  "labRuns": [
+    {
+      "id": 48576257697,
+      "conclusion": "success",
+      "passed": 18
+    },
+    {
+      "id": 48576257853,
+      "conclusion": "success",
+      "passed": 11
+    }
+  ],
+  "labMeasurements": [
+    {
+      "speed": 0.5,
+      "duration": 5030,
+      "impact": 315.5,
+      "fps": 59.8,
+      "maxGap": 16.8,
+      "frames": 301
+    },
+    {
+      "speed": 1,
+      "duration": 2531,
+      "impact": 157.1,
+      "fps": 59.7,
+      "maxGap": 16.8,
+      "frames": 151
+    },
+    {
+      "speed": 2,
+      "duration": 1281,
+      "impact": 78.6,
+      "fps": 59.3,
+      "maxGap": 16.8,
+      "frames": 76
+    }
+  ]
 }
