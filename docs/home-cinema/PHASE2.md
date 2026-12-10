@@ -52,7 +52,7 @@ Checkpoint: f2fa24b1627057235c843042a0c7d75f3266aef1. Estado: gotículas de impa
 - [ ] C04.08 Validação
 
 ## C05 — Ambiente
-Checkpoint: pendente. Estado: planejado.
+Checkpoint: 1924210f8d627c67d2a867b05761fdb8668bda50. Estado: névoa do vale experimental; validação pendente.
 - [ ] C05.01 Máscara vale
 - [ ] C05.02 Névoa
 - [ ] C05.03 Vegetação
@@ -61,7 +61,7 @@ Checkpoint: pendente. Estado: planejado.
 - [ ] C05.06 Validação
 
 ## C06 — Profundidade
-Checkpoint: pendente. Estado: planejado.
+Checkpoint: 1924210f8d627c67d2a867b05761fdb8668bda50. Estado: parallax discreto de camadas; validação pendente.
 - [ ] C06.01 Planos
 - [ ] C06.02 Máscaras
 - [ ] C06.03 Parallax
@@ -77,7 +77,7 @@ Checkpoint: 8ad48cdaec0a985fddf30e7b3a1badc2326eb0b0. Estado: iluminação reati
 - [ ] C07.05 Validação
 
 ## C08 — Áudio
-Checkpoint: pendente. Estado: planejado.
+Checkpoint: 1924210f8d627c67d2a867b05761fdb8668bda50. Estado: água filtrada com panorama estéreo; validação pendente.
 - [ ] C08.01 Fontes
 - [ ] C08.02 Vento
 - [ ] C08.03 Água
@@ -96,3 +96,5 @@ Checkpoint: pendente. Estado: planejado.
 - [ ] C09.07 Vídeos
 - [ ] C09.08 Publicação
 Lote de testes C00/C07: 3f0921372d06fbf1819f083dfd5220ba923bea14. Recortes completos e anatomia ainda pendentes; raios e gotículas com coordenadas experimentais. Não homologado.
+
+Execução 48650053719: artwork, dragon-layers, browser e beta-package concluídos com sucesso. C00/C07 testes automatizados aprovados; homologação integral pendente. Recortes gráficos não reconstruídos neste lote; C01–C04 mantidos no checkpoint anterior. C05/C06/C08 protótipos sujeitos a validação.
