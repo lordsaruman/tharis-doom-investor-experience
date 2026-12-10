@@ -19,15 +19,15 @@ jobs:
           mkdir -p /tmp/effekseer
           cd /tmp/effekseer
           curl -fsSL --retry 3 "$base/EffekseerForWebGL1.80.8.zip" -o EffekseerForWebGL1.80.8.zip
-          curl -fsSL --retry 3 "$base/SHA256SUMS" -o SHA256SUMS
+          curl -fsSL --retry 3 https://api.github.com/repos/effekseer/Effekseer/releases/tags/1808 -o release.json
           python3 - <<'PY'
-          import re,pathlib
+          import json,re,pathlib
           name='EffekseerForWebGL1.80.8.zip'
-          rows=[line for line in pathlib.Path('SHA256SUMS').read_text().splitlines() if name in line]
-          assert len(rows)==1, 'Official checksum missing or ambiguous: '+repr(rows)
-          hashes=re.findall(r'(?<![0-9a-fA-F])[0-9a-fA-F]{64}(?![0-9a-fA-F])',rows[0])
-          assert len(hashes)==1, 'Invalid official checksum'
-          pathlib.Path('verified.sum').write_text(hashes[0]+'  '+name+'\n')
+          a=next(a for a in json.load(open('release.json'))['assets'] if a['name']==name)
+          digest=a.get('digest') or ''
+          assert re.fullmatch(r'sha256:[0-9a-f]{64}',digest), 'Release asset has no official SHA256 digest'
+          assert pathlib.Path(name).stat().st_size==a['size']
+          pathlib.Path('verified.sum').write_text(digest[7:]+'  '+name+'\n')
           PY
           sha256sum -c verified.sum
           unzip -q EffekseerForWebGL1.80.8.zip -d extracted
