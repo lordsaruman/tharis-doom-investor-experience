@@ -57,3 +57,6 @@ Browser run 48567842719 failed before tests: Playwright 1.51.1 does not support 
 
 ## A07.6
 Chromium retry 48567969648 succeeded (job 149227864922), initial smoke only. Controller c914f13846fcb0f0c831450e13ff071027faeb3e guards concurrent inspection/commands and settles cancelled combat; DOM state markers for regression. Expanded browser test cfc306a74a5d762954a88e1fa9226c17bb7ba486 covers combat flight, damage, cleanup and reopen; execution pending. Audio perception, visual quality, cancellation mid-flight and full browser match still need validation. No main merge or art changes.
+
+## A07.7
+Motor run 48568462985 passed. Browser run 48568462990: 1 pass, 1 failure waiting for combat FX. Suspected invalid target selection; no confirmed root cause yet. Controller commit 319a247d7f5283a501e55bf9d4388924da449f5c exposes official targetability and marks legal targets. Test commit d009c8edf5ac0017460aaa388e067625ad729de2 selects legal target and adds full 15-round browser match via UI with reduced motion. Rerun pending. No art/audio changes or main merge. Manual audiovisual review and mid-flight cancellation remain open.
