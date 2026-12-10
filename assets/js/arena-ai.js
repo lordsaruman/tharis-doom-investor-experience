@@ -13,7 +13,8 @@ function choose(s,actor="enemy"){
  const opensRear=lethal&&j<5&&q.field[j+5]&&!q.field[j+5].shadows;
  const rearBonus=opensRear&&allies.length?2:0;
  const exposedThreat=v.card.attack>0?p.field.filter((w,k)=>w&&w.life<=v.card.attack&&rules.canTargetOfficial(s,actor==="enemy"?"player":"enemy",j,k)).length:0;
- const threatBonus=lethal?Math.min(3,exposedThreat):0;
+ const futureThreat=v.card.attack>0?p.field.filter((w,k)=>k>=5&&w&&!w.shadows&&w.life<=v.card.attack&&p.field[k-5]&&p.field[k-5].life<=v.card.attack).length:0;
+ const threatBonus=lethal?Math.min(3,exposedThreat+futureThreat*0.5):0;
  const score=Math.min(u.card.attack,v.life)*2+(lethal?6+v.card.attack*.5:0)+(followup&&u.card.attack>0?2+Math.min(2,v.card.attack*.25):0)-Math.min(v.card.defense,u.life)-(survives?0:4)+rearBonus+threatBonus;
  if(score>0)options.push({type:"attack",from:i,to:j,score});}}
  for(let i=0;i<p.hand.length;i++){const c=p.hand[i];if(c.cost>p.supplies)continue;
