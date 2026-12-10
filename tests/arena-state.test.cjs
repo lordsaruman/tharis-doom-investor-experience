@@ -1,0 +1,14 @@
+const assert=require("node:assert/strict");
+const {createState,createEventBus}=require("../assets/js/arena-state.js");
+const card={id:"fixture",cost:1,attack:2,defense:1,life:3};
+const make=()=>createState({playerDeck:[card],enemyDeck:[card],firstPlayer:"player"});
+const s=make();
+assert.equal(s.phase,"setup");assert.equal(s.round,1);assert.equal(s.active,"player");
+assert.equal(s.players.player.field.length,10);assert.equal(s.players.enemy.field.length,10);
+assert.notEqual(s.players.player.deck,s.players.enemy.deck);
+assert.notEqual(s.players.player.field,make().players.player.field);
+assert.equal(s.players.player.deck[0].life,3);
+assert.throws(()=>createState({playerDeck:[{...card,life:0}],enemyDeck:[],firstPlayer:"player"}));
+assert.throws(()=>createState({playerDeck:[],enemyDeck:[],firstPlayer:"invalid"}));
+const bus=createEventBus();let count=0;const off=bus.subscribe(()=>count++);bus.subscribe(()=>{throw Error("fixture")});assert.equal(bus.publish({type:"test"}).length,1);off();bus.publish({type:"test"});assert.equal(count,1);
+console.log("Arena state foundation tests passed");
