@@ -6,7 +6,9 @@ function choose(s,actor="enemy"){
  const p=s.players[actor],q=s.players[actor==="enemy"?"player":"enemy"],options=[];
  for(let i=0;i<10;i++){const u=p.field[i];if(!u||!u.ready)continue;
  for(let j=0;j<10;j++){const v=q.field[j];if(!v||!rules.canTargetOfficial(s,actor,i,j))continue;
- const score=Math.min(u.card.attack,v.life)*2+(u.card.attack>=v.life?6:0)-Math.min(v.card.defense,u.life)-(v.card.defense>=u.life?4:0);
+ const lethal=u.card.attack>=v.life; const survives=u.life>v.card.defense;
+ const followup=!lethal&&p.field.some((w,k)=>k!==i&&w?.ready&&w.card.attack>=v.life-u.card.attack&&rules.canTargetOfficial(s,actor,k,j));
+ const score=Math.min(u.card.attack,v.life)*2+(lethal?6+v.card.attack*.5:0)+(followup&&u.card.attack>0?2:0)-Math.min(v.card.defense,u.life)-(survives?0:4);
  if(score>0)options.push({type:"attack",from:i,to:j,score});}}
  for(let i=0;i<p.hand.length;i++){const c=p.hand[i];if(c.cost>p.supplies)continue;
  for(let j=0;j<10;j++)if(!p.field[j])options.push({type:"summon",handIndex:i,slot:j,score:2+c.attack+c.defense+c.life+(j>=5?1:0)});}
@@ -16,8 +18,12 @@ function choose(s,actor="enemy"){
  if(i<5&&p.field[i+5])continue;
  if(!q.field.some(v=>v&&v.card.attack>=rear.life))continue;
  options.push({type:"move",from:i,to:j,score:1});}}
+ // Swap a threatened front unit with a healthier rear ally, only when both can act.
+ for(let j=0;j<5;j++){const a=p.field[j],b=p.field[j+5];if(!a?.ready||!b?.ready||a.shadows||b.shadows)continue;
+ const threats=q.field.filter(v=>v&&v.card.attack>=a.life&&v.card.attack<b.life);
+ if(threats.length&&b.life>a.life)options.push({type:"swap",from:j,to:j+5,score:1+Math.min(3,threats.length)});}
  options.sort((a,b)=>b.score-a.score);return options[0]||{type:"endTurn"};
 }
-function step(s,actor="enemy"){const a=choose(s,actor);if(!a)return [];switch(a.type){case "attack":return rules.attack(s,actor,a.from,a.to);case "move":return rules.move(s,actor,a.from,a.to);case "summon":return rules.summon(s,actor,a.handIndex,a.slot);default:return rules.endTurn(s,actor);}}
+function step(s,actor="enemy"){const a=choose(s,actor);if(!a)return [];switch(a.type){case "attack":return rules.attack(s,actor,a.from,a.to);case "swap":return rules.swap(s,actor,a.from,a.to);case "move":return rules.move(s,actor,a.from,a.to);case "summon":return rules.summon(s,actor,a.handIndex,a.slot);default:return rules.endTurn(s,actor);}}
 const api=Object.freeze({choose,step});if(typeof module==="object"&&module.exports)module.exports=api;else root.TharisArenaAI=api;
 })(typeof globalThis!=="undefined"?globalThis:this);
