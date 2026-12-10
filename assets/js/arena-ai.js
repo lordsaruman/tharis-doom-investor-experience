@@ -86,13 +86,19 @@ function rankActions(s,actor="enemy"){
 function applyCandidate(s,actor,a){
  switch(a.type){case "summon":return rules.summon(s,actor,a.handIndex,a.slot);case "attack":case "move":case "swap":return rules[a.type](s,actor,a.from,a.to);default:return rules.endTurn(s,actor);}
 }
+function selectCandidates(ranked){
+ if(!ranked.length)return [];
+ const candidates=[ranked[0]],types=new Set([ranked[0].type]);
+ for(const a of ranked){if(candidates.length>=4||a.score<=0)break;if(!types.has(a.type)){types.add(a.type);candidates.push(a);}}
+ const selected=new Set(candidates);
+ for(const a of ranked){if(candidates.length>=4||a.score<=0)break;if(!selected.has(a)){selected.add(a);candidates.push(a);}}
+ return candidates;
+}
 function planTurn(s,actor="enemy"){
  const ranked=rankActions(s,actor);if(!ranked.length)return null;
  let best=null;
  // Diversify first actions so equivalent summon slots do not monopolize the beam.
- const candidates=[ranked[0]];
- for(const a of ranked)if(a.score>0&&!candidates.some(b=>b.type===a.type)&&candidates.length<4)candidates.push(a);
- for(const a of ranked)if(a.score>0&&!candidates.includes(a)&&candidates.length<4)candidates.push(a);
+ const candidates=selectCandidates(ranked);
  for(const first of candidates){
   const copy=JSON.parse(JSON.stringify(s));applyCandidate(copy,actor,first);
   const second=first.type!=="endTurn"&&copy.phase==="playing"&&copy.active===actor?rankActions(copy,actor)[0]:null;
@@ -103,5 +109,5 @@ function planTurn(s,actor="enemy"){
 }
 function choose(s,actor="enemy"){return planTurn(s,actor)?.first||null;}
 function step(s,actor="enemy"){const a=choose(s,actor);if(!a)return [];switch(a.type){case "attack":return rules.attack(s,actor,a.from,a.to);case "swap":return rules.swap(s,actor,a.from,a.to);case "move":return rules.move(s,actor,a.from,a.to);case "summon":return rules.summon(s,actor,a.handIndex,a.slot);default:return rules.endTurn(s,actor);}}
-const api=Object.freeze({choose,step,predictRisk,repositionGain,actionCost,rankActions,planTurn});if(typeof module==="object"&&module.exports)module.exports=api;else root.TharisArenaAI=api;
+const api=Object.freeze({choose,step,predictRisk,repositionGain,actionCost,rankActions,planTurn,selectCandidates});if(typeof module==="object"&&module.exports)module.exports=api;else root.TharisArenaAI=api;
 })(typeof globalThis!=="undefined"?globalThis:this);
