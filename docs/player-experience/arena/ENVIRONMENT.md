@@ -1,0 +1,21 @@
+# B01.1 — Auditoria estática do ambiente
+Branch preview/arena-pve. Escopo: somente Arena, sem alterar regras ou artes.
+## Inventário vigente
+- Cenário: assets/arena-cenario-medieval-v5.webp, aplicado em tdArenaV5 e sobrescrito por tdArenaV7 (center/100% 100%).
+- Layout: tdArenaV4 limita largura/altura à proporção aproximada 1.776; tabuleiro inset 13% 18% 14% 18%, z-index 1; duas faixas com cinco colunas e duas linhas.
+- Slots: tdArenaMinimalSlotsFinal, borda discreta e proporção 889/1770.
+- Pilhas: arena-deck-v8.webp e arena-cemiterio-v8.webp; tdArenaPilesV7.
+- Perfis: arena-perfil-oponente-v6.webp e arena-perfil-jogador-v6.webp; tdArenaComponentsV6 e tdArenaPolishV9.
+- Efeitos ambientais: td-v6-effects, z-index 3, pointer-events none, overflow hidden; linha arcana, gema, fogo e bandeiras. tdArenaBeamBoundsV10 limita feixe; tdArenaPolishV9 usa recorte da arte do cenário nas bandeiras.
+- Suprimentos: tdArenaHandsSuppliesV11, z-index 9; mãos tdArenaHandMirrorV12.
+## Riscos e critérios
+Sobreposições CSS com !important e fundos antigos: não remover sem regressão. Preservar proporções, coordenadas, alvos, legibilidade, cliques e ordem de camadas. Efeitos ambientais não podem bloquear comandos, alterar estado ou sobreviver indevidamente ao encerramento. Movimento reduzido e qualidade gráfica devem ser testados. Não substituir cenário aprovado sem revisão visual.
+## Plano
+B01.2 profundidade/composição; B01.3 iluminação; B01.4 partículas; B01.5 integração; B01.6 qualidade gráfica; B01.7 homologação. Preferir camadas CSS isoladas, sem novas artes até avaliação. Capturas em resoluções distintas e comparação visual manual pendentes. Auditoria de código, não inspeção visual renderizada.
+## Referência B00
+Chromium 48576257853, job 149257491922, commit 5811215cd9b46006cfda411e0cf77db8e7c3d131, 11/11; motor 48576257697, 18/18.
+Velocidade | duração observada ms | impacto ms | FPS | maior intervalo ms | quadros
+0.5 | 5030 | 315.5 | 59.8 | 16.8 | 301
+1 | 2531 | 157.1 | 59.7 | 16.8 | 151
+2 | 1281 | 78.6 | 59.3 | 16.8 | 76
+AudioContext running/closed aprovado. Chromium headless Ubuntu 22.04; não comprova latência acústica ou desempenho doméstico.
