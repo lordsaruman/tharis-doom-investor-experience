@@ -34,3 +34,6 @@ CI verification: run 48563723384, job 149212653910 completed successfully, inclu
 
 ## A07.2 session bridge
 arena-session.js maps commands to rules/AI and tutorial, serializes animation lifecycle, renders authoritative snapshots even on animation failure, closes session. index loads four modules before unchanged legacy controller. No DOM commands wired; card catalog mapping and browser regression remain pending. Added arena-session.test.cjs. Next verify CI, inspect real card schema, wire opt-in controller and browser tests. Main unchanged.
+
+## A07.3 catalog checkpoint
+PE index public cards contain name/image/faction/rarity only. Inspected PE assets and gallery and manager data directories; manager drafts not authoritative published library. Strict arena-catalog.js resolves exact image keys against verified creature records, rejects missing attributes/noncreatures, preserves copies. Loaded before session; legacy controller unchanged. Need authoritative published library export with image mapping before wiring live commands. Tests authored; CI pending.
