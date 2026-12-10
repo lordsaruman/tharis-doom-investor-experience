@@ -987,5 +987,14 @@
     "cause": "48619051642 trace: pointerdown DIV outside hand, pointerup IMG index 6, click DIV outside hand. Hover transforms moving button hitbox are candidate underlying mechanism.",
     "solution": "Keep button hitbox stationary; apply fan and hover transforms only to non-interactive image. Validate paired regressions and visual geometry.",
     "status": "pending-validation"
+  },
+  "b03CombatIdentityCheckpoint": {
+    "implementation": "7b00637b51d9e905c8436f79fa09057f9d0942f7",
+    "tests": "ecd68e2fe64253cdf3e21d51ca94edb4f4b4d438",
+    "previousEngine": 48663438189,
+    "previousBrowser": 48663438244,
+    "validation": "pending",
+    "main": "untouched",
+    "effekseer": "standby"
   }
 }
