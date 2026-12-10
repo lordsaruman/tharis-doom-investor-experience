@@ -77,11 +77,13 @@
       "symptom": "Player swap fixture loses front creature before swap",
       "cause": "Not established. Missing front unit despite enemy cost restriction; investigate selection and dispatch before readiness.",
       "solution": "Instrument real session dispatch, round, supplies, field and graveyard; assert card selection and successful summon immediately; keyboard activation avoids overlapping hand pointer geometry.",
-      "status": "pending-validation",
+      "status": "mitigated",
       "recurrences": 2,
       "attempts": [
-        "Enemy cost 10 fixture: failed again in 48612141633"
-      ]
+        "Enemy cost 10 fixture: failed again in 48612141633",
+        "Keyboard activation and immediate summon assertions passed; mouse comparison pending"
+      ],
+      "evidence": "48612891776: 20/20; trace confirms summons slots 0 and 1, both ready round 4, graveyard 0. Keyboard selection passed; mouse cause not yet established."
     }
   ]
 }

@@ -256,6 +256,28 @@ test('player swap preserves instance identities and consumes both actions',async
  await page.locator('#tdBattleExit').click();
 });
 
+test('player swap using mouse preserves instance identities and consumes both actions',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.goto('http://127.0.0.1:8765/index.html');
+ await page.evaluate(()=>{const original=window.TharisArenaSession;window.TharisArenaSession={...original,createSession(config,view){const session=original.createSession({...config,enemyDeck:config.enemyDeck.map(c=>({...c,cost:10}))},view);window.__swapTrace=[];return {...session,get busy(){return session.busy},async dispatch(c){try{return await session.dispatch(c)}finally{const s=session.snapshot().state;window.__swapTrace.push({command:c,round:s.round,active:s.active,supplies:s.players.player.supplies,field:s.players.player.field.map(u=>u&&{id:u.card.instanceId,ready:u.ready,life:u.life}),graveyard:s.players.player.graveyard.length})}}}}}});
+ await page.evaluate(async()=>{const data=await fetch('assets/arena-creature-catalog.snapshot.json').then(r=>r.json());const cheap=data.records.reduce((a,b)=>a.cost<b.cost?a:b);await window.tharisEnterArena({name:'Swap test',cards:Array(40).fill(cheap.image)},{name:'Tester'},{mode:'free'});});
+ const d=page.locator('#tdBattle'),own=d.locator('[aria-label="Seu campo"] .td-arena-slot'),pass=page.locator('#tdPassFlag');
+ const idle=()=>expect(d).toHaveAttribute('data-busy','false',{timeout:30000});
+ const summon=async slot=>{const card=page.locator('#tdBattleHand button').last();await card.click();await expect(card).toHaveAttribute('aria-pressed','true');await own.nth(slot).click();await idle();const trace=await page.evaluate(()=>window.__swapTrace);expect(trace.at(-1)?.command.type,JSON.stringify(trace)).toBe('summon');await expect(own.nth(slot)).toHaveAttribute('data-filled','true');};
+ await idle();await pass.click();await idle();
+ await summon(0);
+ await pass.click();await idle();
+ await summon(1);
+ await pass.click();await idle();
+ console.log('SWAP_TRACE',JSON.stringify(await page.evaluate(()=>window.__swapTrace)));await expect(own.nth(0)).toHaveAttribute('data-ready','true');await expect(own.nth(1)).toHaveAttribute('data-ready','true');
+ const a=await own.nth(0).getAttribute('data-instance-id'),b=await own.nth(1).getAttribute('data-instance-id');expect(a).toBeTruthy();expect(b).toBeTruthy();expect(a).not.toBe(b);
+ await own.nth(0).click();await own.nth(1).click();await idle();
+ await expect(own.nth(0)).toHaveAttribute('data-instance-id',b);await expect(own.nth(1)).toHaveAttribute('data-instance-id',a);
+ await expect(own.nth(0)).toHaveAttribute('data-ready','false');await expect(own.nth(1)).toHaveAttribute('data-ready','false');
+ await expect(d).toHaveAttribute('data-last-reposition','creatures.swapped');await expect(d).toHaveAttribute('data-reposition-side','player');
+ await page.locator('#tdBattleExit').click();
+});
+
 test('enemy tactical swap reaches real controller and preserves identities',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});
  await page.goto('http://127.0.0.1:8765/index.html');

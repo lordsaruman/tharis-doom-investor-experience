@@ -265,3 +265,5 @@ Chromium 48609744453: 18 passed, 2 failed. ERR-006/007 candidate fixes; pending 
 48-match comparative benchmark: defensive 5 wins/7 losses unchanged, deaths 204→203, moves 7→8, swaps 2→3; 12 balanced traces identical. Engine 48612141475 success. Browser in_progress null.
 
 48612141633: 19/20; reopen passed, swap failed despite enemy cost restriction. Instrument actual session dispatch and assert summon immediately; pending CI.
+
+48612891776 Chromium 20/20, keyboard swap trace confirmed. Added identical mouse variant to isolate input modality. Pending grouped validation.
