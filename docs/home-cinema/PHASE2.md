@@ -12,7 +12,7 @@ Checkpoint: 8ad48cdaec0a985fddf30e7b3a1badc2326eb0b0. Estado: implementação in
 - [ ] C00.06 Fallback e decisão
 
 ## C01 — Céu
-Checkpoint: pendente. Estado: planejado.
+Checkpoint: f2fa24b1627057235c843042a0c7d75f3266aef1. Estado: raios experimentais; validação pendente.
 - [ ] C01.01 Máscaras nuvens
 - [ ] C01.02 Camadas nuvens
 - [ ] C01.03 Vento
@@ -21,7 +21,7 @@ Checkpoint: pendente. Estado: planejado.
 - [ ] C01.06 Validação
 
 ## C02 — Meredith
-Checkpoint: pendente. Estado: planejado.
+Checkpoint: f2fa24b1627057235c843042a0c7d75f3266aef1. Estado: amplitude cabelo refinada; validação pendente.
 - [ ] C02.01 Máscara corpo
 - [ ] C02.02 Respiração
 - [ ] C02.03 Recorte cabelo
@@ -32,7 +32,7 @@ Checkpoint: pendente. Estado: planejado.
 - [ ] C02.08 Validação
 
 ## C03 — Dragão
-Checkpoint: pendente. Estado: planejado.
+Checkpoint: f2fa24b1627057235c843042a0c7d75f3266aef1. Estado: trajetória experimental; validação pendente.
 - [ ] C03.01 Recorte corpo
 - [ ] C03.02 Asa esquerda
 - [ ] C03.03 Asa direita
@@ -41,7 +41,7 @@ Checkpoint: pendente. Estado: planejado.
 - [ ] C03.06 Validação
 
 ## C04 — Água
-Checkpoint: pendente. Estado: planejado.
+Checkpoint: f2fa24b1627057235c843042a0c7d75f3266aef1. Estado: gotículas de impacto; validação pendente.
 - [ ] C04.01 Recortes completos
 - [ ] C04.02 Fluxo
 - [ ] C04.03 Espuma
@@ -95,3 +95,4 @@ Checkpoint: pendente. Estado: planejado.
 - [ ] C09.06 Navegação
 - [ ] C09.07 Vídeos
 - [ ] C09.08 Publicação
+Lote de testes C00/C07: 3f0921372d06fbf1819f083dfd5220ba923bea14. Recortes completos e anatomia ainda pendentes; raios e gotículas com coordenadas experimentais. Não homologado.
