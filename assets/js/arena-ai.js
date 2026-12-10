@@ -83,7 +83,21 @@ function rankActions(s,actor="enemy"){
  const priority={attack:0,summon:1,move:2,swap:3,endTurn:4};
  options.sort((a,b)=>b.score-a.score||(a.score<=0?Number(b.type==="endTurn")-Number(a.type==="endTurn"):0)||priority[a.type]-priority[b.type]);return options;
 }
-function choose(s,actor="enemy"){return rankActions(s,actor)[0]||null;}
+function applyCandidate(s,actor,a){
+ switch(a.type){case "summon":return rules.summon(s,actor,a.handIndex,a.slot);case "attack":case "move":case "swap":return rules[a.type](s,actor,a.from,a.to);default:return rules.endTurn(s,actor);}
+}
+function planTurn(s,actor="enemy"){
+ const ranked=rankActions(s,actor);if(!ranked.length)return null;
+ let best=null;
+ for(const first of ranked.slice(0,4)){
+  const copy=JSON.parse(JSON.stringify(s));applyCandidate(copy,actor,first);
+  const second=first.type!=="endTurn"&&copy.phase==="playing"&&copy.active===actor?rankActions(copy,actor)[0]:null;
+  const score=first.score+.5*Math.max(0,second?.score??0);
+  if(!best||score>best.score)best={first,second,score};
+ }
+ return best;
+}
+function choose(s,actor="enemy"){return planTurn(s,actor)?.first||null;}
 function step(s,actor="enemy"){const a=choose(s,actor);if(!a)return [];switch(a.type){case "attack":return rules.attack(s,actor,a.from,a.to);case "swap":return rules.swap(s,actor,a.from,a.to);case "move":return rules.move(s,actor,a.from,a.to);case "summon":return rules.summon(s,actor,a.handIndex,a.slot);default:return rules.endTurn(s,actor);}}
-const api=Object.freeze({choose,step,predictRisk,repositionGain,actionCost,rankActions});if(typeof module==="object"&&module.exports)module.exports=api;else root.TharisArenaAI=api;
+const api=Object.freeze({choose,step,predictRisk,repositionGain,actionCost,rankActions,planTurn});if(typeof module==="object"&&module.exports)module.exports=api;else root.TharisArenaAI=api;
 })(typeof globalThis!=="undefined"?globalThis:this);
