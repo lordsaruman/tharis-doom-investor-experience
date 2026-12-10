@@ -20,7 +20,8 @@
     "B00.1 accumulated regression passed: 48575055368 / 48575055337",
     "B00 automated acceptance: 48576257697 (18/18), 48576257853 (11/11)",
     "B01.1 static environment audit",
-    "B01.2 automated acceptance: Chromium 48577289144 12/12; engine 48577288744 success"
+    "B01.2 automated acceptance: Chromium 48577289144 12/12; engine 48577288744 success",
+    "B01.3 automated acceptance: Chromium 48578091476 success; engine 48578091426 18/18"
   ],
   "pending": [
     "manual audiovisual playtest",
@@ -48,7 +49,7 @@
     "A07": "automated acceptance passed; manual audiovisual review pending",
     "A08": "automated acceptance passed",
     "B00": "automated acceptance passed",
-    "B01": "particles implemented; B01.3 browser acceptance pending consolidated regression"
+    "B01": "B01.3 accepted; B01.4 browser pending"
   },
   "positionalPolicy": "official approved",
   "testRun": {
@@ -161,5 +162,14 @@
       "frames": 76
     }
   ],
-  "environmentRuns": []
+  "environmentRuns": [
+    {
+      "id": 48578595936,
+      "conclusion": "success"
+    },
+    {
+      "id": 48578595889,
+      "status": "in_progress"
+    }
+  ]
 }
