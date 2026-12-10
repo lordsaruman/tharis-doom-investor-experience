@@ -101,7 +101,9 @@ function planTurn(s,actor="enemy"){
  const candidates=selectCandidates(ranked);
  for(const first of candidates){
   const copy=JSON.parse(JSON.stringify(s));applyCandidate(copy,actor,first);
-  const second=first.type!=="endTurn"&&copy.phase==="playing"&&copy.active===actor?rankActions(copy,actor)[0]:null;
+  const p=copy.players[actor];
+  const canContinue=p.field.some(u=>u?.ready)|| (p.field.some(u=>!u)&&p.hand.some(c=>c.cost<=p.supplies));
+  const second=first.type!=="endTurn"&&copy.phase==="playing"&&copy.active===actor?(canContinue?rankActions(copy,actor)[0]:{type:"endTurn",score:0}):null;
   const score=first.score+.5*Math.max(0,second?.score??0);
   if(!best||score>best.score)best={first,second,score};
  }
