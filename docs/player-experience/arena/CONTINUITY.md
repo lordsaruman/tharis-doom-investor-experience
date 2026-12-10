@@ -149,3 +149,6 @@ Test commit 63460382b4d6e3e2759d12dd8aa46beb2f5add50 uses deterministic session 
 
 ## Chromium diagnostics checkpoint
 Engine 48594265973 success; Chromium 48594265984 in progress at combined HTTP/test step; logs returned BlobNotFound. Workflow 07c789e8e7a9e1fb47cfd472753f187adbc1e1ed separates bounded HTTP readiness from grouped Playwright tests and failure diagnostics. Root cause not proven. New runs: [{"id":48594561063,"status":"in_progress","conclusion":null},{"id":48594561058,"status":"pending","conclusion":null}]. Stable Beta promotion gated on browser success. Main untouched; Effekseer standby.
+
+## HTTP readiness verified
+48594561063 engine completed successfully. Chromium 48594561058 step 6 HTTP readiness passed; step 7 grouped tests in progress. No confirmed browser failure or acceptance yet. No runtime changes or new CI triggers. Stable Beta promotion remains gated. Main untouched; Effekseer standby.
