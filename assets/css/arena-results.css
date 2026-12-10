@@ -11,3 +11,10 @@
 
 #tdBattle #tdArenaResults button+button{margin-left:10px}
 #tdBattle #tdArenaResults button:disabled{opacity:.5;cursor:default}
+
+#tdArenaHistory{width:min(640px,90vw);max-height:85vh;overflow:auto;padding:24px;background:linear-gradient(#171713ed,#11100fed),url('../arena-textura-pedra-v4.webp') center/cover;color:#e6d5b5;border:1px solid #9b8051;border-radius:8px}
+#tdArenaHistory h2{font-family:Georgia,serif;color:#d5bb82;text-align:center}
+#tdArenaHistory details{border:1px solid #514633;padding:12px;margin:8px 0;background:#222019}
+#tdArenaHistory summary{cursor:pointer;color:#d5bb82}
+#tdArenaHistory table{width:100%;text-align:center}#tdArenaHistory th{text-align:left}
+#tdArenaHistory select,#tdArenaHistory button{background:#29241b;color:#e6d5b5;border:1px solid #9b8051;padding:8px}
