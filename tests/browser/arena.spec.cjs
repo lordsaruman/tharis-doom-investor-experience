@@ -231,3 +231,5 @@ test('B01 graphics comparative frame measurements',async({page})=>{
  }
  await page.locator('#tdBattleExit').click();
 });
+
+ test('portal validates deck and enters free battle through UI',async({page})=>{await page.goto('http://127.0.0.1:8765/index.html');await page.evaluate(()=>{const spell=window.tharisPublicCards.find(c=>c[0]==='Animar os Mortos')[1];sessionStorage.setItem('tharis-demo-decks',JSON.stringify([{name:'Incompatível',cards:Array(10).fill(spell)}]));sessionStorage.setItem('tharis-demo-shop',JSON.stringify({collection:Array(10).fill(spell)}));});await page.locator('nav a[href="#arena"]').click();await expect(page.locator('#sbArenaPrepare')).toBeEnabled();await page.locator('#sbArenaDeck').selectOption('1');await expect(page.locator('#sbArenaPrepare')).toBeDisabled();await page.locator('#sbArenaDeck').selectOption('0');await page.locator('#sbArenaMode').selectOption('free');await page.locator('#sbArenaPrepare').click();await expect(page.locator('#tdBattle')).toBeVisible();await expect(page.locator('#tdBattle')).toHaveAttribute('data-busy','false',{timeout:20000});await page.locator('#tdBattleExit').click();});
