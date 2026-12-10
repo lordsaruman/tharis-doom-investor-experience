@@ -6,10 +6,13 @@ function choose(s,actor="enemy"){
  const p=s.players[actor],q=s.players[actor==="enemy"?"player":"enemy"],options=[];
  for(let i=0;i<10;i++){const u=p.field[i];if(!u||!u.ready)continue;
  for(let j=0;j<10;j++){const v=q.field[j];if(!v||!rules.canTargetOfficial(s,actor,i,j))continue;
+ if(u.card.attack===0)continue;
  const lethal=u.card.attack>=v.life; const survives=u.life>v.card.defense;
  const allies=p.field.filter((w,k)=>k!==i&&w?.ready&&w.card.attack>0&&rules.canTargetOfficial(s,actor,k,j));
  const followup=!lethal&&allies.reduce((sum,w)=>sum+w.card.attack,0)>=v.life-u.card.attack;
- const score=Math.min(u.card.attack,v.life)*2+(lethal?6+v.card.attack*.5:0)+(followup&&u.card.attack>0?2+Math.min(2,v.card.attack*.25):0)-Math.min(v.card.defense,u.life)-(survives?0:4);
+ const opensRear=lethal&&j<5&&q.field[j+5]&&!q.field[j+5].shadows;
+ const rearBonus=opensRear&&allies.length?2:0;
+ const score=Math.min(u.card.attack,v.life)*2+(lethal?6+v.card.attack*.5:0)+(followup&&u.card.attack>0?2+Math.min(2,v.card.attack*.25):0)-Math.min(v.card.defense,u.life)-(survives?0:4)+rearBonus;
  if(score>0)options.push({type:"attack",from:i,to:j,score});}}
  for(let i=0;i<p.hand.length;i++){const c=p.hand[i];if(c.cost>p.supplies)continue;
  for(let j=0;j<10;j++)if(!p.field[j])options.push({type:"summon",handIndex:i,slot:j,score:2+c.attack+c.defense+c.life+(j>=5?1:0)});}
