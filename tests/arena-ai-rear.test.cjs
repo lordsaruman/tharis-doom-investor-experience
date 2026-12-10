@@ -5,3 +5,5 @@ test('AI does not waste an action on zero damage',()=>{const s=rules.createState
 
 test('summon prefers protecting threatened rear ally',()=>{const s=rules.createState({playerDeck:[],enemyDeck:[],firstPlayer:'enemy',maxRounds:null});rules.startMatch(s);s.players.enemy.field[7]=unit('rear',0,1);s.players.player.field[0]=unit('threat',3,5);s.players.enemy.hand.push(unit('guard',1,8).card);assert.equal(ai.choose(s).slot,2);});
 test('summon prefers rear behind existing guard',()=>{const s=rules.createState({playerDeck:[],enemyDeck:[],firstPlayer:'enemy',maxRounds:null});rules.startMatch(s);s.players.enemy.field[3]=unit('guard',0,8);s.players.enemy.hand.push(unit('rear',1,2).card);assert.equal(ai.choose(s).slot,8);});
+
+test('equivalent summons prefer lower cost and preserve supplies',()=>{const s=rules.createState({playerDeck:[],enemyDeck:[],firstPlayer:'enemy',maxRounds:null});rules.startMatch(s);s.players.enemy.supplies=5;s.players.enemy.hand.push({...unit('expensive',2,4).card,cost:4},{...unit('efficient',2,4).card,cost:1});assert.equal(ai.choose(s).handIndex,1);ai.step(s);assert.equal(s.players.enemy.supplies,4);});
