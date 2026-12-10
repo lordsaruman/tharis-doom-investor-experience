@@ -17,7 +17,7 @@ function createState(config){
  if(!config||!Array.isArray(config.playerDeck)||!Array.isArray(config.enemyDeck))throw new TypeError("decks required");
  const first=config.firstPlayer;
  if(first!=="player"&&first!=="enemy")throw new RangeError("firstPlayer");
- return {phase:"setup",round:1,active:first,firstPlayer:first,players:{player:participant("player",config.playerDeck),enemy:participant("enemy",config.enemyDeck)},result:null,maxRounds:config.maxRounds===undefined?null:integer(config.maxRounds,"maxRounds",1,1000)};
+ return {phase:"setup",round:1,active:first,firstPlayer:first,players:{player:participant("player",config.playerDeck),enemy:participant("enemy",config.enemyDeck)},result:null,maxRounds:config.maxRounds===null?null:config.maxRounds===undefined?15:integer(config.maxRounds,"maxRounds",1,1000)};
 }
 function createEventBus(){
  const listeners=new Set();
