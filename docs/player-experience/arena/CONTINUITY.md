@@ -5,3 +5,6 @@ Proposta pendente: derrota por ausência de criaturas no campo, mão e deck; ver
 A00 iniciado: branch isolada e documentação. Próximo: verificar fontes normativas, inventariar seletores e funções de #tdBattle em index.html, registrar baseline e testes; depois extrair módulos sem mudança visual.
 Não alterar Forja, Gerenciador ou outras seções. Preservar combatFX, combatSound, flutuação, rastros, tremor, pouso, compra e invocação.
 Testes de navegador ainda não realizados.
+
+## Checkpoint A00 — controller extraction
+Controller moved verbatim to assets/js/arena-controller.js; index.html loads it synchronously at original location. Exact reconstruction verified against baseline. Implementation commit 3ead5cc6f82a1129eeef021a958cc228602373e0. No browser execution yet. Next: regression checklist and independent PvE state module; do not integrate until baseline tests pass. Victory and positional simplifications pending.
