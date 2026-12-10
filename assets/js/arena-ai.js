@@ -89,7 +89,11 @@ function applyCandidate(s,actor,a){
 function planTurn(s,actor="enemy"){
  const ranked=rankActions(s,actor);if(!ranked.length)return null;
  let best=null;
- for(const first of ranked.slice(0,4)){
+ // Diversify first actions so equivalent summon slots do not monopolize the beam.
+ const candidates=[ranked[0]];
+ for(const a of ranked)if(a.score>0&&!candidates.some(b=>b.type===a.type)&&candidates.length<4)candidates.push(a);
+ for(const a of ranked)if(a.score>0&&!candidates.includes(a)&&candidates.length<4)candidates.push(a);
+ for(const first of candidates){
   const copy=JSON.parse(JSON.stringify(s));applyCandidate(copy,actor,first);
   const second=first.type!=="endTurn"&&copy.phase==="playing"&&copy.active===actor?rankActions(copy,actor)[0]:null;
   const score=first.score+.5*Math.max(0,second?.score??0);
