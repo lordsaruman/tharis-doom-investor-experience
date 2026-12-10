@@ -794,5 +794,40 @@
     "approvedRun": 48633501157,
     "tests": 21,
     "status": "functional approved; visual pending"
+  },
+  "b03IntegratedInteraction": {
+    "baseline": "ea6c5f73ff7548bf2fe8485e6836cc85b4d58593",
+    "combatEventIdentities": true,
+    "selectionCancellation": true,
+    "repositionLegalHighlights": true,
+    "unavailableSwapFeedback": true,
+    "tests": {
+      "source": "1251396e4ce384133e399a9fe05d1e0f1574fb61",
+      "auxiliaryEngine": {
+        "run": 48664153090,
+        "passed": 62
+      },
+      "auxiliaryBrowser": {
+        "run": 48664153123,
+        "passed": 21
+      },
+      "principalEngine": {
+        "run": 48673785915,
+        "passed": 60
+      },
+      "principalBrowser": {
+        "run": 48673785760,
+        "status": "in_progress",
+        "conclusion": null
+      }
+    },
+    "integrationCommits": [
+      "a6fe97aaec942afabec520cf8bf61c9e0a48536c",
+      "ea6c5f73ff7548bf2fe8485e6836cc85b4d58593"
+    ],
+    "visualAcceptance": "pending",
+    "main": "untouched",
+    "effekseer": "standby",
+    "production": "not published"
   }
 }

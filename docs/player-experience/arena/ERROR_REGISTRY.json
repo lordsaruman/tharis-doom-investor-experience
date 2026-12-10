@@ -40,7 +40,23 @@
       "solution": "Executar operação concreta, consultar resultados, dividir trabalho e usar caminhos alternativos; não atribuir falha sem evidência",
       "evidence": "Commits 142b3a9 e 405a467 publicados após retomada",
       "status": "mitigated",
-      "recurrences": null
+      "recurrences": null,
+      "sharedRecoveryV2": {
+        "source": "lordsaruman/tharis-doom-manager",
+        "commit": "8e23306833c7c3375f5bee72ccbc50d3600a47e7",
+        "run": 48663870666,
+        "conclusion": "success",
+        "classification": "A seguido de C; três recorrências sem chamada, recuperação por leitura única; causa não determinada",
+        "protocol": "docs/governance/ERROR_PROTOCOL.md"
+      },
+      "recoveryObservations": [
+        {
+          "date": "2026-12-10",
+          "classification": "C",
+          "evidence": "Explicit GitHub plugin selected in user prompt; read current Git refs, manager ERR-003 V2, Arena checkpoints; created and verified B03 commits a6fe97a and ea6c5f7. CI engine 48673785915 passed 60/60; browser 48673785760 still running. This confirms one successful execution, not the root cause of previous interruptions.",
+          "status": "mitigated"
+        }
+      ]
     },
     {
       "id": "ERR-004",

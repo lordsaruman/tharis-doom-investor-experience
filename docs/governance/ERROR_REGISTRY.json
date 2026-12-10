@@ -48,7 +48,15 @@
         "conclusion": "success",
         "classification": "A seguido de C; três recorrências sem chamada, recuperação por leitura única; causa não determinada",
         "protocol": "docs/governance/ERROR_PROTOCOL.md"
-      }
+      },
+      "recoveryObservations": [
+        {
+          "date": "2026-12-10",
+          "classification": "C",
+          "evidence": "Explicit GitHub plugin selected in user prompt; read current Git refs, manager ERR-003 V2, Arena checkpoints; created and verified B03 commits a6fe97a and ea6c5f7. CI engine 48673785915 passed 60/60; browser 48673785760 still running. This confirms one successful execution, not the root cause of previous interruptions.",
+          "status": "mitigated"
+        }
+      ]
     },
     {
       "id": "ERR-004",
