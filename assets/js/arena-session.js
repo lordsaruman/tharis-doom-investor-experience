@@ -6,9 +6,10 @@ const ai=common?require("./arena-ai.js"):root.TharisArenaAI;
 const tutorial=common?require("./arena-tutorial.js"):root.TharisArenaTutorial;
 function createSession(config,view){
  if(!view||typeof view.render!=="function")throw new TypeError("view.render");
- const state=rules.createState(config),guide=tutorial.createTutorial();
+ const mode=config.mode??"tutorial";if(!["tutorial","free"].includes(mode))throw new RangeError("invalid mode");
+ const state=rules.createState(config),guide=mode==="tutorial"?tutorial.createTutorial():null;
  let busy=false,closed=false;
- function snapshot(){return {state:JSON.parse(JSON.stringify(state)),tutorial:guide.snapshot()};}
+ function snapshot(){return {state:JSON.parse(JSON.stringify(state)),mode,tutorial:guide?guide.snapshot():null};}
  async function dispatch(command){
   if(closed||busy)throw new Error("session unavailable");
   busy=true;
@@ -25,7 +26,7 @@ function createSession(config,view){
     case "enemy":events=ai.step(state,"enemy");break;
     default:throw new Error("unknown command");
    }
-   for(const event of events)guide.observe(event);
+   for(const event of events)guide?.observe(event);
    const next=snapshot();
    try{if(view.animate)await view.animate(events,next);}
    finally{if(!closed)view.render(next);}
