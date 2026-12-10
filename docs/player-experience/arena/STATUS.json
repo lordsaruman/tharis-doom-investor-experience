@@ -426,5 +426,22 @@
     "tests": "536f31691ef51828781d612538495115e7d80653",
     "runs": [],
     "productionInteractive": "pending"
+  },
+  "responseCheckpoint": {
+    "production": {
+      "deployment": "dpl_5X2sS1VxM9tRHJtSr4JTvCMNUb7J",
+      "commit": "4df97591bf59d21019cb3e4621ff0f8d92ca1c3e",
+      "status": "READY"
+    },
+    "approved": [
+      48597313258,
+      48597314052,
+      48597617980,
+      48599186589
+    ],
+    "integrated": "62d2a34116fe5eb2de9138eb01a28ff94df2cba0",
+    "browser": 48599186484,
+    "experimental": "89ea27232091d435bafbd316bad75b9cabe6786a",
+    "interactive": "pending"
   }
 }
