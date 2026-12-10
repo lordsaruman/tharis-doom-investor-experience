@@ -17,3 +17,6 @@ Implemented startMatch/endTurn, initial five cards, normal draw at own turn star
 
 ## A03 summon and movement
 Unique instance IDs per participant/deck index, summon validates turn, hand, slot and supplies before mutation; units start unready and refresh next own turn; movement to empty slot consumes action. Tests in tests/arena-summon.test.cjs authored, not run. Occupied-slot swap and positional constraints pending. Next: validate swap and combat targeting against manual, implement attack/retaliation/destruction. No integration; A00 browser gate remains open.
+
+## A04 combat resolution
+Manual V4.5 R03.05 checked directly. Attack validates active actor, ready source, occupied enemy target and explicit target policy before mutation. Damage then retaliation even if lethal, then destruction and graveyard; ordered events returned. No default targeting policy: R03.02/R05.01–02 positional protections pending PE confirmation. Swap remains pending. tests/arena-combat.test.cjs authored, not executed. Next: establish target policy, expand combat tests, execute suite before integration, then AI. A00 browser gate open. No castles or printed abilities.
