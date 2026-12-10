@@ -246,6 +246,14 @@
     ],
     "optimizationCommit": "e46e263084fd7168cb93c4130200e2792e1c8062",
     "sampleInventoryCommit": "8c8b6c012c9a14105a313c239b18cc043a65559f",
-    "arenaEngineRegression": "18/18 on all three reviewed commits"
+    "arenaEngineRegression": "18/18 on all three reviewed commits",
+    "status": "standby",
+    "resumeCondition": "Explicit user authorization after functional Arena stabilization"
+  },
+  "executionPriority": {
+    "mode": "functional-first",
+    "resumeFrom": "B02.2",
+    "next": "Review functional gaps, AI movement strategy, full portal gameplay and regression; defer advanced visual work",
+    "preserveRoadmap": true
   }
 }
