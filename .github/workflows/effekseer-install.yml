@@ -14,13 +14,21 @@ jobs:
           ref: preview/arena-pve
       - name: Download and verify official archive
         run: |
-          set -eu
+          set -eux
           base=https://github.com/effekseer/Effekseer/releases/download/1808
           mkdir -p /tmp/effekseer
           cd /tmp/effekseer
           curl -fsSL --retry 3 "$base/EffekseerForWebGL1.80.8.zip" -o EffekseerForWebGL1.80.8.zip
           curl -fsSL --retry 3 "$base/SHA256SUMS" -o SHA256SUMS
-          grep 'EffekseerForWebGL1.80.8.zip$' SHA256SUMS > verified.sum
+          python3 - <<'PY'
+          import re,pathlib
+          name='EffekseerForWebGL1.80.8.zip'
+          rows=[line for line in pathlib.Path('SHA256SUMS').read_text().splitlines() if name in line]
+          assert len(rows)==1, 'Official checksum missing or ambiguous: '+repr(rows)
+          hashes=re.findall(r'(?<![0-9a-fA-F])[0-9a-fA-F]{64}(?![0-9a-fA-F])',rows[0])
+          assert len(hashes)==1, 'Invalid official checksum'
+          pathlib.Path('verified.sum').write_text(hashes[0]+'  '+name+'\n')
+          PY
           sha256sum -c verified.sum
           unzip -q EffekseerForWebGL1.80.8.zip -d extracted
           find extracted -type f | sort
