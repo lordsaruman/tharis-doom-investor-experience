@@ -35,11 +35,13 @@ test('combat animation, persistent damage and clean reopen',async({page})=>{
  const target=dialog.locator('[aria-label="Campo adversário"] .td-arena-slot[data-targetable="true"]').first();
  await expect(target).toBeVisible();
  // AI rear creatures become targetable on its following turn unless protected.
- const before=Number(await target.getAttribute('data-life'));
+ const index=await target.evaluate(el=>Array.from(el.closest('[aria-label="Campo adversário"]').querySelectorAll('.td-arena-slot')).indexOf(el));
+ const fixed=enemy.nth(index);
+ const before=Number(await fixed.getAttribute('data-life'));
  await target.click();
  await expect(dialog.locator('.td-combat-fx').first()).toBeAttached({timeout:5000});
  await idle();await expect(dialog.locator('.td-arena-flight')).toHaveCount(0);
- const after=await target.getAttribute('data-life');expect(after===''||Number(after)<before).toBeTruthy();
+ const after=await fixed.getAttribute('data-life');expect(after===''||Number(after)<before).toBeTruthy();
  await page.locator('#tdBattleExit').click();await expect(dialog).not.toBeVisible();
  await open();await idle();await expect(dialog.locator('[aria-label="Seu campo"] [data-filled="true"]')).toHaveCount(0);
  await expect(page.locator('#tdBattleHand button')).toHaveCount(6);expect(errors).toEqual([]);
@@ -75,5 +77,35 @@ test('exit during summon flight and reopen without stale state',async({page})=>{
  await page.evaluate(()=>document.getElementById('tdBattle').close());
  await expect(d).not.toBeVisible();await expect(d.locator('.td-arena-flight')).toHaveCount(0);
  await open();await idle();await expect(d.locator('[aria-label="Seu campo"] [data-filled="true"]')).toHaveCount(0);
+ await expect(page.locator('#tdBattleHand button')).toHaveCount(6);expect(errors).toEqual([]);
+});
+
+test('exit during combat flight and clean reopen',async({page})=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('http://127.0.0.1:8765/index.html');
+ const open=()=>page.evaluate(async()=>{const data=await fetch('assets/arena-creature-catalog.snapshot.json').then(r=>r.json());const cheap=data.records.reduce((a,b)=>a.cost<b.cost?a:b);await window.tharisEnterArena({name:'Combat test',cards:Array(40).fill(cheap.image)},{name:'Tester'});});
+ const dialog=page.locator('#tdBattle'),own=dialog.locator('[aria-label="Seu campo"] .td-arena-slot'),enemy=dialog.locator('[aria-label="Campo adversário"] .td-arena-slot');
+ const idle=()=>expect(dialog).toHaveAttribute('data-busy','false',{timeout:60000});
+ await open();await idle();
+ await page.locator('#tdPassFlag').click();await idle();
+ await page.locator('#tdBattleHand button').first().click();await own.first().click();await idle();
+ await page.locator('#tdPassFlag').click();await idle();
+ await expect(own.first()).toHaveAttribute('data-ready','true');
+ await expect(dialog.locator('[aria-label="Campo adversário"] [data-targetable="true"]')).toHaveCount(0);
+ // Enemy first summons in round 2; shadows expire at its round 3 turn.
+ await page.locator('#tdPassFlag').click();await idle();
+ await expect(own.first()).toHaveAttribute('data-ready','true');
+ await own.first().click();
+ const target=dialog.locator('[aria-label="Campo adversário"] .td-arena-slot[data-targetable="true"]').first();
+ await expect(target).toBeVisible();
+ // AI rear creatures become targetable on its following turn unless protected.
+ const index=await target.evaluate(el=>Array.from(el.closest('[aria-label="Campo adversário"]').querySelectorAll('.td-arena-slot')).indexOf(el));
+ const fixed=enemy.nth(index);
+ const before=Number(await fixed.getAttribute('data-life'));
+ await target.click();
+ await expect(dialog.locator('.td-combat-fx').first()).toBeAttached({timeout:5000});
+ await page.evaluate(()=>document.getElementById('tdBattle').close());
+ await expect(dialog).not.toBeVisible();await expect(dialog.locator('.td-arena-flight')).toHaveCount(0);
+ await open();await idle();await expect(dialog.locator('[aria-label="Seu campo"] [data-filled="true"]')).toHaveCount(0);
  await expect(page.locator('#tdBattleHand button')).toHaveCount(6);expect(errors).toEqual([]);
 });
