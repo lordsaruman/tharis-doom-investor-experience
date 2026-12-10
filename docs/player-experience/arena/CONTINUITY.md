@@ -167,3 +167,7 @@ Bounded efficiency and reserve scoring experimental; no promotion yet. Main unto
 ## Integrated AI checkpoint
 {"approvedAuxRun":48595803860,"approvedMainEngine":48595929261,"swapBrowserRun":48595929178,"integrated":"c592889096876cfbf930882d995f875cb4e430b9","runs":[],"promotion":"pending integrated browser and engine"}
 Approved auxiliary AI and tests integrated into preview only. Main untouched; Effekseer standby.
+
+## Threat evaluation checkpoint
+{"integratedEngine":48596093400,"integratedBrowser":48596093810,"previousBrowser":"cancelled","threatImplementation":"a5a8ad26375a9a5dca24fedf49c35ebeee68dda6","threatTest":"c2fb7e27128abd8bdb57fe4b537868f308f27bfa","runs":[],"promotion":"pending"}
+Keep preview/arena-pve unchanged while integrated Chromium runs to avoid cancellation. Threat heuristic experimental; main untouched; Effekseer standby.
