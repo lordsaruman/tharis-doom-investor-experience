@@ -40,7 +40,15 @@
       "solution": "Executar operação concreta, consultar resultados, dividir trabalho e usar caminhos alternativos; não atribuir falha sem evidência",
       "evidence": "Commits 142b3a9 e 405a467 publicados após retomada",
       "status": "mitigated",
-      "recurrences": null
+      "recurrences": null,
+      "sharedRecoveryV2": {
+        "source": "lordsaruman/tharis-doom-manager",
+        "commit": "8e23306833c7c3375f5bee72ccbc50d3600a47e7",
+        "run": 48663870666,
+        "conclusion": "success",
+        "classification": "A seguido de C; três recorrências sem chamada, recuperação por leitura única; causa não determinada",
+        "protocol": "docs/governance/ERROR_PROTOCOL.md"
+      }
     },
     {
       "id": "ERR-004",
