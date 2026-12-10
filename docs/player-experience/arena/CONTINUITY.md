@@ -23,3 +23,6 @@ Manual V4.5 R03.05 checked directly. Attack validates active actor, ready source
 
 ## A04/A05 approved positional rules and AI
 User approved official positional rules. R02.05, R03.02, R05.01–02: rear slots 5–9, front 0–4 (adapter mapping to verify), natural shadows until own turn, front ally protection, swap consumes both actions. Attack enforces official targeting even with custom predicate. AI chooses legal summons and positive-score attacks or pass; deterministic heuristic, movement strategy pending. Tests authored, not executed. No integration. Next: victory/draw policy approval, run all tests, refine AI to avoid stalemates, browser gate. No castles.
+
+## A06 hybrid victory
+User approved hybrid PE-only victory. Explicit maxRounds enables elimination and round cap; omitted config retains legacy test sandbox. Elimination checks after setup and complete combat (including retaliation); simultaneous elimination is draw. Round cap checked after both turns; provisional score one point per enemy creature in graveyard, equal score draw. No default round cap selected. Finished phase rejects further actions. Tests authored in tests/arena-victory.test.cjs, not executed. Round cap bounds completed rounds, not idle time; AI movement and automatic pass still pending. Next: test suite and integration gate, tutorial observer. No castles.
