@@ -1,0 +1,1 @@
+Recortes preliminares da imagem original, PNG RGBA. Coordenadas relativas à imagem original. O cenário limpo gerado apresenta diferenças de alinhamento e precisa de revisão antes da integração. Máscaras manuais aproximadas, sobretudo cabelo e dragão. Não são animações prontas.

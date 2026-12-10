@@ -1,0 +1,112 @@
+{
+  "bandeira-direita.png": {
+    "size": [
+      111,
+      415
+    ],
+    "alpha": [
+      0,
+      255
+    ]
+  },
+  "bandeira-esquerda.png": {
+    "size": [
+      94,
+      234
+    ],
+    "alpha": [
+      0,
+      255
+    ]
+  },
+  "bandeira-distante.png": {
+    "size": [
+      37,
+      165
+    ],
+    "alpha": [
+      0,
+      255
+    ]
+  },
+  "cabelo-mechas.png": {
+    "size": [
+      206,
+      323
+    ],
+    "alpha": [
+      0,
+      255
+    ]
+  },
+  "dragao.png": {
+    "size": [
+      222,
+      120
+    ],
+    "alpha": [
+      0,
+      255
+    ]
+  },
+  "cenario-sem-elementos.png": {
+    "size": [
+      1671,
+      941
+    ],
+    "alpha": [
+      255,
+      255
+    ]
+  },
+  "cachoeira-01.png": {
+    "size": [
+      55,
+      89
+    ],
+    "alpha": [
+      0,
+      255
+    ]
+  },
+  "cachoeira-02.png": {
+    "size": [
+      71,
+      103
+    ],
+    "alpha": [
+      0,
+      255
+    ]
+  },
+  "cachoeira-03.png": {
+    "size": [
+      67,
+      86
+    ],
+    "alpha": [
+      0,
+      255
+    ]
+  },
+  "cachoeira-04.png": {
+    "size": [
+      62,
+      129
+    ],
+    "alpha": [
+      0,
+      255
+    ]
+  },
+  "cachoeira-05.png": {
+    "size": [
+      26,
+      47
+    ],
+    "alpha": [
+      0,
+      255
+    ]
+  }
+}
