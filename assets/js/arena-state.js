@@ -99,7 +99,7 @@ function attack(s,actor,from,to,canTarget=canTargetOfficial){
  const source=p.field[from],target=q.field[to];
  if(!source||!source.ready||!target)throw new Error("attack unavailable");
  if(!canTargetOfficial(s,actor,from,to)||typeof canTarget!=="function"||!canTarget(s,actor,from,to))throw new Error("target policy denied");
- const events=[{type:"attack.declared",player:actor,from,to}];
+ const events=[{type:"attack.declared",player:actor,from,to,sourceInstanceId:source.card.instanceId,targetInstanceId:target.card.instanceId}];
  source.ready=false;source.shadows=false;
  const damage=source.card.attack,retaliation=target.card.defense;
  target.life=Math.max(0,target.life-damage);
