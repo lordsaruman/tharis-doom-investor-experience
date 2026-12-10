@@ -15,6 +15,7 @@ concurrency:
 jobs:
   chromium:
     runs-on: ubuntu-22.04
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -22,6 +23,19 @@ jobs:
           node-version: '22'
       - run: npm install --no-save --package-lock=false @playwright/test@1.51.1
       - run: npx playwright install chromium
-      - run: |
-          python3 -m http.server 8765 > /tmp/arena-http.log 2>&1 &
-          npx playwright test tests/browser/arena.spec.cjs --timeout=90000 --reporter=line
+      - name: Start HTTP server and verify readiness
+        timeout-minutes: 2
+        run: |
+          nohup python3 -m http.server 8765 --bind 127.0.0.1 </dev/null >/tmp/arena-http.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl --fail --silent --max-time 2 http://127.0.0.1:8765/index.html >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/arena-http.log
+          exit 1
+      - name: Run grouped Chromium regressions
+        timeout-minutes: 20
+        run: npx playwright test tests/browser/arena.spec.cjs --timeout=90000 --reporter=line
+      - name: HTTP diagnostics
+        if: failure()
+        run: cat /tmp/arena-http.log || true
