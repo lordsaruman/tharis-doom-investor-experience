@@ -557,4 +557,20 @@ const svg=document.querySelector('#inicio .td-art-regions'),g=svg?.querySelector
 const ns='http://www.w3.org/2000/svg',make=(tag,a)=>{const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(a))e.setAttribute(k,v);return e};
 const flow=make('g',{class:'td-organic-water'});
 for(const [d,phase] of [['M819 243 Q817 257 815 270',0],['M826 244 Q824 257 821 272',-.5],['M819 319 Q817 335 813 348',-.8],['M828 319 Q826 335 822 349',-.2]]){const p=make('path',{d,fill:'none',stroke:'#d7e5e6','stroke-width':'.65','stroke-opacity':'.48','stroke-dasharray':'4 8','stroke-linecap':'round',class:'td-organic-flow'});p.style.animationDelay=phase+'s';flow.append(p)}g.append(flow);
+})();</script><style id="tdIndependentV14">
+#inicio .td-independent{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#inicio.td-independent-ready .td-art-regions{display:none!important}
+</style><script id="tdIndependentScriptV14">(()=>{
+const h=document.getElementById('inicio'),base='assets/inicio/cinema/layers/';if(!h)return;
+(async()=>{const m=await fetch(base+'posicoes.json').then(r=>{if(!r.ok)throw Error('manifest');return r.json()});
+const load=async name=>{const i=new Image();i.src=base+name+'.png';await i.decode();return i};
+const bg=await load('cenario-sem-elementos'),layers=await Promise.all(Object.entries(m.layers).map(async ([name,p])=>({name,p,img:await load(name)})));
+const c=document.createElement('canvas');c.className='td-independent';c.setAttribute('aria-hidden','true');const ctx=c.getContext('2d');h.prepend(c);const reduced=matchMedia('(prefers-reduced-motion: reduce)');let raf=0;
+function draw(t){const w=h.clientWidth,ht=h.clientHeight;if(!w||!ht)return;const d=Math.min(devicePixelRatio,2);if(c.width!==Math.round(w*d)||c.height!==Math.round(ht*d)){c.width=Math.round(w*d);c.height=Math.round(ht*d)}ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,ht);const scale=Math.max(w/1672,ht/941),x=(w-1672*scale)*(w<=600?.12:.5),y=(ht-941*scale)/2;ctx.translate(x,y);ctx.scale(scale,scale);ctx.drawImage(bg,0,0,1672,941);
+const time=reduced.matches?0:t/1000;
+for(const {name,p,img} of layers){const {x,y,width:W,height:H}=p;ctx.save();if(name.startsWith('bandeira')||name==='cabelo-mechas'){for(let j=0;j<H;j+=2){const a=j/H,dx=reduced.matches?0:Math.sin(time*2.2-a*7+x*.02)*a*a*(name==='cabelo-mechas'?4:7);ctx.drawImage(img,0,j,W,Math.min(2,H-j),x+dx,y+j,W,Math.min(2,H-j))}}else if(name.startsWith('cachoeira')){ctx.drawImage(img,x,y,W,H);if(!reduced.matches){ctx.globalCompositeOperation='source-atop';ctx.globalAlpha=.12;for(let j=0;j<5;j++){const yy=(time*35+j*H/5)%H;ctx.drawImage(img,0,Math.floor(yy),W,Math.min(4,H-Math.floor(yy)),x,y+yy,W,Math.min(4,H-Math.floor(yy)))}}}else{const dx=reduced.matches?0:Math.sin(time*.5)*9,dy=reduced.matches?0:Math.sin(time*.9)*4;ctx.drawImage(img,x+dx,y+dy,W,H)}ctx.restore()}
+if(!reduced.matches){ctx.strokeStyle='rgba(210,230,235,.13)';ctx.lineWidth=1;for(let i=0;i<8;i++){const xx=890+i*28+(time*12)%28,yy=856+Math.sin(i*1.7)*7;ctx.beginPath();ctx.moveTo(xx,yy);ctx.lineTo(xx+9,yy-1);ctx.stroke()}}}
+function tick(t){raf=0;if(h.hidden||document.hidden)return;draw(t);if(!reduced.matches)raf=requestAnimationFrame(tick)}function start(){if(raf)cancelAnimationFrame(raf);raf=0;if(!h.hidden&&!document.hidden)tick(performance.now())}
+h.classList.add('td-independent-ready');new ResizeObserver(start).observe(h);new MutationObserver(start).observe(h,{attributes:true,attributeFilter:['hidden']});document.addEventListener('visibilitychange',start);reduced.addEventListener('change',start);start();
+})().catch(e=>console.error('Independent cinema layers',e));
 })();</script></body></html>
