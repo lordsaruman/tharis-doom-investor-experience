@@ -60,3 +60,6 @@ Chromium retry 48567969648 succeeded (job 149227864922), initial smoke only. Con
 
 ## A07.7
 Motor run 48568462985 passed. Browser run 48568462990: 1 pass, 1 failure waiting for combat FX. Suspected invalid target selection; no confirmed root cause yet. Controller commit 319a247d7f5283a501e55bf9d4388924da449f5c exposes official targetability and marks legal targets. Test commit d009c8edf5ac0017460aaa388e067625ad729de2 selects legal target and adds full 15-round browser match via UI with reduced motion. Rerun pending. No art/audio changes or main merge. Manual audiovisual review and mid-flight cancellation remain open.
+
+## A07.8
+Browser run 48568761127: 2 passed, 1 failed. Full match via UI passed. Combat failed with no legal target. Source inspection: cheapest card costs 2, enemy first summons rear in round 2; shadows expire at enemy round 3, not player round 3. Test commit b7f5bf8a52f2d5d76c14b0c69313fa0c6106ce3e asserts no legal target before expiry and advances one round; adds exit during summon flight and clean reopen. No runtime or art changes. Rerun pending; combat cancellation and audiovisual manual approval remain open.
