@@ -118,3 +118,22 @@ test('free battle and tutorial are independent',async({page})=>{
  await open('free');await expect(d).toHaveAttribute('data-mode','free');await expect(page.locator('#tdMissionTitle')).toHaveText('Batalha livre');await page.locator('#tdPassFlag').click();await expect(d).toHaveAttribute('data-busy','false',{timeout:30000});await expect(page.locator('#tdMissionTitle')).toHaveText('Batalha livre');await page.locator('#tdBattleExit').click();await expect(d).not.toBeVisible();
  await open('tutorial');await expect(d).toHaveAttribute('data-mode','tutorial');await expect(page.locator('#tdMissionTitle')).toHaveText(/Tutorial/);
 });
+
+test('free battle rematch',async({page})=>{
+ test.setTimeout(180000);
+ await page.emulateMedia({reducedMotion:'reduce'});
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('http://127.0.0.1:8765/index.html');
+ await page.waitForFunction(()=>window.tharisEnterArena&&window.tharisPublicCards);
+ await page.evaluate(async()=>{const data=await fetch('assets/arena-creature-catalog.snapshot.json').then(r=>r.json());const cheap=data.records.reduce((a,b)=>a.cost<b.cost?a:b);await window.tharisEnterArena({name:'Full match',cards:Array(40).fill(cheap.image)},{name:'Tester'},{mode:'free'});});
+ const d=page.locator('#tdBattle'),pass=page.locator('#tdPassFlag');
+ for(let round=1;round<=15;round++){
+  await expect(d).toHaveAttribute('data-busy','false',{timeout:30000});
+  if(await d.getAttribute('data-phase')==='finished')break;
+  const hand=page.locator('#tdBattleHand button').first(),empty=d.locator('[aria-label="Seu campo"] [data-filled="false"]').first();
+  if(round>=2&&await hand.count()&&await empty.count()){await hand.click();await empty.click();await expect(d).toHaveAttribute('data-busy','false');}
+  await pass.click();await expect(d).toHaveAttribute('data-busy','false',{timeout:30000});
+ }
+ await expect(d).toHaveAttribute('data-phase','finished');await expect(pass).toBeDisabled();await expect(page.locator('#tdMissionText')).toHaveText(/Vitória|Derrota|Empate/);const panel=d.locator('#tdArenaResults');await expect(panel).toBeVisible();await expect(panel.locator('h2')).toHaveText(/Vitória|Derrota|Empate/);await expect(panel.locator('tbody tr')).toHaveCount(6);const score=await panel.locator('tbody tr').first().locator('td').allTextContents();await expect(page.locator('#tdMissionText')).toContainText(score.join(' × '));await panel.getByRole('button',{name:'Revanche'}).click();await expect(d).toHaveAttribute('data-phase','playing');await expect(d).toHaveAttribute('data-busy','false');await expect(d).toHaveAttribute('data-mode','free');await expect(panel).toBeHidden();await expect(d.locator('.td-turn-label')).toHaveText('Rodada 1 / 15');await expect(d.locator('[aria-label="Seu campo"] [data-filled="true"]')).toHaveCount(0);await expect(page.locator('#tdBattleHand button')).toHaveCount(6);await expect(page.locator('#tdMissionTitle')).toHaveText('Batalha livre');await expect(pass).toBeEnabled();await expect(d.locator('.td-arena-flight')).toHaveCount(0);await page.locator('#tdBattleExit').click();await expect(d).not.toBeVisible();expect(errors).toEqual([]);
+});
+
