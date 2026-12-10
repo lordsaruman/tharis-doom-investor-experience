@@ -172,3 +172,7 @@ Production alias verified via Vercel API; deployed browser smoke test pending. G
 ## Next-turn risk checkpoint
 {"approvedAuxRun":48596990306,"integrated":"4df97591bf59d21019cb3e4621ff0f8d92ca1c3e","experimental":"b2018e358a58d5c47a8caab6ac4005387736f276","productionHttp":{"root":200,"ai":200,"session":200},"productionBrowser":"pending","promotion":"pending integrated regressions"}
 HTTP smoke passed on permanent domain; interactive browser not yet tested. Main untouched; Effekseer standby.
+
+## Action opportunity cost checkpoint
+{"chromium":48600542664,"chromiumSteps":"success; job status in_progress","approvedOptimization":48600676793,"integrated":"0f111ffae790bd96c387b9d94d92def4069da3b0","benchmark":48600844740,"benchmarkStatus":"queued","actionCost":"67a78313b3641d7a883298f4bf935d9074524b5c","release":"batch; no production deployment","main":"untouched","effekseer":"standby"}
+Benchmark measurement pending; new cost weights experimental.
