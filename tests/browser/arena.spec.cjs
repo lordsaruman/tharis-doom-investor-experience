@@ -28,7 +28,8 @@ test('combat animation, persistent damage and clean reopen',async({page})=>{
  await page.locator('#tdPassFlag').click();await idle();
  await expect(own.first()).toHaveAttribute('data-ready','true');
  await own.first().click();
- const target=enemy.locator('xpath=..').first().locator('.td-arena-slot[data-filled="true"]').first();
+ const target=dialog.locator('[aria-label="Campo adversário"] .td-arena-slot[data-targetable="true"]').first();
+ await expect(target).toBeVisible();
  // AI rear creatures become targetable on its following turn unless protected.
  const before=Number(await target.getAttribute('data-life'));
  await target.click();
@@ -36,6 +37,24 @@ test('combat animation, persistent damage and clean reopen',async({page})=>{
  await idle();await expect(dialog.locator('.td-arena-flight')).toHaveCount(0);
  const after=await target.getAttribute('data-life');expect(after===''||Number(after)<before).toBeTruthy();
  await page.locator('#tdBattleExit').click();await expect(dialog).not.toBeVisible();
- await open();await idle();await expect(own.locator('xpath=..').first().locator('[data-filled="true"]')).toHaveCount(0);
+ await open();await idle();await expect(dialog.locator('[aria-label="Seu campo"] [data-filled="true"]')).toHaveCount(0);
  await expect(page.locator('#tdBattleHand button')).toHaveCount(6);expect(errors).toEqual([]);
+});
+
+test('complete match through browser controls',async({page})=>{
+ test.setTimeout(180000);
+ await page.emulateMedia({reducedMotion:'reduce'});
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('http://127.0.0.1:8765/index.html');
+ await page.waitForFunction(()=>window.tharisEnterArena&&window.tharisPublicCards);
+ await page.evaluate(async()=>{const data=await fetch('assets/arena-creature-catalog.snapshot.json').then(r=>r.json());const cheap=data.records.reduce((a,b)=>a.cost<b.cost?a:b);await window.tharisEnterArena({name:'Full match',cards:Array(40).fill(cheap.image)},{name:'Tester'});});
+ const d=page.locator('#tdBattle'),pass=page.locator('#tdPassFlag');
+ for(let round=1;round<=15;round++){
+  await expect(d).toHaveAttribute('data-busy','false',{timeout:30000});
+  if(await d.getAttribute('data-phase')==='finished')break;
+  const hand=page.locator('#tdBattleHand button').first(),empty=d.locator('[aria-label="Seu campo"] [data-filled="false"]').first();
+  if(round>=2&&await hand.count()&&await empty.count()){await hand.click();await empty.click();await expect(d).toHaveAttribute('data-busy','false');}
+  await pass.click();await expect(d).toHaveAttribute('data-busy','false',{timeout:30000});
+ }
+ await expect(d).toHaveAttribute('data-phase','finished');await expect(pass).toBeDisabled();await expect(page.locator('#tdMissionText')).toHaveText(/Vitória|Derrota|Empate/);expect(errors).toEqual([]);
 });
