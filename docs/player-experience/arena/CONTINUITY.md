@@ -128,3 +128,6 @@ B01.4/5 consolidated acceptance: Chromium 48579025574 14/14; engine 48579025910 
 
 ## B01.7
 Engine 48582542598 passed 18/18 including 100 matches; browser 48582542358 returned no jobs at inspection. Comparative Chromium benchmark 1fedb250e36daeae8b4a623af8f305d7403ae552: six 2-second idle arena samples, low/medium/high/high/medium/low, 250ms settling, rAF FPS, p95/max frame interval and animated particle count. No GPU or acoustic measurement; no arbitrary FPS acceptance threshold. Await actual B01_MEASUREMENT logs and consolidated browser success before B01 acceptance or B02 runtime work. Main untouched.
+
+### B01.7 follow-up
+Confirmed browser 48582542358 cancelled and 48582802667 pending without jobs via commit workflow metadata. Engine 48582802830 passed 18/18. No B01_MEASUREMENT logs available. No runtime changes or new CI triggers; B02 remains gated on consolidated browser acceptance.
