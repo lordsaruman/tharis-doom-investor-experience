@@ -143,7 +143,7 @@ test('history cross-tab writes and portal filters',async({page,context})=>{
  const save=(p,id,mode,winner)=>p.evaluate(async({id,mode,winner})=>{const side={score:2,destroyed:2,lost:1,field:1,hand:2,deck:3};return TharisArenaHistory.create(localStorage).recordAtomic({id,mode,finishedAt:'2026-12-10T12:00:00Z',deckName:'Teste',summary:{winner,rounds:15,reason:'round-limit',sides:{player:side,enemy:side}}});},{id,mode,winner});
  await Promise.all([save(page,'a','free','player'),save(other,'b','tutorial',null),save(other,'a','free','player')]);
  expect(await page.evaluate(()=>TharisArenaHistory.create(localStorage).list().length)).toBe(2);
- await page.evaluate(()=>document.getElementById('sbArena').showModal());await page.locator('#sbArenaHistory').click();await expect(page.locator('#tdHistoryList details')).toHaveCount(2);
+ await page.evaluate(()=>document.getElementById('sbArena').showModal());await page.locator('#sbArenaHistory').click();await expect(page.locator('#tdHistoryList details')).toHaveCount(2);await expect(page.locator('#tdHistoryStats')).toContainText('Geral: 2 partidas');await expect(page.locator('#tdHistoryStats')).toContainText('50.0% vitórias');
  await page.locator('#tdHistoryMode').selectOption('free');await expect(page.locator('#tdHistoryList details')).toHaveCount(1);await page.locator('#tdHistoryList summary').click();await expect(page.locator('#tdHistoryList table')).toBeVisible();
  await page.locator('#tdHistoryOutcome').selectOption('draw');await expect(page.locator('#tdHistoryList details')).toHaveCount(0);await expect(page.locator('#tdArenaHistory [role=status]')).toHaveText('Nenhuma partida encontrada.');
 });
