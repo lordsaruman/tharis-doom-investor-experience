@@ -280,3 +280,6 @@ ERR-007 resolved; principal post-integration engine 48646102227 and Chromium 486
 
 ## B03 combat edge-case regression checkpoint
 Commit 0a6be372c653f4a7d5cb7c29aeede708231b9d6c adds zero attack, denied target atomicity and lethal defender retaliation tests. CI validation pending; no new runtime behavior claimed. Main untouched; Effekseer standby.
+
+## B03 combat identity checkpoint
+Previous engine 48663438189 passed; browser 48663438244 in progress at inspection. Attack declaration includes sourceInstanceId and targetInstanceId (7b00637b); dedicated test ecd68e2f. New grouped CI pending. Main untouched; Effekseer standby.
