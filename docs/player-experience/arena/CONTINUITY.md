@@ -160,3 +160,7 @@ Auxiliary syntax regression caused by extra closing brace fixed. Main browser pe
 ## Summon efficiency checkpoint
 {"approvedAux":"696b37bd8c0a2ea348f560c1e4419ee9e12c8534","approvedRun":48595538819,"browserRun":48595321934,"browserStatus":"completed","efficiencyCommit":"5899a714ad2f23ee10253402375bb9e0aad01405","testCommit":"c8b91773926b73e6ecd7a67846df6e72a15fae3f","newRuns":[{"id":48595803860,"status":"in_progress","conclusion":null}],"integration":"pending browser gate"}
 Bounded efficiency and reserve scoring experimental; no promotion yet. Main untouched; Effekseer standby.
+
+## Integrated AI checkpoint
+{"approvedAuxRun":48595803860,"approvedMainEngine":48595929261,"swapBrowserRun":48595929178,"integrated":"c592889096876cfbf930882d995f875cb4e430b9","runs":[],"promotion":"pending integrated browser and engine"}
+Approved auxiliary AI and tests integrated into preview only. Main untouched; Effekseer standby.
