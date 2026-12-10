@@ -267,3 +267,5 @@ Chromium 48609744453: 18 passed, 2 failed. ERR-006/007 candidate fixes; pending 
 48612141633: 19/20; reopen passed, swap failed despite enemy cost restriction. Instrument actual session dispatch and assert summon immediately; pending CI.
 
 48612891776 Chromium 20/20, keyboard swap trace confirmed. Added identical mouse variant to isolate input modality. Pending grouped validation.
+
+48613729278: 20/21; mouse selection fails before summon. Candidate pointer capture removal and pointerleave cleanup; pending validation.
