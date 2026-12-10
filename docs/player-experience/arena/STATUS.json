@@ -1,7 +1,7 @@
 {
   "base": "1b473ba42ae673ced60da2a83d7c54b0ef159bd4",
   "branch": "preview/arena-pve",
-  "active": "B01.5",
+  "active": "B01.6",
   "status": "in_progress",
   "completed": [
     "branch isolation",
@@ -21,7 +21,8 @@
     "B00 automated acceptance: 48576257697 (18/18), 48576257853 (11/11)",
     "B01.1 static environment audit",
     "B01.2 automated acceptance: Chromium 48577289144 12/12; engine 48577288744 success",
-    "B01.3 automated acceptance: Chromium 48578091476 success; engine 48578091426 18/18"
+    "B01.3 automated acceptance: Chromium 48578091476 success; engine 48578091426 18/18",
+    "B01.4/B01.5 consolidated acceptance: Chromium 48579025574 14/14, engine 48579025910 success"
   ],
   "pending": [
     "manual audiovisual playtest",
@@ -38,7 +39,7 @@
   "runtimeChanges": true,
   "structuralChanges": true,
   "controller": "assets/js/arena-controller.js",
-  "lastImplementationCommit": "2e9d6e099132af1c772510d470277e21d27c3da2",
+  "lastImplementationCommit": "53cabef34360775f6323bb63f5d6a81036113561",
   "parallelWork": {
     "A01": "integrated; regression passed",
     "A02": "integrated; regression passed",
@@ -49,7 +50,7 @@
     "A07": "automated acceptance passed; manual audiovisual review pending",
     "A08": "automated acceptance passed",
     "B00": "automated acceptance passed",
-    "B01": "B01.5 response implemented; consolidated CI pending"
+    "B01": "quality levels implemented; CI pending"
   },
   "positionalPolicy": "official approved",
   "testRun": {
