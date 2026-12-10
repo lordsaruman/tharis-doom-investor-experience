@@ -186,3 +186,13 @@ test('environment depth preserves artwork, geometry and interaction',async({page
  }
  await page.locator('#tdPassFlag').click();await expect(dialog).toHaveAttribute('data-busy','false',{timeout:60000});await page.locator('#tdBattleHand button').first().click();const slot=dialog.locator('[aria-label="Seu campo"] .td-arena-slot').first();await slot.click();await expect(slot).toHaveAttribute('data-filled','true');await page.locator('#tdBattleExit').click();await expect(dialog).not.toBeVisible();
 });
+
+test('ambient lighting respects reduced motion and arena lifecycle',async({page})=>{
+ await page.goto('http://127.0.0.1:8765/index.html');
+ await page.evaluate(async()=>{const d=await fetch('assets/arena-creature-catalog.snapshot.json').then(r=>r.json());await window.tharisEnterArena({name:'Lighting',cards:Array(40).fill(d.records.reduce((a,b)=>a.cost<b.cost?a:b).image)},{name:'Tester'});});
+ const dialog=page.locator('#tdBattle');await expect(dialog).toHaveAttribute('data-busy','false');
+ const read=()=>page.evaluate(()=>{const e=document.querySelector('#tdBattle .td-v6-effects');return ['::before','::after'].map(p=>{const s=getComputedStyle(e,p);return {name:s.animationName,pointer:s.pointerEvents,opacity:Number(s.opacity)}})});
+ await page.emulateMedia({reducedMotion:'no-preference'});const active=await read();expect(active.map(x=>x.name)).toEqual(['tdB01Warm','tdB01Arcane']);expect(active.every(x=>x.pointer==='none'&&x.opacity<=1)).toBeTruthy();
+ await page.emulateMedia({reducedMotion:'reduce'});expect((await read()).map(x=>x.name)).toEqual(['none','none']);
+ await page.emulateMedia({reducedMotion:'no-preference'});await page.locator('#tdPassFlag').click();await expect(dialog).toHaveAttribute('data-busy','false',{timeout:60000});await page.locator('#tdBattleExit').click();await expect(dialog).not.toBeVisible();expect((await read()).map(x=>x.name)).toEqual(['none','none']);
+});
