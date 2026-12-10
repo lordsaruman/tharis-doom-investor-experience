@@ -480,10 +480,10 @@ for(const [name,d] of [['hair','M192 87 Q151 95 128 155 Q107 190 76 221 L93 238 
 const clip=make('clipPath',{id:'td-home-clip-'+name});clip.append(make('path',{d}));defs.append(clip);const group=make('g',{'clip-path':'url(#td-home-clip-'+name+')'});group.append(make('image',{href:'assets/inicio/inicio-cenario-meredith-v3.png',width:1100,height:619,class:'td-art-'+name+' td-art-texture'}));g.append(group)}
 // Activate only when both generated assets decode; original remains fallback.
 const dragonBase='assets/inicio/cinema/';
-Promise.all(['dragon-background.png','dragon-cut.png'].map(file=>{const i=new Image();i.src=dragonBase+file;return i.decode()})).then(()=>{
+Promise.all(['dragon-background.png','dragon-left.png','dragon-right.png','dragon-body.png'].map(file=>{const i=new Image();i.src=dragonBase+file;return i.decode()})).then(()=>{
 const layer=make('g',{class:'td-dragon-layer'}),x=1098*1100/1672,y=74*619/941,w=227*1100/1672,ht=119*619/941;
 layer.append(make('image',{href:dragonBase+'dragon-background.png',x,y,width:w,height:ht}));
-const flight=make('g',{class:'td-dragon-flight'});flight.append(make('image',{href:dragonBase+'dragon-cut.png',x,y,width:w,height:ht,class:'td-dragon-wing'}));layer.append(flight);g.prepend(layer);
+const flight=make('g',{class:'td-dragon-flight'});for(const part of ['left','right','body'])flight.append(make('image',{href:dragonBase+'dragon-'+part+'.png',x,y,width:w,height:ht,class:'td-dragon-'+part}));layer.append(flight);g.prepend(layer);
 }).catch(()=>{});
 new ResizeObserver(layout).observe(h);layout();
 })();</script><style id="tdHomePhysicalV4">
@@ -503,4 +503,13 @@ new ResizeObserver(layout).observe(h);layout();
 @keyframes tdDragonFlight{0%,100%{transform:translate(0,0)}50%{transform:translate(-5px,-3px)}}
 @keyframes tdDragonWing{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.94)}}
 @media(prefers-reduced-motion:reduce){#inicio .td-dragon-layer{display:none}}
+</style><style id="tdHomeAtmosphereV7">
+#inicio .td-dragon-left{transform-origin:60px 51px;animation:tdWingLeft 2.8s ease-in-out infinite}
+#inicio .td-dragon-right{transform-origin:73px 51px;animation:tdWingRight 2.8s ease-in-out infinite}
+@keyframes tdWingLeft{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-4deg)}}
+@keyframes tdWingRight{0%,100%{transform:rotate(0deg)}50%{transform:rotate(4deg)}}
+#inicio .td-dragon-left,#inicio .td-dragon-right{transform-box:fill-box}
+#inicio:not([hidden]) .center{animation:tdHomeReveal .8s ease-out both}
+@keyframes tdHomeReveal{from{opacity:.65;translate:0 6px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce){#inicio .center{animation:none!important}}
 </style></body></html>
