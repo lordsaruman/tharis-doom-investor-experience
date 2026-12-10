@@ -203,3 +203,7 @@ Timing diagnostic not a performance guarantee. Keep principal unchanged until br
 ## Action opportunity cost checkpoint
 {"chromium":48600542664,"chromiumSteps":"success; job status in_progress","approvedOptimization":48600676793,"integrated":"0f111ffae790bd96c387b9d94d92def4069da3b0","benchmark":48600844740,"benchmarkStatus":"queued","actionCost":"67a78313b3641d7a883298f4bf935d9074524b5c","release":"batch; no production deployment","main":"untouched","effekseer":"standby"}
 Benchmark measurement pending; new cost weights experimental.
+
+## Ranked actions and benchmark
+{"benchmark":{"run":48600844740,"totalMs":178.74,"decisions":20,"meanMs":8.937},"costRun":48600983348,"ranking":"dda62c59f76576ba3a1a96df46084a209235959b","rankingRuns":[{"id":48601324935,"name":"Arena auxiliary engine","status":"queued","conclusion":null,"run_number":53,"jobs_url":"https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48601324935/jobs","logs_url":"https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48601324935/logs","workflow_id":448667181}],"principal":"c4e81b38932aed0539d9b680715b4aa9f44fe425","release":"batch","main":"untouched","effekseer":"standby"}
+Pending final job conclusions before integration; timing is baseline only.
