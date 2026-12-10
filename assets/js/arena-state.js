@@ -71,7 +71,27 @@ function move(s,actor,from,to){
  p.field[from]=null;p.field[to]=unit;unit.ready=false;
  return [{type:"creature.moved",player:actor,from,to,instanceId:unit.card.instanceId}];
 }
-const api=Object.freeze({createState,createEventBus,startMatch,endTurn,summon,move});
+// Positional protection is an explicit policy; no implicit PE rule.
+function attack(s,actor,from,to,canTarget){
+ const p=ownTurn(s,actor),enemy=actor==="player"?"enemy":"player",q=s.players[enemy];
+ integer(from,"from",0,9);integer(to,"to",0,9);
+ const source=p.field[from],target=q.field[to];
+ if(!source||!source.ready||!target)throw new Error("attack unavailable");
+ if(typeof canTarget!=="function"||!canTarget(s,actor,from,to))throw new Error("target policy denied");
+ const events=[{type:"attack.declared",player:actor,from,to}];
+ source.ready=false;
+ const damage=source.card.attack,retaliation=target.card.defense;
+ target.life=Math.max(0,target.life-damage);
+ events.push({type:"creature.damaged",player:enemy,slot:to,damage,life:target.life});
+ source.life=Math.max(0,source.life-retaliation);
+ events.push({type:"creature.retaliated",player:enemy,slot:to,targetSlot:from,damage:retaliation});
+ events.push({type:"creature.damaged",player:actor,slot:from,damage:retaliation,life:source.life});
+ for(const [owner,slot,unit] of [[q,to,target],[p,from,source]]){
+  if(unit.life===0){owner.field[slot]=null;owner.graveyard.push(unit.card);events.push({type:"creature.destroyed",player:owner.id,slot,instanceId:unit.card.instanceId});}
+ }
+ events.push({type:"attack.resolved",player:actor,from,to});return events;
+}
+const api=Object.freeze({createState,createEventBus,startMatch,endTurn,summon,move,attack});
 if(typeof module==="object"&&module.exports)module.exports=api;
 else root.TharisArenaState=api;
 })(typeof globalThis!=="undefined"?globalThis:this);
