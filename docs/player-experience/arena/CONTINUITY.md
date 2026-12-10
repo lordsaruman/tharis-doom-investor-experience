@@ -226,3 +226,5 @@ B03 independent combat tests integrated from 9b4d90c after 48619051490 (58/58); 
 
 ## B03 — integração seletiva homologada por execução auxiliar
 Checkpoint principal ea6c5f73ff7548bf2fe8485e6836cc85b4d58593: 1) a6fe97a adicionou IDs de instâncias atacante/alvo ao evento attack.declared e interação de seleção/cancelamento, dicas de troca indisponível e posições elegíveis; 2) ea6c5f7 acrescentou teste Chromium comportamental à suíte principal sem substituir os testes anteriores. Origem auxiliar 1251396e4ce384133e399a9fe05d1e0f1574fb61; 48664153090 engine 62/62 e 48664153123 Chromium 21/21 aprovados nessa origem. Principal 48673785915 60/60 aprovado; Chromium 48673785760 em andamento na conferência. Porta seletiva, sem merge integral das branches divergentes; preservados os recursos existentes da principal. Revisão visual manual e publicação Beta pendentes. main intacta, Effekseer em standby.
+
+Chromium 48673785760 completed success 20/20; B03 interaction integration automated acceptance approved. Next candidate: exclusive hand/field selection and hand cancellation, pending browser regression.

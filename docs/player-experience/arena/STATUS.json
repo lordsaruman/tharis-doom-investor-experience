@@ -817,8 +817,9 @@
       },
       "principalBrowser": {
         "run": 48673785760,
-        "status": "in_progress",
-        "conclusion": null
+        "status": "completed",
+        "conclusion": "success",
+        "passed": 20
       }
     },
     "integrationCommits": [
@@ -828,6 +829,7 @@
     "visualAcceptance": "pending",
     "main": "untouched",
     "effekseer": "standby",
-    "production": "not published"
+    "production": "not published",
+    "automatedAcceptance": "approved"
   }
 }
