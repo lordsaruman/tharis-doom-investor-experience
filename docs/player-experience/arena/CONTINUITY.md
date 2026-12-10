@@ -63,3 +63,6 @@ Motor run 48568462985 passed. Browser run 48568462990: 1 pass, 1 failure waiting
 
 ## A07.8
 Browser run 48568761127: 2 passed, 1 failed. Full match via UI passed. Combat failed with no legal target. Source inspection: cheapest card costs 2, enemy first summons rear in round 2; shadows expire at enemy round 3, not player round 3. Test commit b7f5bf8a52f2d5d76c14b0c69313fa0c6106ce3e asserts no legal target before expiry and advances one round; adds exit during summon flight and clean reopen. No runtime or art changes. Rerun pending; combat cancellation and audiovisual manual approval remain open.
+
+## A07.9
+Run 48569173388: 3 passed, 1 failed. Summon cancellation and full match passed. Combat reached FX and cleanup assertions, then timed out reading a dynamic targetable locator after attack. Test commit 467b9a05860676fb5b612fd58ae7f16afe5bdda4 tracks stable slot index and adds mid-combat close/reopen regression. No runtime changes. New CI pending; manual audiovisual approval remains open.
