@@ -1,0 +1,46 @@
+name: Effekseer source discovery
+on:
+  push:
+    branches: [preview/arena-pve]
+    paths: ['.github/workflows/effekseer-discovery.yml']
+permissions:
+  contents: read
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect published distribution and official release metadata
+        run: |
+          set -eu
+          mkdir -p discovery
+          curl --fail --location --retry 2 'https://01a1aee89cff7006993aa283632712aa-production.patchusercontent.com/' -o discovery/index.html
+          curl --fail --location --retry 2 'https://api.github.com/repos/effekseer/Effekseer/releases/tags/1808' -o discovery/release.json || true
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from urllib.parse import urljoin
+          import urllib.request, pathlib, json
+          base='https://01a1aee89cff7006993aa283632712aa-production.patchusercontent.com/'
+          class P(HTMLParser):
+              def handle_starttag(self, tag, attrs):
+                  a=dict(attrs)
+                  if tag=='script' and a.get('src'):
+                      url=urljoin(base,a['src'])
+                      print('SCRIPT',url)
+                      if url.startswith(base):
+                          data=urllib.request.urlopen(url,timeout=60).read()
+                          name='script-'+str(len(list(pathlib.Path('discovery').glob('script-*'))))+'.js'
+                          pathlib.Path('discovery',name).write_bytes(data)
+                          import re
+                          for match in sorted(set(re.findall(r'[^\s"\x27<>]{1,180}\.(?:efk|wasm|json|js)(?=["\x27\s,;)]|$)',data.decode('utf-8','replace')))):
+                              print('RESOURCE',match)
+          P().feed(pathlib.Path('discovery/index.html').read_text())
+          p=pathlib.Path('discovery/release.json')
+          if p.exists():
+              for a in json.loads(p.read_text()).get('assets',[]): print('OFFICIAL',a['name'],a['browser_download_url'])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: effekseer-source-discovery
+          path: discovery/
