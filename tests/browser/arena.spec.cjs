@@ -217,3 +217,17 @@ test('graphics quality budgets and persistence',async({page})=>{
  for(const [quality,count] of [['high',18],['medium',9],['low',0]]){await select.selectOption(quality);await expect(dialog).toHaveAttribute('data-quality',quality);await expect(dialog.locator('.td-b01-particle:visible')).toHaveCount(count);}
  await page.locator('#tdPassFlag').click();await expect(dialog).toHaveAttribute('data-busy','false',{timeout:60000});await page.locator('#tdBattleExit').click();await page.reload();await enter();await expect(select).toHaveValue('low');await select.selectOption('high');await expect(dialog.locator('.td-b01-particle:visible')).toHaveCount(18);
 });
+
+test('B01 graphics comparative frame measurements',async({page})=>{
+ await page.goto('http://127.0.0.1:8765/index.html');
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ await page.evaluate(async()=>{const d=await fetch('assets/arena-creature-catalog.snapshot.json').then(r=>r.json());await window.tharisEnterArena({name:'Benchmark',cards:Array(40).fill(d.records.reduce((a,b)=>a.cost<b.cost?a:b).image)},{name:'Tester'});});
+ const dialog=page.locator('#tdBattle');await expect(dialog).toHaveAttribute('data-busy','false');
+ for(const quality of ['low','medium','high','high','medium','low']){
+ await page.locator('#tdBattleQuality').selectOption(quality);
+ await page.waitForTimeout(250);
+ const m=await page.evaluate(()=>new Promise(resolve=>{let first,last;const gaps=[];function frame(t){if(first===undefined)first=t;if(last!==undefined)gaps.push(t-last);last=t;if(t-first<2000)return requestAnimationFrame(frame);const sorted=[...gaps].sort((a,b)=>a-b);resolve({frames:gaps.length,fps:gaps.length*1000/(t-first),p95:sorted[Math.floor((sorted.length-1)*.95)],maxGap:Math.max(...gaps),particles:[...document.querySelectorAll('#tdBattle .td-b01-particle')].filter(e=>getComputedStyle(e).animationName==='tdB01Drift').length})}requestAnimationFrame(frame)}));
+ expect(m.particles).toBe({low:0,medium:9,high:18}[quality]);expect(m.frames).toBeGreaterThan(0);expect(Number.isFinite(m.fps)).toBeTruthy();console.log('B01_MEASUREMENT',JSON.stringify({quality,...m}));
+ }
+ await page.locator('#tdBattleExit').click();
+});
