@@ -740,5 +740,18 @@
     "release": "batch",
     "main": "untouched",
     "effekseer": "standby"
+  },
+  "equivalenceCheckpoint": {
+    "approved": [
+      48604148266,
+      48603767031
+    ],
+    "pairedMs": [
+      0.714,
+      3.411
+    ],
+    "principal": "e18f8eebf5568c830729f3ed179471379cb36759",
+    "equivalence": "40 deterministic boards, pending",
+    "local": "CI runner passed; independent transfer pending"
   }
 }
