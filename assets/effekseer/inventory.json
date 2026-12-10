@@ -1,0 +1,29 @@
+{
+  "effects": [
+    "vendor/Resources/Simple_Ribbon_Sword.efk",
+    "vendor/Resources/Simple_Ribbon_Parent.efk",
+    "vendor/Resources/Simple_Sprite_FixedYAxis.efk",
+    "vendor/Resources/Simple_Ring_Shape2.efk",
+    "vendor/Resources/Simple_Track1.efk",
+    "vendor/Resources/Laser02.efk",
+    "vendor/Resources/Simple_Ring_Shape1.efk",
+    "vendor/Resources/Laser01.efk",
+    "vendor/Resources/block.efk"
+  ],
+  "wasm": [
+    "vendor/effekseer.wasm"
+  ],
+  "scripts": [
+    "vendor/effekseer_asmjs.min.js",
+    "vendor/effekseer.min.js",
+    "vendor/effekseer.js",
+    "vendor/effekseer_asmjs.js",
+    "vendor/Sample/three.min.js",
+    "vendor/TypeScript/three.min.js",
+    "vendor/TypeScript/renderer.js"
+  ],
+  "examples": [
+    "vendor/Sample/index.html",
+    "vendor/TypeScript/index.html"
+  ]
+}
