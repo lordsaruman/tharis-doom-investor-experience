@@ -2,6 +2,16 @@ name: Arena browser regression
 on:
   push:
     branches: [preview/arena-pve]
+    paths:
+      - 'assets/**'
+      - 'index.html'
+      - 'tests/**'
+      - '.github/workflows/arena-*.yml'
+      - 'package*.json'
+  workflow_dispatch:
+concurrency:
+  group: arena-browser-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   chromium:
     runs-on: ubuntu-22.04
