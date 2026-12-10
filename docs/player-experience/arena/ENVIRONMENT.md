@@ -33,3 +33,6 @@ B01.3 final browser result 48578091476: success. B01.4 engine 48578595936 succes
 
 ## B01.5
 B01.4 engine 18/18; browser 48578595889 in_progress. Localized ambient response on existing impact timer (150ms) and successful summon landing (650ms). One transient element max, opacity/transform WAAPI 420/520ms, pointer-transparent, reduced motion guard, cleanup on cancellation and animation finish. Existing sound, combat timings and engine unchanged. Runtime 4e21338f84c9ffee6ee3fea4f011606a3321550e; test 2e9d6e099132af1c772510d470277e21d27c3da2 extends actual combat scenario. CI and visual/performance review pending. Main untouched.
+
+## B01.6
+B01.4/5 consolidated acceptance: Chromium 48579025574 14/14; engine 48579025910 success. Earlier 48578595889 canceled by concurrency. Added accessible quality selector, high default, localStorage tharis-arena-quality-v1, low static new lighting and zero particles, medium nine, high eighteen; low response opacity capped. Legacy animations and sound unchanged. Runtime d74f8386602b9fb35a441033fb67a0180c32faf2; tests 53cabef34360775f6323bb63f5d6a81036113561. CI and visual/performance review pending; main untouched.
