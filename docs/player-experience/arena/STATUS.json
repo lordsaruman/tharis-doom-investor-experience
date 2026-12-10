@@ -36,7 +36,7 @@
   "runtimeChanges": true,
   "structuralChanges": true,
   "controller": "assets/js/arena-controller.js",
-  "lastImplementationCommit": "5811215cd9b46006cfda411e0cf77db8e7c3d131",
+  "lastImplementationCommit": "0c2d70a80ebe55871bb44873d0d4a2c33418dac1",
   "parallelWork": {
     "A01": "integrated; regression passed",
     "A02": "integrated; regression passed",
@@ -47,7 +47,7 @@
     "A07": "automated acceptance passed; manual audiovisual review pending",
     "A08": "automated acceptance passed",
     "B00": "automated acceptance passed",
-    "B01": "static audit complete; depth and composition next"
+    "B01": "depth CSS and geometry/interaction test published; CI pending"
   },
   "positionalPolicy": "official approved",
   "testRun": {
@@ -159,5 +159,6 @@
       "maxGap": 16.8,
       "frames": 76
     }
-  ]
+  ],
+  "environmentRuns": []
 }
