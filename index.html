@@ -472,8 +472,14 @@ const h=document.getElementById('inicio');if(!h)return;
 const ns='http://www.w3.org/2000/svg',make=(tag,attrs)=>{const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);return e};
 const svg=make('svg',{class:'td-art-regions','aria-hidden':'true'}),g=make('g',{}),defs=make('defs',{});svg.append(defs,g);h.prepend(svg);
 // Coordinates measured on the original artwork, normalized to a 1100 x 619 reference.
-const regions=[['water','M795 237 L817 233 L814 272 L809 290 L798 289 L802 268 Z M820 311 L839 309 L831 349 L824 370 L812 371 Z M878 384 L890 383 L878 410 L871 428 L860 428 Z M445 446 L469 445 L480 500 L466 506 L460 477 Z'],['banner','M1001 125 L1045 109 L1058 254 L1042 352 L1025 316 L1009 272 Z M926 267 L941 257 L949 330 L939 355 L931 333 Z']];
-for(const [name,d] of regions){const clip=make('clipPath',{id:'td-home-clip-'+name});clip.append(make('path',{d}));defs.append(clip);const image=make('image',{href:'assets/inicio/inicio-cenario-meredith-v3.png',width:1100,height:619,'clip-path':'url(#td-home-clip-'+name+')',class:'td-art-'+name,style:'filter:brightness(1.3)'});g.append(image)}
+const regions=[['water','M807 238 L840 231 L832 274 L824 291 L805 291 Z M807 314 L842 307 L832 356 L824 367 L795 366 Z M872 385 L893 382 L882 407 L871 426 L856 428 Z M447 444 L474 444 L483 511 L460 520 Z'],['banner','M996 137 L1044 112 L1058 312 L1040 371 L1016 326 Z M922 269 L942 256 L950 336 L939 361 L928 335 Z']];
+for(const [name,d] of regions){const clip=make('clipPath',{id:'td-home-clip-'+name});clip.append(make('path',{d}));defs.append(clip);const image=make('image',{href:'assets/inicio/inicio-cenario-meredith-v3.png',width:1100,height:619,'clip-path':'url(#td-home-clip-'+name+')',class:'td-art-'+name,style:'filter:brightness(1.3)'});const group=make('g',{'clip-path':'url(#td-home-clip-'+name+')'});image.removeAttribute('clip-path');image.classList.add('td-art-texture');group.append(image);g.append(group)}
 function layout(){const s=getComputedStyle(h),w=h.clientWidth,ht=h.clientHeight;if(!w||!ht)return;const sizes=s.backgroundSize.split(',').at(-1).trim(),pos=s.backgroundPosition.split(',').at(-1).trim().split(/\s+/);const scale=sizes==='cover'?Math.max(w/1100,ht/619):sizes.startsWith('100%')?w/1100:Math.max(w/1100,ht/619);const offset=(v,space)=>v?.endsWith('%')?space*parseFloat(v)/100:v?.endsWith('px')?parseFloat(v):v==='left'||v==='top'?0:v==='right'||v==='bottom'?space:space/2;svg.setAttribute('viewBox','0 0 '+w+' '+ht);g.setAttribute('transform','translate('+offset(pos[0],w-1100*scale)+' '+offset(pos[1],ht-619*scale)+') scale('+scale+')')}
 new ResizeObserver(layout).observe(h);layout();
-})();</script></body></html>
+})();</script><style id="tdHomePhysicalV4">
+#inicio .td-art-water.td-art-texture{animation:tdWaterFlow 2.6s linear infinite;filter:brightness(1.12)!important}
+#inicio .td-art-banner.td-art-texture{animation:tdBannerSway 5.2s ease-in-out infinite;filter:brightness(1.05)!important}
+@keyframes tdWaterFlow{0%{transform:translateY(-3px);opacity:0}25%{opacity:.55}75%{opacity:.55}100%{transform:translateY(5px);opacity:0}}
+@keyframes tdBannerSway{0%,100%{transform:translateX(-1px);opacity:.25}50%{transform:translateX(2px);opacity:.55}}
+@media(prefers-reduced-motion:reduce){#inicio .td-art-texture{animation:none!important}}
+</style></body></html>
