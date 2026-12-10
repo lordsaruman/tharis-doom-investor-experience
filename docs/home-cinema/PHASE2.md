@@ -98,3 +98,5 @@ Checkpoint: pendente. Estado: planejado.
 Lote de testes C00/C07: 3f0921372d06fbf1819f083dfd5220ba923bea14. Recortes completos e anatomia ainda pendentes; raios e gotículas com coordenadas experimentais. Não homologado.
 
 Execução 48650053719: artwork, dragon-layers, browser e beta-package concluídos com sucesso. C00/C07 testes automatizados aprovados; homologação integral pendente. Recortes gráficos não reconstruídos neste lote; C01–C04 mantidos no checkpoint anterior. C05/C06/C08 protótipos sujeitos a validação.
+
+Recortes originais: 27f31994cef18e59d68d5ae57033c9b46f26567e; geração CI 5a7b343ed917689d3b34219b6671429fac6e47ad; integração C01/C04 44f727b95798ec7a87e9c10bf5a4eab4ef1d3012. Inspeção local do PNG original e montagem de seis recortes: três primeiras quedas selecionadas experimentalmente; quarta contém capa, quinta rocha, bandeira incompleta por oclusão. Estes três não integrados. Asas e personagem pendentes. Sol corrigido para (1186,282). Validação de composição em navegador pendente.
