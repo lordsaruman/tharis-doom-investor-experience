@@ -180,5 +180,16 @@
       "id": 48582802830,
       "conclusion": "success"
     }
-  ]
+  ],
+  "effekseer": {
+    "version": "1.80.8",
+    "installRun": 48589525206,
+    "installedEffects": 9,
+    "labCommit": "7e1fcdaba3c58771bfa94ca1dd2c14e27185c3bd",
+    "testCommit": "7978c9ad3b88e98cf78599970521cd98cc586935",
+    "deployment": "dpl_EyxsZ6YUQCyJsirVMFLGM41vpu5U",
+    "httpStatus": 200,
+    "browserAcceptance": "pending",
+    "patch": "33 effects not acquired; bundle HTTP 403"
+  }
 }
