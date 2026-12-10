@@ -443,5 +443,27 @@
     "browser": 48599186484,
     "experimental": "89ea27232091d435bafbd316bad75b9cabe6786a",
     "interactive": "pending"
+  },
+  "optimizationCheckpoint": {
+    "approvedAux": 48600505367,
+    "integrated": "9cffad44db52b84cf37cf7c7b60bb8dd3f24da69",
+    "engine": "success",
+    "browser": null,
+    "optimization": "79c0b80c0af813b709fe0e7ccb0fc6036667df6b",
+    "optimizationRuns": [
+      {
+        "id": 48600676793,
+        "name": "Arena auxiliary engine",
+        "status": "queued",
+        "conclusion": null,
+        "run_number": 41,
+        "jobs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48600676793/jobs",
+        "logs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48600676793/logs",
+        "workflow_id": 448667181
+      }
+    ],
+    "releasePolicy": "batch approved changes; Vercel quota 402; production remains 4df9759",
+    "main": "untouched",
+    "effekseer": "standby"
   }
 }
