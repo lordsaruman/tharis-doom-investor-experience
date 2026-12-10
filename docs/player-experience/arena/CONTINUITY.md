@@ -273,3 +273,5 @@ Chromium 48609744453: 18 passed, 2 failed. ERR-006/007 candidate fixes; pending 
 48614796115: 20/21, pointer capture removal ineffective; reverted. Capture pointer targets and selection indices. Engine 48614796183 passed.
 
 B03 independent functional coverage: simultaneous lethal combat, graveyard identities, ordered events, surviving damage and atomic rejection of repeated attack. Both tests passed against fetched engine in connector runtime; native CI pending. Pointer trace 48618721878 still running.
+
+48619051642 pointerdown DIV, pointerup IMG index 6, click DIV; stabilize button hitbox by moving transforms to image only. Visual and mouse acceptance pending. Principal 48619395926 and 48619395974 passed.

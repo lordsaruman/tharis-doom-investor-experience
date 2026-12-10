@@ -979,10 +979,13 @@
     "browserRun": 48612141633
   },
   "pointerInvestigation": {
-    "failedRun": 48614796115,
-    "engine": 48614796183,
-    "status": "pending event trace",
-    "main": "untouched",
-    "effekseer": "standby"
+    "run": 48619051642,
+    "principalApproved": [
+      48619395926,
+      48619395974
+    ],
+    "cause": "48619051642 trace: pointerdown DIV outside hand, pointerup IMG index 6, click DIV outside hand. Hover transforms moving button hitbox are candidate underlying mechanism.",
+    "solution": "Keep button hitbox stationary; apply fan and hover transforms only to non-interactive image. Validate paired regressions and visual geometry.",
+    "status": "pending-validation"
   }
 }
