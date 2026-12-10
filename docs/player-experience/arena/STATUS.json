@@ -1,7 +1,7 @@
 {
   "base": "1b473ba42ae673ced60da2a83d7c54b0ef159bd4",
   "branch": "preview/arena-pve",
-  "active": "A08.4",
+  "active": "A08.5",
   "status": "in_progress",
   "completed": [
     "branch isolation",
@@ -13,7 +13,8 @@
     "exact reconstruction verification",
     "A07 automated acceptance: five Chromium tests and accumulated engine regression",
     "A08.2 automated panel regression passed",
-    "A08.3 automated regression passed"
+    "A08.3 automated regression passed",
+    "A08.4 tutorial rematch automated regression passed"
   ],
   "pending": [
     "manual audiovisual playtest",
@@ -37,7 +38,7 @@
     "A05": "summon/attack/pass integrated; movement strategy pending",
     "A06": "approved hybrid victory, 15 rounds, one point per elimination, equal score draw; regression passed",
     "A07": "automated acceptance passed; manual audiovisual review pending",
-    "A08": "A08.3 accepted; A08.4 rematch button and fresh session integration published; CI pending"
+    "A08": "A08.5 local history persistence integrated; free rematch and reload tests pending"
   },
   "positionalPolicy": "official approved",
   "testRun": {
@@ -62,6 +63,14 @@
     {
       "id": 48572002162,
       "name": "Arena browser regression",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "historyRuns": [
+    {
+      "id": 48572467814,
+      "name": "Arena PvE tests",
       "status": "in_progress",
       "conclusion": null
     }
