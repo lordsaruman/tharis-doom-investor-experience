@@ -109,3 +109,12 @@ test('exit during combat flight and clean reopen',async({page})=>{
  await open();await idle();await expect(dialog.locator('[aria-label="Seu campo"] [data-filled="true"]')).toHaveCount(0);
  await expect(page.locator('#tdBattleHand button')).toHaveCount(6);expect(errors).toEqual([]);
 });
+
+test('free battle and tutorial are independent',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});await page.goto('http://127.0.0.1:8765/index.html');
+ await page.waitForFunction(()=>window.tharisEnterArena&&window.tharisPublicCards);
+ const open=mode=>page.evaluate(async mode=>{const data=await fetch('assets/arena-creature-catalog.snapshot.json').then(r=>r.json());await window.tharisEnterArena({name:'Modes',cards:Array(10).fill(data.records[0].image)},{name:'Tester'},{mode});},mode);
+ const d=page.locator('#tdBattle');await expect(page.locator('#sbArenaMode option')).toHaveCount(2);
+ await open('free');await expect(d).toHaveAttribute('data-mode','free');await expect(page.locator('#tdMissionTitle')).toHaveText('Batalha livre');await page.locator('#tdPassFlag').click();await expect(d).toHaveAttribute('data-busy','false',{timeout:30000});await expect(page.locator('#tdMissionTitle')).toHaveText('Batalha livre');await page.locator('#tdBattleExit').click();await expect(d).not.toBeVisible();
+ await open('tutorial');await expect(d).toHaveAttribute('data-mode','tutorial');await expect(page.locator('#tdMissionTitle')).toHaveText(/Tutorial/);
+});
