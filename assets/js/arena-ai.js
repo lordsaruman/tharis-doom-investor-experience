@@ -15,7 +15,13 @@ function choose(s,actor="enemy"){
  const score=Math.min(u.card.attack,v.life)*2+(lethal?6+v.card.attack*.5:0)+(followup&&u.card.attack>0?2+Math.min(2,v.card.attack*.25):0)-Math.min(v.card.defense,u.life)-(survives?0:4)+rearBonus;
  if(score>0)options.push({type:"attack",from:i,to:j,score});}}
  for(let i=0;i<p.hand.length;i++){const c=p.hand[i];if(c.cost>p.supplies)continue;
- for(let j=0;j<10;j++)if(!p.field[j])options.push({type:"summon",handIndex:i,slot:j,score:2+c.attack+c.defense+c.life+(j>=5?1:0)});}
+ for(let j=0;j<10;j++)if(!p.field[j]){
+ const rear=j<5?p.field[j+5]:null;
+ const guard=j>=5?p.field[j-5]:null;
+ const threat=q.field.some(v=>v&&v.card.attack>0&&v.card.attack>=c.life);
+ const protects=rear&&!rear.shadows&&q.field.some(v=>v&&v.card.attack>=rear.life)&&c.life>rear.life;
+ const position=(j>=5?1:0)+(guard?2:0)+(protects?4:0)-(j<5&&threat?2:0);
+ options.push({type:"summon",handIndex:i,slot:j,score:2+c.attack+c.defense+c.life+position});}}}
  // Experimental tactical policy: shield a vulnerable rear ally without exposing another.
  for(let i=0;i<10;i++){const u=p.field[i];if(!u?.ready)continue;
  for(let j=0;j<5;j++){const rear=p.field[j+5];if(p.field[j]||!rear||rear===u||rear.shadows||rear.life>=u.life||i===j+5)continue;
