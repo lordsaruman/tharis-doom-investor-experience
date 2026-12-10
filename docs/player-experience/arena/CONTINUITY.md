@@ -247,3 +247,6 @@ Full-match tests added on auxiliary branch; promotion awaits Chromium.
 
 ## Profile benchmark
 {"approved":[48605496660,48605521492],"chromium":48605496654,"benchmark":{"environment":"connector JavaScript runtime, actual fetched source","matches":18,"offensive":[3,0,3,101,96,120,120,5,1],"defensive":[3,0,3,102,99,117,120,9,0],"balanced":[3,0,3,101,99,118,120,8,0]},"calibration":"experimental","nativeLocal":"pending","main":"untouched","effekseer":"standby"}
+
+## 72-match benchmark and profile integration
+{"matches":72,"columns":["wins","draws","losses","kills","deaths","attack","summon","move","swap"],"original":{"offensive":[2,0,10,184,216,200,240,7,0],"defensive":[5,0,7,190,204,214,240,7,2],"balanced":[3,0,9,192,211,203,240,9,1]},"calibrated":{"offensive":[3,1,8,193,215,211,240,7,1],"defensive":[5,0,7,190,203,214,240,7,1],"balanced":[3,0,9,192,211,203,240,9,1]},"balancedIdenticalTraces":12,"approvedRuns":[48606165154,48606165208,48606191343],"main":"untouched","effekseer":"standby","offensive":"integrated pending combined regression","defensive":"experimental protection gain","selector":"session configuration implemented; UI pending"}

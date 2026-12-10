@@ -47,7 +47,7 @@ function repositionGain(s,actor,type,from,to){
  return before-exposure(copy,actor);
 }
 function actionCost(unit){return unit?.ready?Math.min(2,Math.max(0,unit.card.attack)*.25):0;}
-const profiles=Object.freeze({balanced:Object.freeze({attack:1,summon:1,move:1,swap:1,endTurn:1}),offensive:Object.freeze({attack:1.6,summon:1.1,move:.7,swap:.7,endTurn:1}),defensive:Object.freeze({attack:.75,summon:1,move:2,swap:2,endTurn:1})});
+const profiles=Object.freeze({balanced:Object.freeze({attack:1,summon:1,move:1,swap:1,endTurn:1}),offensive:Object.freeze({attack:1.6,summon:1.1,move:.7,swap:.7,endTurn:1}),defensive:Object.freeze({attack:.8,summon:1,move:1.6,swap:1.6,endTurn:1})});
 function rankActions(s,actor="enemy",profile="balanced"){
  if(!Object.hasOwn(profiles,profile))throw new RangeError("unknown AI profile");
  if(s.phase!=="playing"||s.active!==actor)return [];
@@ -88,7 +88,7 @@ function rankActions(s,actor="enemy",profile="balanced"){
  if(threats.length&&b.life>a.life)options.push({type:"swap",from:j,to:j+5,score:1+Math.min(3,threats.length)+Math.max(0,repositionGain(s,actor,"swap",j,j+5))-actionCost(a)-actionCost(b)});}
  options.push({type:"endTurn",score:0});
  const priority={attack:0,summon:1,move:2,swap:3,endTurn:4};
- if(profile!=="balanced")for(const a of options)a.score*=profiles[profile][a.type];
+ if(profile!=="balanced")for(const a of options){a.score*=profiles[profile][a.type];if(profile==="defensive"&&(a.type==="move"||a.type==="swap"))a.score+=2*Math.max(0,repositionGain(s,actor,a.type,a.from,a.to));}
  options.sort((a,b)=>b.score-a.score||(a.score<=0?Number(b.type==="endTurn")-Number(a.type==="endTurn"):0)||priority[a.type]-priority[b.type]);return options;
 }
 function applyCandidate(s,actor,a){
