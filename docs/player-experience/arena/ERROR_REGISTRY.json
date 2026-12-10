@@ -75,9 +75,9 @@
       "id": "ERR-007",
       "category": "Arena/test",
       "symptom": "Player swap fixture loses front creature before swap",
-      "cause": "48619051642 trace: pointerdown DIV outside hand, pointerup IMG index 6, click DIV outside hand. Hover transforms moving button hitbox are candidate underlying mechanism.",
+      "cause": "Moving hand button hitbox caused pointerdown and click outside card; stationary hitbox correction passed paired regression.",
       "solution": "Keep button hitbox stationary; apply fan and hover transforms only to non-interactive image. Validate paired regressions and visual geometry.",
-      "status": "pending-validation",
+      "status": "resolved",
       "recurrences": 5,
       "attempts": [
         "Enemy cost 10 fixture: failed again in 48612141633",
@@ -86,7 +86,7 @@
         "48614796115: pointer capture removal failed, 20/21; reverted candidate",
         "48619051642: 20/21; trace proves click target outside card"
       ],
-      "evidence": "48612891776: 20/20; trace confirms summons slots 0 and 1, both ready round 4, graveyard 0. Keyboard selection passed; mouse cause not yet established."
+      "evidence": "48633501157: 21/21; both mouse summons pointerdown/up/click same button index 6, pressed true. Visual acceptance pending. Post-integration engine 48646102227 and browser 48646102216 passed."
     }
   ]
 }
