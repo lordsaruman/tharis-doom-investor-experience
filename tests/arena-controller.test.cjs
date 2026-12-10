@@ -1,0 +1,1 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');const src=fs.readFileSync('assets/js/arena-controller.js','utf8');new vm.Script(src);for(const term of ['TharisArenaSession.createSession','TharisArenaCatalog.resolveDeck','combatFX(owner,source,target','command({type:\'pass\'})'])assert.ok(src.includes(term),term);
