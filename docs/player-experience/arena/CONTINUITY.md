@@ -66,3 +66,6 @@ Browser run 48568761127: 2 passed, 1 failed. Full match via UI passed. Combat fa
 
 ## A07.9
 Run 48569173388: 3 passed, 1 failed. Summon cancellation and full match passed. Combat reached FX and cleanup assertions, then timed out reading a dynamic targetable locator after attack. Test commit 467b9a05860676fb5b612fd58ae7f16afe5bdda4 tracks stable slot index and adds mid-combat close/reopen regression. No runtime changes. New CI pending; manual audiovisual approval remains open.
+
+## A07 automated acceptance / A08 opening
+Run 48570341351 job 149236333675: 5 passed in 51.8s, including persistent damage and combat cancellation/reopen. Engine run 48570341016 job 149236332529 passed. A07 automated gate accepted under user authorization; manual audiovisual review remains pending. A08.1 begins isolated match statistics; no main merge.
