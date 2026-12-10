@@ -8,3 +8,6 @@ Testes de navegador ainda não realizados.
 
 ## Checkpoint A00 — controller extraction
 Controller moved verbatim to assets/js/arena-controller.js; index.html loads it synchronously at original location. Exact reconstruction verified against baseline. Implementation commit 3ead5cc6f82a1129eeef021a958cc228602373e0. No browser execution yet. Next: regression checklist and independent PvE state module; do not integrate until baseline tests pass. Victory and positional simplifications pending.
+
+## A01 isolated foundation
+Created assets/js/arena-state.js and tests/arena-state.test.cjs. State factory and event bus only; no integration or rule resolution. Run node tests/arena-state.test.cjs before integration. Tests authored, execution pending. A00 browser regression remains open. Next: initial hand and turn/supply commands after checking manual; victory policy remains pending. Numeric validation is provisional pending card schema confirmation.
