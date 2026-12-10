@@ -26,3 +26,6 @@ User approved official positional rules. R02.05, R03.02, R05.01–02: rear slots
 
 ## A06 hybrid victory
 User approved hybrid PE-only victory. Explicit maxRounds enables elimination and round cap; omitted config retains legacy test sandbox. Elimination checks after setup and complete combat (including retaliation); simultaneous elimination is draw. Round cap checked after both turns; provisional score one point per enemy creature in graveyard, equal score draw. No default round cap selected. Finished phase rejects further actions. Tests authored in tests/arena-victory.test.cjs, not executed. Round cap bounds completed rounds, not idle time; AI movement and automatic pass still pending. Next: test suite and integration gate, tutorial observer. No castles.
+
+## A07 checkpoint
+User approved 15 rounds, scoring and draws. Default 15; explicit null for isolated sandbox. Turn tests updated accordingly. GitHub Actions workflow .github/workflows/arena-pve-tests.yml created; no run confirmed at checkpoint. Existing controller inspected: mission gates draw/pass/attack. New arena-tutorial.js observes player events in any order, five objectives, independent per match; inspection event requires UI adapter. Tests authored. No controller integration until tests and browser gate. Next: verify CI, fix failures, then adapter and visual regression.
