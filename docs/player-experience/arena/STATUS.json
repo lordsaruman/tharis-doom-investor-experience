@@ -1,7 +1,7 @@
 {
   "base": "1b473ba42ae673ced60da2a83d7c54b0ef159bd4",
   "branch": "preview/arena-pve",
-  "active": "A08.5",
+  "active": "A08.5.2",
   "status": "in_progress",
   "completed": [
     "branch isolation",
@@ -38,7 +38,7 @@
     "A05": "summon/attack/pass integrated; movement strategy pending",
     "A06": "approved hybrid victory, 15 rounds, one point per elimination, equal score draw; regression passed",
     "A07": "automated acceptance passed; manual audiovisual review pending",
-    "A08": "A08.5 local history persistence integrated; free rematch and reload tests pending"
+    "A08": "A08.5 browser 6/7; free rematch passed; reopen hand regression addressed; chronicles UI and Web Locks implemented; CI pending"
   },
   "positionalPolicy": "official approved",
   "testRun": {
@@ -69,7 +69,13 @@
   ],
   "historyRuns": [
     {
-      "id": 48572467814,
+      "id": 48573143101,
+      "name": "Arena browser regression",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 48573143039,
       "name": "Arena PvE tests",
       "status": "in_progress",
       "conclusion": null
