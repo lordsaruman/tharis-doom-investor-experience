@@ -6,7 +6,7 @@
     "recordFailedAttempts": true,
     "validateBeforeMarkingResolved": true,
     "continueIndependentWork": true,
-    "scope": "Arena; reusable project-wide"
+    "scope": "Todos os módulos Tharis Doom"
   },
   "errors": [
     {
@@ -28,8 +28,8 @@
       "symptom": "Chromium ausente na branch auxiliar",
       "cause": "Filtro push restrito a preview/arena-pve",
       "solution": "Incluir preview/arena-functional-next no workflow arena-browser.yml",
-      "evidence": "Commit 405a46702ef7db1f1715a9e6a4b194a58b99c516; execução Chromium ainda não confirmada",
-      "status": "pending-validation",
+      "evidence": "Chromium run 48609744453 executed",
+      "status": "resolved",
       "recurrences": null
     },
     {
@@ -50,6 +50,34 @@
       "solution": "Continuar desenvolvimento e testes no GitHub; agrupar publicação e verificar quota antes de tentar novamente",
       "status": "pending-recheck",
       "recurrences": null
+    },
+    {
+      "id": "ERR-005",
+      "category": "GitHub/path",
+      "symptom": "HTTP 400 invalid repository path ao codificar branch com barra em URL de árvore",
+      "cause": "Formato de referência rejeitado pelo conector",
+      "solution": "Consultar git/ref/heads/preview/... sem codificar barras; extrair SHA e consultar git/trees/SHA?recursive=1",
+      "evidence": "Consultas bem-sucedidas aos três heads e árvores nesta execução",
+      "status": "resolved",
+      "recurrences": 1
+    },
+    {
+      "id": "ERR-006",
+      "category": "Arena/lifecycle",
+      "symptom": "Reopen retains filled slot; Chromium 48609744453",
+      "cause": "Hypothesis: queued close event invalidates generation during asynchronous catalog fetch",
+      "solution": "Guard stale close during pending opening; clear guard when modal opens",
+      "status": "pending-validation",
+      "recurrences": 1
+    },
+    {
+      "id": "ERR-007",
+      "category": "Arena/test",
+      "symptom": "Player swap fixture loses front creature before swap",
+      "cause": "Observed empty slot; hypothesis: unrestricted enemy combat destroys fixture unit",
+      "solution": "Use expensive enemy deck in swap-only fixture, retaining real session and rules",
+      "status": "pending-validation",
+      "recurrences": 1
     }
   ]
 }

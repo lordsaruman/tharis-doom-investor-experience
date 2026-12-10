@@ -259,3 +259,5 @@ Antes de repetir uma operação que falhou, consultar `ERROR_REGISTRY.json`. Bus
 
 ## Governança transversal obrigatória
 Consultar `docs/governance/ERROR_PROTOCOL.md` e `docs/governance/ERROR_REGISTRY.json` no início de cada retomada e diante de erros; atualizar registros junto aos commits.
+
+Chromium 48609744453: 18 passed, 2 failed. ERR-006/007 candidate fixes; pending grouped regression. No integration yet.

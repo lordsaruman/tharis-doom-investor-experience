@@ -237,6 +237,7 @@ test('B01 graphics comparative frame measurements',async({page})=>{
 test('player swap preserves instance identities and consumes both actions',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});
  await page.goto('http://127.0.0.1:8765/index.html');
+ await page.evaluate(()=>{const original=window.TharisArenaSession;window.TharisArenaSession={...original,createSession(config,view){return original.createSession({...config,enemyDeck:config.enemyDeck.map(c=>({...c,cost:10}))},view)}}});
  await page.evaluate(async()=>{const data=await fetch('assets/arena-creature-catalog.snapshot.json').then(r=>r.json());const cheap=data.records.reduce((a,b)=>a.cost<b.cost?a:b);await window.tharisEnterArena({name:'Swap test',cards:Array(40).fill(cheap.image)},{name:'Tester'},{mode:'free'});});
  const d=page.locator('#tdBattle'),own=d.locator('[aria-label="Seu campo"] .td-arena-slot'),pass=page.locator('#tdPassFlag');
  const idle=()=>expect(d).toHaveAttribute('data-busy','false',{timeout:30000});
