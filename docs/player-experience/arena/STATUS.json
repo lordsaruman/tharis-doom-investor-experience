@@ -1,7 +1,7 @@
 {
   "base": "1b473ba42ae673ced60da2a83d7c54b0ef159bd4",
   "branch": "preview/arena-pve",
-  "active": "A08.5.2",
+  "active": "A08.6",
   "status": "in_progress",
   "completed": [
     "branch isolation",
@@ -14,7 +14,8 @@
     "A07 automated acceptance: five Chromium tests and accumulated engine regression",
     "A08.2 automated panel regression passed",
     "A08.3 automated regression passed",
-    "A08.4 tutorial rematch automated regression passed"
+    "A08.4 tutorial rematch automated regression passed",
+    "A08.5.2 automated acceptance: engine 48573143039 and Chromium 48573143101 success"
   ],
   "pending": [
     "manual audiovisual playtest",
@@ -29,7 +30,7 @@
   "runtimeChanges": true,
   "structuralChanges": true,
   "controller": "assets/js/arena-controller.js",
-  "lastImplementationCommit": "5f68e9fa43ef59beae1acf5983837bae2e93476e",
+  "lastImplementationCommit": "7258942395bb8daffb49659d7bd0a877e68d32c7",
   "parallelWork": {
     "A01": "integrated; regression passed",
     "A02": "integrated; regression passed",
@@ -38,7 +39,7 @@
     "A05": "summon/attack/pass integrated; movement strategy pending",
     "A06": "approved hybrid victory, 15 rounds, one point per elimination, equal score draw; regression passed",
     "A07": "automated acceptance passed; manual audiovisual review pending",
-    "A08": "A08.5 browser 6/7; free rematch passed; reopen hand regression addressed; chronicles UI and Web Locks implemented; CI pending"
+    "A08": "A08.6 aggregate statistics and UI implemented; regression pending"
   },
   "positionalPolicy": "official approved",
   "testRun": {
@@ -80,5 +81,6 @@
       "status": "in_progress",
       "conclusion": null
     }
-  ]
+  ],
+  "aggregateRuns": []
 }
