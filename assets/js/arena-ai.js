@@ -12,9 +12,13 @@ function predictRisk(s,actor,from,to){
  const seen=new Set();let budget=128;
  function search(board){
   if(!board.players[actor].field[from])return true;
-  if(board.phase!=="playing"||budget--<=0)return false;
-  const key=JSON.stringify(board.players);
-  if(seen.has(key))return false;seen.add(key);
+  if(board.phase!=="playing")return false;
+  const own=board.players[actor].field, foes=board.players[other].field;
+  const victim=own[from],guard=from>=5?own[from-5]:null;
+  const available=foes.reduce((sum,w)=>sum+(w?.ready?Math.max(0,w.card.attack):0),0);
+  if(available<victim.life+(guard?guard.life:0))return false;
+  const key=JSON.stringify([victim.life,victim.shadows,guard?.life,guard?.shadows,foes.map(w=>w?[w.life,w.ready]:null)]);
+  if(seen.has(key)||budget<=0)return false;seen.add(key);budget--;
   const targets=from>=5?[from,from-5]:[from];
   for(const target of targets)for(let k=0;k<10;k++){
    const w=board.players[other].field[k];
