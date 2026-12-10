@@ -29,7 +29,7 @@ function draw(p){
 }
 function beginTurn(s,events){
  const p=s.players[s.active];p.supplies=Math.min(s.round,10);
- for(const unit of p.field)if(unit)unit.ready=true;
+ for(const unit of p.field)if(unit){unit.ready=true;unit.shadows=false;}
  events.push({type:"turn.started",player:s.active,round:s.round,supplies:p.supplies});
  const card=draw(p);
  events.push({type:card?"card.drawn":"draw.skipped",player:s.active});
@@ -60,7 +60,7 @@ function summon(s,actor,handIndex,slot){
  const card=p.hand[handIndex];
  if(p.field[slot]||p.supplies<card.cost)throw new Error("summon unavailable");
  p.hand.splice(handIndex,1);p.supplies-=card.cost;
- p.field[slot]={card,life:card.life,ready:false};
+ p.field[slot]={card,life:card.life,ready:false,shadows:slot>=5};
  return [{type:"creature.summoned",player:actor,slot,instanceId:card.instanceId},{type:"supplies.changed",player:actor,supplies:p.supplies}];
 }
 function move(s,actor,from,to){
@@ -72,14 +72,18 @@ function move(s,actor,from,to){
  return [{type:"creature.moved",player:actor,from,to,instanceId:unit.card.instanceId}];
 }
 // Positional protection is an explicit policy; no implicit PE rule.
-function attack(s,actor,from,to,canTarget){
+function canTargetOfficial(s,actor,from,to){
+ const enemy=s.players[actor==='player'?'enemy':'player'];const unit=enemy.field[to];return !!unit&&!unit.shadows&&!(to>=5&&enemy.field[to-5]);
+}
+function swap(s,actor,from,to){const p=ownTurn(s,actor);integer(from,'from',0,9);integer(to,'to',0,9);const a=p.field[from],b=p.field[to];if(from===to||!a||!b||!a.ready||!b.ready)throw new Error('swap unavailable');p.field[from]=b;p.field[to]=a;a.ready=b.ready=false;return [{type:'creatures.swapped',player:actor,from,to}];}
+function attack(s,actor,from,to,canTarget=canTargetOfficial){
  const p=ownTurn(s,actor),enemy=actor==="player"?"enemy":"player",q=s.players[enemy];
  integer(from,"from",0,9);integer(to,"to",0,9);
  const source=p.field[from],target=q.field[to];
  if(!source||!source.ready||!target)throw new Error("attack unavailable");
- if(typeof canTarget!=="function"||!canTarget(s,actor,from,to))throw new Error("target policy denied");
+ if(!canTargetOfficial(s,actor,from,to)||typeof canTarget!=="function"||!canTarget(s,actor,from,to))throw new Error("target policy denied");
  const events=[{type:"attack.declared",player:actor,from,to}];
- source.ready=false;
+ source.ready=false;source.shadows=false;
  const damage=source.card.attack,retaliation=target.card.defense;
  target.life=Math.max(0,target.life-damage);
  events.push({type:"creature.damaged",player:enemy,slot:to,damage,life:target.life});
@@ -91,7 +95,7 @@ function attack(s,actor,from,to,canTarget){
  }
  events.push({type:"attack.resolved",player:actor,from,to});return events;
 }
-const api=Object.freeze({createState,createEventBus,startMatch,endTurn,summon,move,attack});
+const api=Object.freeze({createState,createEventBus,startMatch,endTurn,summon,move,swap,attack,canTargetOfficial});
 if(typeof module==="object"&&module.exports)module.exports=api;
 else root.TharisArenaState=api;
 })(typeof globalThis!=="undefined"?globalThis:this);
