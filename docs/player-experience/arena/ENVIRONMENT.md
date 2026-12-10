@@ -19,3 +19,6 @@ Velocidade | duração observada ms | impacto ms | FPS | maior intervalo ms | qu
 1 | 2531 | 157.1 | 59.7 | 16.8 | 151
 2 | 1281 | 78.6 | 59.3 | 16.8 | 76
 AudioContext running/closed aprovado. Chromium headless Ubuntu 22.04; não comprova latência acústica ou desempenho doméstico.
+
+## B01.2
+Static vignette (24% edge opacity), subtle board inset shadow and warm central gradient, occupied slot contact shadow excluding hover/focus. Scoped CSS tdArenaDepthB01 after legacy cascade; original image and geometry preserved by design. Browser test compares geometry with stylesheet enabled/disabled at 1280x720, 1024x768, 1920x1080, checks background and pointer events, summons and exits. Final runtime commit 0c2d70a80ebe55871bb44873d0d4a2c33418dac1. CI pending; rendered visual review pending. Three relevant commits required for cascade correction; concurrency policy retained. No engine or art changes, main untouched.
