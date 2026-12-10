@@ -589,5 +589,22 @@
     "release": "batch",
     "main": "untouched",
     "effekseer": "standby"
+  },
+  "fullMatchCheckpoint": {
+    "approvedRuns": [
+      48604496457,
+      48604559519
+    ],
+    "equivalence": 40,
+    "meanMs": {
+      "json": 3.763,
+      "optimized": 0.695
+    },
+    "chromium": 48604496551,
+    "chromiumStatus": "in_progress",
+    "preview": "dpl_TdndzeE4H2UfoHrZbEu5eQNEL9uU",
+    "local": "pending",
+    "main": "untouched",
+    "effekseer": "standby"
   }
 }
