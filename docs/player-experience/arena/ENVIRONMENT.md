@@ -36,3 +36,6 @@ B01.4 engine 18/18; browser 48578595889 in_progress. Localized ambient response 
 
 ## B01.6
 B01.4/5 consolidated acceptance: Chromium 48579025574 14/14; engine 48579025910 success. Earlier 48578595889 canceled by concurrency. Added accessible quality selector, high default, localStorage tharis-arena-quality-v1, low static new lighting and zero particles, medium nine, high eighteen; low response opacity capped. Legacy animations and sound unchanged. Runtime d74f8386602b9fb35a441033fb67a0180c32faf2; tests 53cabef34360775f6323bb63f5d6a81036113561. CI and visual/performance review pending; main untouched.
+
+## B01.7
+Engine 48582542598 passed 18/18 including 100 matches; browser 48582542358 returned no jobs at inspection. Comparative Chromium benchmark 1fedb250e36daeae8b4a623af8f305d7403ae552: six 2-second idle arena samples, low/medium/high/high/medium/low, 250ms settling, rAF FPS, p95/max frame interval and animated particle count. No GPU or acoustic measurement; no arbitrary FPS acceptance threshold. Await actual B01_MEASUREMENT logs and consolidated browser success before B01 acceptance or B02 runtime work. Main untouched.
