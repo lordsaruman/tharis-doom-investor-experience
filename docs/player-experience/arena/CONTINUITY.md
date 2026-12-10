@@ -152,3 +152,6 @@ Engine 48594265973 success; Chromium 48594265984 in progress at combined HTTP/te
 
 ## HTTP readiness verified
 48594561063 engine completed successfully. Chromium 48594561058 step 6 HTTP readiness passed; step 7 grouped tests in progress. No confirmed browser failure or acceptance yet. No runtime changes or new CI triggers. Stable Beta promotion remains gated. Main untouched; Effekseer standby.
+
+## Auxiliary functional branch
+preview/arena-functional-next from acffdd5. AI rear opening bonus and zero damage avoidance 7f9b2a1; tests 92660ba; isolated workflow b2017b1. Runs [{"id":48595102941,"name":"Arena auxiliary engine","status":"in_progress","conclusion":null,"run_number":1,"jobs_url":"https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48595102941/jobs","logs_url":"https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48595102941/logs","workflow_id":448667181}]. Main regression 48594561058 still running at step 7. No integration or promotion until acceptance. Main untouched; Effekseer standby.
