@@ -62,7 +62,7 @@ test('complete match through browser controls',async({page})=>{
   if(round>=2&&await hand.count()&&await empty.count()){await hand.click();await empty.click();await expect(d).toHaveAttribute('data-busy','false');}
   await pass.click();await expect(d).toHaveAttribute('data-busy','false',{timeout:30000});
  }
- await expect(d).toHaveAttribute('data-phase','finished');await expect(pass).toBeDisabled();await expect(page.locator('#tdMissionText')).toHaveText(/Vitória|Derrota|Empate/);expect(errors).toEqual([]);
+ await expect(d).toHaveAttribute('data-phase','finished');await expect(pass).toBeDisabled();await expect(page.locator('#tdMissionText')).toHaveText(/Vitória|Derrota|Empate/);const panel=d.locator('#tdArenaResults');await expect(panel).toBeVisible();await expect(panel.locator('h2')).toHaveText(/Vitória|Derrota|Empate/);await expect(panel.locator('tbody tr')).toHaveCount(6);const score=await panel.locator('tbody tr').first().locator('td').allTextContents();await expect(page.locator('#tdMissionText')).toContainText(score.join(' × '));await panel.getByRole('button',{name:'Sair da Arena'}).click();await expect(d).not.toBeVisible();expect(errors).toEqual([]);
 });
 
 test('exit during summon flight and reopen without stale state',async({page})=>{
