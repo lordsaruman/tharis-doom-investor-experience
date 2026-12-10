@@ -1,7 +1,7 @@
 {
   "base": "1b473ba42ae673ced60da2a83d7c54b0ef159bd4",
   "branch": "preview/arena-pve",
-  "active": "A08.1",
+  "active": "A08.2",
   "status": "in_progress",
   "completed": [
     "branch isolation",
@@ -26,7 +26,7 @@
   "runtimeChanges": true,
   "structuralChanges": true,
   "controller": "assets/js/arena-controller.js",
-  "lastImplementationCommit": "de0d2d8aedd56f3408807177c9b17a7026d8c7cd",
+  "lastImplementationCommit": "55fbbea665796ac6a9ab82abe2391cb2aaa0e552",
   "parallelWork": {
     "A01": "integrated; regression passed",
     "A02": "integrated; regression passed",
@@ -35,7 +35,7 @@
     "A05": "summon/attack/pass integrated; movement strategy pending",
     "A06": "approved hybrid victory, 15 rounds, one point per elimination, equal score draw; regression passed",
     "A07": "automated acceptance passed; manual audiovisual review pending",
-    "A08": "A08.1 isolated final statistics module and unit test published; CI pending; UI and free battle pending"
+    "A08": "A08.1 statistics regression passed; A08.2 result panel integrated with scoped stone/gold CSS; engine run 48571030045 passed; browser run 48571030107 pending"
   },
   "positionalPolicy": "official approved",
   "testRun": {
