@@ -1,0 +1,3 @@
+const test=require('node:test'),assert=require('node:assert/strict'),history=require('../assets/js/arena-history.js');
+test('persists across instances and rejects duplicates',()=>{const m=new Map(),storage={getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v)};const a=history.create(storage),entry={id:'one',mode:'free',summary:{winner:null}};assert.equal(a.record(entry),true);assert.equal(history.create(storage).record(entry),false);assert.deepEqual(history.create(storage).list(),[entry]);assert.equal(a.record({...entry,id:'two'}),true);assert.equal(a.list().length,2);});
+test('does not overwrite corrupt history',()=>{const storage={getItem:()=>'{',setItem:()=>assert.fail('overwrite')};assert.throws(()=>history.create(storage).record({id:'x',mode:'free',summary:{}}));});
