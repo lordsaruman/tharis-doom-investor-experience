@@ -42,8 +42,8 @@ function repositionGain(s,actor,type,from,to){
  return before-exposure(copy,actor);
 }
 function actionCost(unit){return unit?.ready?Math.min(2,Math.max(0,unit.card.attack)*.25):0;}
-function choose(s,actor="enemy"){
- if(s.phase!=="playing"||s.active!==actor)return null;
+function rankActions(s,actor="enemy"){
+ if(s.phase!=="playing"||s.active!==actor)return [];
  const p=s.players[actor],q=s.players[actor==="enemy"?"player":"enemy"],options=[];
  for(let i=0;i<10;i++){const u=p.field[i];if(!u||!u.ready)continue;
  for(let j=0;j<10;j++){const v=q.field[j];if(!v||!rules.canTargetOfficial(s,actor,i,j))continue;
@@ -79,8 +79,11 @@ function choose(s,actor="enemy"){
  for(let j=0;j<5;j++){const a=p.field[j],b=p.field[j+5];if(!a?.ready||!b?.ready||a.shadows||b.shadows)continue;
  const threats=q.field.filter(v=>v&&v.card.attack>=a.life&&v.card.attack<b.life);
  if(threats.length&&b.life>a.life)options.push({type:"swap",from:j,to:j+5,score:1+Math.min(3,threats.length)+Math.max(0,repositionGain(s,actor,"swap",j,j+5))-actionCost(a)-actionCost(b)});}
- options.sort((a,b)=>b.score-a.score);return options[0]||{type:"endTurn"};
+ options.push({type:"endTurn",score:0});
+ const priority={attack:0,summon:1,move:2,swap:3,endTurn:4};
+ options.sort((a,b)=>b.score-a.score||(a.score<=0?Number(b.type==="endTurn")-Number(a.type==="endTurn"):0)||priority[a.type]-priority[b.type]);return options;
 }
+function choose(s,actor="enemy"){return rankActions(s,actor)[0]||null;}
 function step(s,actor="enemy"){const a=choose(s,actor);if(!a)return [];switch(a.type){case "attack":return rules.attack(s,actor,a.from,a.to);case "swap":return rules.swap(s,actor,a.from,a.to);case "move":return rules.move(s,actor,a.from,a.to);case "summon":return rules.summon(s,actor,a.handIndex,a.slot);default:return rules.endTurn(s,actor);}}
-const api=Object.freeze({choose,step,predictRisk,repositionGain,actionCost});if(typeof module==="object"&&module.exports)module.exports=api;else root.TharisArenaAI=api;
+const api=Object.freeze({choose,step,predictRisk,repositionGain,actionCost,rankActions});if(typeof module==="object"&&module.exports)module.exports=api;else root.TharisArenaAI=api;
 })(typeof globalThis!=="undefined"?globalThis:this);
