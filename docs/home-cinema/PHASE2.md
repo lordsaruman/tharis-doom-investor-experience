@@ -3,7 +3,7 @@ Base V18: 0427fdd25af768f1c840bdda5303d5e91bdb68dc. Branch exclusiva preview/abe
 Critérios: composição preservada, 60 FPS como meta, fallback Canvas, movimento reduzido, áudio opt-in, evidência visual e testes por módulo. Pendências V18: bandeira cortada, extensão água experimental, articulação anatômica dragão.
 
 ## C00 — Infraestrutura
-Checkpoint: pendente. Estado: planejado.
+Checkpoint: 8ad48cdaec0a985fddf30e7b3a1badc2326eb0b0. Estado: implementação inicial, validação pendente.
 - [ ] C00.01 Inventário V18
 - [ ] C00.02 Detecção WebGL2
 - [ ] C00.03 Limites GPU
@@ -69,7 +69,7 @@ Checkpoint: pendente. Estado: planejado.
 - [ ] C06.05 Validação
 
 ## C07 — Interface
-Checkpoint: pendente. Estado: planejado.
+Checkpoint: 8ad48cdaec0a985fddf30e7b3a1badc2326eb0b0. Estado: iluminação reativa implementada, validação pendente.
 - [ ] C07.01 Máscara logo
 - [ ] C07.02 Reflexo logo
 - [ ] C07.03 Cursor botões
