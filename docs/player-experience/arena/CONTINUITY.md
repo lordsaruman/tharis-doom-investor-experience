@@ -131,3 +131,6 @@ Engine 48582542598 passed 18/18 including 100 matches; browser 48582542358 retur
 
 ### B01.7 follow-up
 Confirmed browser 48582542358 cancelled and 48582802667 pending without jobs via commit workflow metadata. Engine 48582802830 passed 18/18. No B01_MEASUREMENT logs available. No runtime changes or new CI triggers; B02 remains gated on consolidated browser acceptance.
+
+## Beta 1 online
+Vercel project tharis-doom-player-beta (prj_t25scTttxKTF7BPzmOJfcEo3b81v), deployment dpl_AjqgAqaKfq7TgXZysBwP5AJsVuAp READY, source preview/arena-pve at 60c6f10cb6720173ad588856f2dbed8d7306d991. Verified domain https://tharis-doom-player-beta.vercel.app; authenticated HTTP 200 for index, catalog and controller, graphics selector and ambientResponse present. Git integration requested with build ignore for all other branches; automatic push deployment not yet independently verified. Default Vercel authentication retained. Main untouched. Browser gameplay and B01 acceptance remain pending.
