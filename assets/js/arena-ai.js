@@ -1,6 +1,16 @@
 (function(root){
 "use strict";
 const rules=typeof module==="object"&&module.exports?require("./arena-state.js"):root.TharisArenaState;
+function predictRisk(s,actor,from,to){
+ const copy=JSON.parse(JSON.stringify(s)),other=actor==="enemy"?"player":"enemy";
+ rules.attack(copy,actor,from,to);
+ const unit=copy.players[actor].field[from];
+ if(!unit||copy.phase!=="playing")return 0;
+ rules.endTurn(copy,actor);
+ if(copy.phase!=="playing"||copy.active!==other)return 0;
+ const damage=copy.players[other].field.reduce((sum,w,k)=>sum+(w?.ready&&rules.canTargetOfficial(copy,other,k,from)?w.card.attack:0),0);
+ return damage>=unit.life?1:0;
+}
 function choose(s,actor="enemy"){
  if(s.phase!=="playing"||s.active!==actor)return null;
  const p=s.players[actor],q=s.players[actor==="enemy"?"player":"enemy"],options=[];
@@ -15,7 +25,7 @@ function choose(s,actor="enemy"){
  const exposedThreat=v.card.attack>0?p.field.filter((w,k)=>w&&w.life<=v.card.attack&&rules.canTargetOfficial(s,actor==="enemy"?"player":"enemy",j,k)).length:0;
  const futureThreat=v.card.attack>0?p.field.filter((w,k)=>k>=5&&w&&!w.shadows&&w.life<=v.card.attack&&p.field[k-5]&&p.field[k-5].life<=v.card.attack).length:0;
  const threatBonus=lethal?Math.min(3,exposedThreat+futureThreat*0.5):0;
- const nextTurnRisk=survives&&!lethal&&q.field.some((w,k)=>w&&w.card.attack>=u.life-v.card.defense&&rules.canTargetOfficial(s,actor==="enemy"?"player":"enemy",k,i))?1:0;
+ const nextTurnRisk=survives&&!lethal?predictRisk(s,actor,i,j):0;
  const score=Math.min(u.card.attack,v.life)*2+(lethal?6+v.card.attack*.5:0)+(followup&&u.card.attack>0?2+Math.min(2,v.card.attack*.25):0)-Math.min(v.card.defense,u.life)-(survives?0:4)+rearBonus+threatBonus-nextTurnRisk;
  if(score>0)options.push({type:"attack",from:i,to:j,score});}}
  for(let i=0;i<p.hand.length;i++){const c=p.hand[i];if(c.cost>p.supplies)continue;
@@ -41,5 +51,5 @@ function choose(s,actor="enemy"){
  options.sort((a,b)=>b.score-a.score);return options[0]||{type:"endTurn"};
 }
 function step(s,actor="enemy"){const a=choose(s,actor);if(!a)return [];switch(a.type){case "attack":return rules.attack(s,actor,a.from,a.to);case "swap":return rules.swap(s,actor,a.from,a.to);case "move":return rules.move(s,actor,a.from,a.to);case "summon":return rules.summon(s,actor,a.handIndex,a.slot);default:return rules.endTurn(s,actor);}}
-const api=Object.freeze({choose,step});if(typeof module==="object"&&module.exports)module.exports=api;else root.TharisArenaAI=api;
+const api=Object.freeze({choose,step,predictRisk});if(typeof module==="object"&&module.exports)module.exports=api;else root.TharisArenaAI=api;
 })(typeof globalThis!=="undefined"?globalThis:this);
