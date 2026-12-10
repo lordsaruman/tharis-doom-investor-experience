@@ -253,3 +253,39 @@ test('player swap preserves instance identities and consumes both actions',async
  await expect(d).toHaveAttribute('data-last-reposition','creatures.swapped');await expect(d).toHaveAttribute('data-reposition-side','player');
  await page.locator('#tdBattleExit').click();
 });
+
+test('enemy tactical swap reaches real controller and preserves identities',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.goto('http://127.0.0.1:8765/index.html');
+ // Deterministic test fixture at the session boundary; real AI, rules and rendering.
+ await page.evaluate(()=>{
+ const original=window.TharisArenaSession;
+ window.TharisArenaSession={...original,createSession(config,view){
+ const card=(id,attack,defense,life)=>({id,name:id,attack,defense,life,cost:0});
+ const id=config.playerDeck[0].id;
+ const s=TharisArenaState.createState({...config,mode:'free'});
+ TharisArenaState.startMatch(s);
+ s.players.enemy.hand=[];s.players.enemy.deck=[];
+ const unit=(key,attack,defense,life)=>({card:{...card(id,attack,defense,life),instanceId:key},life,ready:true,shadows:false});
+ s.players.enemy.field[0]=unit('enemy-front',0,0,1);
+ s.players.enemy.field[5]=unit('enemy-rear',0,0,8);
+ s.players.player.field[0]=unit('player-threat',3,8,8);
+ const snapshot=()=>({state:JSON.parse(JSON.stringify(s)),mode:'free',tutorial:null});
+ let busy=false;
+ return {snapshot,get busy(){return busy},close(){},async dispatch(c){busy=true;try{const events=c.type==='pass'?TharisArenaState.endTurn(s,'player'):c.type==='enemy'?TharisArenaAI.step(s,'enemy'):[];await view.animate(events,snapshot());view.render(snapshot());return snapshot()}finally{busy=false}}};
+ }};
+ });
+ await page.evaluate(async()=>{const data=await fetch('assets/arena-creature-catalog.snapshot.json').then(r=>r.json());await window.tharisEnterArena({name:'Enemy swap fixture',cards:Array(40).fill(data.records[0].image)},{name:'Tester'},{mode:'free'});});
+ const d=page.locator('#tdBattle'),enemy=d.locator('[aria-label="Campo adversário"] .td-arena-slot');
+ await expect(d).toHaveAttribute('data-busy','false');
+ await expect(enemy.nth(5)).toHaveAttribute('data-instance-id','enemy-front');
+ await page.locator('#tdPassFlag').click();
+ await expect(d).toHaveAttribute('data-busy','false',{timeout:30000});
+ await expect(d).toHaveAttribute('data-last-reposition','creatures.swapped');
+ await expect(d).toHaveAttribute('data-reposition-side','enemy');
+ await expect(enemy.nth(5)).toHaveAttribute('data-instance-id','enemy-rear');
+ await expect(enemy.nth(0)).toHaveAttribute('data-instance-id','enemy-front');
+ await expect(enemy.nth(5)).toHaveAttribute('data-ready','false');
+ await expect(enemy.nth(0)).toHaveAttribute('data-ready','false');
+ await page.locator('#tdBattleExit').click();
+});
