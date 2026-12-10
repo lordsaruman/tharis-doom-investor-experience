@@ -789,5 +789,10 @@
     "mouse": "pending",
     "main": "untouched",
     "effekseer": "standby"
+  },
+  "pointerInvestigation": {
+    "approvedRun": 48633501157,
+    "tests": 21,
+    "status": "functional approved; visual pending"
   }
 }

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "policy": {
+    "consultBeforeRetry": true,
+    "recordNewErrors": true,
+    "recordFailedAttempts": true,
+    "validateBeforeMarkingResolved": true,
+    "continueIndependentWork": true,
+    "scope": "Todos os módulos Tharis Doom"
+  },
+  "errors": [
+    {
+      "id": "ERR-001",
+      "category": "GitHub/path",
+      "symptom": "HTTP 404 assets/js/arena.js",
+      "cause": "Caminho presumido inexistente",
+      "attempts": [
+        "Consulta direta ao caminho incorreto"
+      ],
+      "solution": "Consultar árvore Git recursiva do checkpoint e localizar assets/js/arena-controller.js",
+      "evidence": "Commit 142b3a913e082cee2d542b9d6b3f5ce9ee59973f",
+      "status": "resolved",
+      "recurrences": null
+    },
+    {
+      "id": "ERR-002",
+      "category": "CI",
+      "symptom": "Chromium ausente na branch auxiliar",
+      "cause": "Filtro push restrito a preview/arena-pve",
+      "solution": "Incluir preview/arena-functional-next no workflow arena-browser.yml",
+      "evidence": "Chromium run 48609744453 executed",
+      "status": "resolved",
+      "recurrences": null
+    },
+    {
+      "id": "ERR-003",
+      "category": "Execution",
+      "symptom": "Resposta encerrada sem operações GitHub",
+      "cause": "Não determinada; indisponibilidade do conector não comprovada",
+      "solution": "Executar operação concreta, consultar resultados, dividir trabalho e usar caminhos alternativos; não atribuir falha sem evidência",
+      "evidence": "Commits 142b3a9 e 405a467 publicados após retomada",
+      "status": "mitigated",
+      "recurrences": null
+    },
+    {
+      "id": "ERR-004",
+      "category": "Deployment",
+      "symptom": "Vercel HTTP 402 api-deployments-young-hobby-team-24h",
+      "cause": "Limite de implantações informado pelo provedor",
+      "solution": "Continuar desenvolvimento e testes no GitHub; agrupar publicação e verificar quota antes de tentar novamente",
+      "status": "pending-recheck",
+      "recurrences": null
+    },
+    {
+      "id": "ERR-005",
+      "category": "GitHub/path",
+      "symptom": "HTTP 400 invalid repository path ao codificar branch com barra em URL de árvore",
+      "cause": "Formato de referência rejeitado pelo conector",
+      "solution": "Consultar git/ref/heads/preview/... sem codificar barras; extrair SHA e consultar git/trees/SHA?recursive=1",
+      "evidence": "Consultas bem-sucedidas aos três heads e árvores nesta execução",
+      "status": "resolved",
+      "recurrences": 1
+    },
+    {
+      "id": "ERR-006",
+      "category": "Arena/lifecycle",
+      "symptom": "Reopen retains filled slot; Chromium 48609744453",
+      "cause": "Hypothesis: queued close event invalidates generation during asynchronous catalog fetch",
+      "solution": "Guard stale close during pending opening; clear guard when modal opens",
+      "status": "mitigated",
+      "recurrences": 1,
+      "evidence": "48612141633 clean reopen passed; cause not independently reproduced"
+    },
+    {
+      "id": "ERR-007",
+      "category": "Arena/test",
+      "symptom": "Player swap fixture loses front creature before swap",
+      "cause": "Moving hand button hitbox caused pointerdown and click outside card; stationary hitbox correction passed paired regression.",
+      "solution": "Keep button hitbox stationary; apply fan and hover transforms only to non-interactive image. Validate paired regressions and visual geometry.",
+      "status": "resolved",
+      "recurrences": 5,
+      "attempts": [
+        "Enemy cost 10 fixture: failed again in 48612141633",
+        "Keyboard activation and immediate summon assertions passed; mouse comparison pending",
+        "48613729278: 20/21; mouse fails at first card selection, keyboard passes",
+        "48614796115: pointer capture removal failed, 20/21; reverted candidate",
+        "48619051642: 20/21; trace proves click target outside card"
+      ],
+      "evidence": "48633501157: 21/21; both mouse summons pointerdown/up/click same button index 6, pressed true. Visual acceptance pending."
+    }
+  ]
+}

@@ -28,8 +28,8 @@
       "symptom": "Chromium ausente na branch auxiliar",
       "cause": "Filtro push restrito a preview/arena-pve",
       "solution": "Incluir preview/arena-functional-next no workflow arena-browser.yml",
-      "evidence": "Commit 405a46702ef7db1f1715a9e6a4b194a58b99c516; execução Chromium ainda não confirmada",
-      "status": "pending-validation",
+      "evidence": "Chromium run 48609744453 executed",
+      "status": "resolved",
       "recurrences": null
     },
     {
@@ -60,6 +60,33 @@
       "evidence": "Consultas bem-sucedidas aos três heads e árvores nesta execução",
       "status": "resolved",
       "recurrences": 1
+    },
+    {
+      "id": "ERR-006",
+      "category": "Arena/lifecycle",
+      "symptom": "Reopen retains filled slot; Chromium 48609744453",
+      "cause": "Hypothesis: queued close event invalidates generation during asynchronous catalog fetch",
+      "solution": "Guard stale close during pending opening; clear guard when modal opens",
+      "status": "mitigated",
+      "recurrences": 1,
+      "evidence": "48612141633 clean reopen passed; cause not independently reproduced"
+    },
+    {
+      "id": "ERR-007",
+      "category": "Arena/test",
+      "symptom": "Player swap fixture loses front creature before swap",
+      "cause": "Moving hand button hitbox caused pointerdown and click outside card; stationary hitbox correction passed paired regression.",
+      "solution": "Keep button hitbox stationary; apply fan and hover transforms only to non-interactive image. Validate paired regressions and visual geometry.",
+      "status": "resolved",
+      "recurrences": 5,
+      "attempts": [
+        "Enemy cost 10 fixture: failed again in 48612141633",
+        "Keyboard activation and immediate summon assertions passed; mouse comparison pending",
+        "48613729278: 20/21; mouse fails at first card selection, keyboard passes",
+        "48614796115: pointer capture removal failed, 20/21; reverted candidate",
+        "48619051642: 20/21; trace proves click target outside card"
+      ],
+      "evidence": "48633501157: 21/21; both mouse summons pointerdown/up/click same button index 6, pressed true. Visual acceptance pending."
     }
   ]
 }
