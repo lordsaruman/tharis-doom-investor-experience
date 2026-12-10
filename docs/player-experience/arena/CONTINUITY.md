@@ -31,3 +31,6 @@ User approved hybrid PE-only victory. Explicit maxRounds enables elimination and
 User approved 15 rounds, scoring and draws. Default 15; explicit null for isolated sandbox. Turn tests updated accordingly. GitHub Actions workflow .github/workflows/arena-pve-tests.yml created; no run confirmed at checkpoint. Existing controller inspected: mission gates draw/pass/attack. New arena-tutorial.js observes player events in any order, five objectives, independent per match; inspection event requires UI adapter. Tests authored. No controller integration until tests and browser gate. Next: verify CI, fix failures, then adapter and visual regression.
 
 CI verification: run 48563723384, job 149212653910 completed successfully, including node --test tests/arena-*.test.cjs. Browser regression and UI integration still pending.
+
+## A07.2 session bridge
+arena-session.js maps commands to rules/AI and tutorial, serializes animation lifecycle, renders authoritative snapshots even on animation failure, closes session. index loads four modules before unchanged legacy controller. No DOM commands wired; card catalog mapping and browser regression remain pending. Added arena-session.test.cjs. Next verify CI, inspect real card schema, wire opt-in controller and browser tests. Main unchanged.
