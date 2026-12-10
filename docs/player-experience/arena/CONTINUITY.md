@@ -253,3 +253,6 @@ Full-match tests added on auxiliary branch; promotion awaits Chromium.
 
 ## Visual profile selector
 {"approvedRuns":[48607194397,48607194065,48607222785],"selector":"portal free mode only; balanced default; replay preserves profile; pending browser regression","main":"untouched","effekseer":"standby"}
+
+## Protocolo obrigatório de recorrências
+Antes de repetir uma operação que falhou, consultar `ERROR_REGISTRY.json`. Buscar por sintomas, código e componente. Aplicar soluções verificadas, registrar tentativas e resultados, atualizar recorrências apenas quando observadas. Se não houver correspondência, investigar causa, registrar evidências e continuar atividades independentes. Não declarar solução homologada sem validação. Ler este protocolo em toda retomada. Preservar main e Effekseer em standby.
