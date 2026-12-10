@@ -1,7 +1,7 @@
 {
   "base": "1b473ba42ae673ced60da2a83d7c54b0ef159bd4",
   "branch": "preview/arena-pve",
-  "active": "A08.2",
+  "active": "A08.3",
   "status": "in_progress",
   "completed": [
     "branch isolation",
@@ -11,7 +11,8 @@
     "initial normative mapping",
     "controller extraction",
     "exact reconstruction verification",
-    "A07 automated acceptance: five Chromium tests and accumulated engine regression"
+    "A07 automated acceptance: five Chromium tests and accumulated engine regression",
+    "A08.2 automated panel regression passed"
   ],
   "pending": [
     "manual audiovisual playtest",
@@ -26,7 +27,7 @@
   "runtimeChanges": true,
   "structuralChanges": true,
   "controller": "assets/js/arena-controller.js",
-  "lastImplementationCommit": "55fbbea665796ac6a9ab82abe2391cb2aaa0e552",
+  "lastImplementationCommit": "0a1a5fd06d7021a5ed97ce46abe0ee6c72460e01",
   "parallelWork": {
     "A01": "integrated; regression passed",
     "A02": "integrated; regression passed",
@@ -35,7 +36,7 @@
     "A05": "summon/attack/pass integrated; movement strategy pending",
     "A06": "approved hybrid victory, 15 rounds, one point per elimination, equal score draw; regression passed",
     "A07": "automated acceptance passed; manual audiovisual review pending",
-    "A08": "A08.1 statistics regression passed; A08.2 result panel integrated with scoped stone/gold CSS; engine run 48571030045 passed; browser run 48571030107 pending"
+    "A08": "A08.2 browser run 48571030107 passed; A08.3 portal mode selector, independent session observer and mode tests published; CI pending"
   },
   "positionalPolicy": "official approved",
   "testRun": {
