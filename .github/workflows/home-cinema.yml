@@ -16,6 +16,9 @@ jobs:
           path: assets/inicio/inicio-cenario-meredith-v3.png
           if-no-files-found: error
   dragon-layers:
+    concurrency:
+      group: home-generated-assets-${{ github.ref }}
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -36,8 +39,13 @@ jobs:
           git add assets/inicio/cinema/dragon-*.png assets/inicio/cinema/layers/recuts/
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "assets(home): generated dragon layer prototypes"
-          git pull --rebase origin preview/abertura-cinematografica
-          git push origin HEAD:preview/abertura-cinematografica
+          for attempt in 1 2 3 4 5; do
+            git fetch origin preview/abertura-cinematografica
+            git rebase origin/preview/abertura-cinematografica || { git rebase --abort; exit 1; }
+            if git push origin HEAD:preview/abertura-cinematografica; then exit 0; fi
+            sleep $((attempt * 3))
+          done
+          exit 1
   browser:
     timeout-minutes: 15
     runs-on: ubuntu-latest
