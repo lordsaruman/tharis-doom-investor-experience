@@ -1,0 +1,10 @@
+const assert=require("node:assert/strict"),r=require("../assets/js/arena-state.js"),ai=require("../assets/js/arena-ai.js");
+const card={id:"x",cost:0,attack:3,defense:1,life:4};
+const s=r.createState({playerDeck:[card,card],enemyDeck:[card],firstPlayer:"player"});
+r.startMatch(s);r.summon(s,"player",0,5);r.summon(s,"player",0,0);
+assert.equal(r.canTargetOfficial(s,"enemy",0,5),false);
+r.endTurn(s,"player");assert.equal(ai.choose(s).type,"summon");ai.step(s);ai.step(s);
+assert.equal(s.active,"player");assert.equal(s.players.player.field[5].shadows,false);
+assert.equal(r.canTargetOfficial(s,"enemy",0,5),false);
+r.swap(s,"player",0,5);assert.equal(s.players.player.field[0].ready,false);
+console.log("Position and AI tests passed");
