@@ -443,5 +443,55 @@
     "release": "batch",
     "main": "untouched",
     "effekseer": "standby"
+  },
+  "queueCheckpoint": {
+    "statuses": [
+      {
+        "id": 48601324935,
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 48601494418,
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 48601561083,
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 48601561108,
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 48601699271,
+        "status": "queued",
+        "conclusion": null
+      }
+    ],
+    "experimental": "c15c9e5ff557d1bcfd5785feab81ad8c2b6c83ab",
+    "runs": [
+      {
+        "id": 48601897926,
+        "name": "Arena auxiliary engine",
+        "status": "queued",
+        "conclusion": null,
+        "run_number": 66,
+        "jobs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48601897926/jobs",
+        "logs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48601897926/logs",
+        "workflow_id": 448667181
+      }
+    ],
+    "baselineMs": [
+      8.937,
+      7.85
+    ],
+    "queue": "root cause unconfirmed; auxiliary path filter added",
+    "release": "batch",
+    "main": "untouched",
+    "effekseer": "standby"
   }
 }
