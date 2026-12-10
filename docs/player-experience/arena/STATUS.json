@@ -945,5 +945,15 @@
     "offensive": "integrated pending combined regression",
     "defensive": "experimental protection gain",
     "selector": "session configuration implemented; UI pending"
+  },
+  "profileSelector": {
+    "approvedRuns": [
+      48607194397,
+      48607194065,
+      48607222785
+    ],
+    "selector": "portal free mode only; balanced default; replay preserves profile; pending browser regression",
+    "main": "untouched",
+    "effekseer": "standby"
   }
 }
