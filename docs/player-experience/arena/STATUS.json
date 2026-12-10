@@ -253,10 +253,10 @@
   "executionPriority": {
     "mode": "functional-first",
     "resumeFrom": "B02.2",
-    "next": "Validate tactical AI regressions and browser swap rendering; verify Beta deployment",
+    "next": "Verify grouped CI, portal and swap browser test, enemy swap browser coverage and stable Beta alias",
     "preserveRoadmap": true,
-    "lastFunctionalCommit": "6a7fcfe71e1d3030a6993f9cca9b074da797137f",
-    "testCommit": "dfd0a2902729f90b75b0d09a353c3f041b46df4b"
+    "lastFunctionalCommit": "a12a131b3da6c0ec1d21502cfc0c144d4f4788ff",
+    "testCommit": "3af1f8436a82e1ce4a8ea991cbe36b51f26edd0e"
   },
   "functionalCheckpoint": {
     "baseline": "68f47d3fd10c40475e10ac3dab49cdbc77fa319d",
@@ -264,30 +264,40 @@
       48591782796,
       48591782697
     ],
-    "implementation": "6a7fcfe71e1d3030a6993f9cca9b074da797137f",
-    "tests": "dfd0a2902729f90b75b0d09a353c3f041b46df4b",
+    "implementation": "a12a131b3da6c0ec1d21502cfc0c144d4f4788ff",
+    "tests": "3af1f8436a82e1ce4a8ea991cbe36b51f26edd0e",
     "runs": [
       {
-        "id": 48593361858,
+        "id": 48593760506,
         "name": "Arena PvE tests",
         "status": "in_progress",
         "conclusion": null,
-        "run_number": 139,
-        "jobs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48593361858/jobs",
-        "logs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48593361858/logs",
+        "run_number": 142,
+        "jobs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48593760506/jobs",
+        "logs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48593760506/logs",
         "workflow_id": 448477542
       },
       {
-        "id": 48593361885,
+        "id": 48593760967,
         "name": "Arena browser regression",
-        "status": "in_progress",
+        "status": "pending",
         "conclusion": null,
-        "run_number": 106,
-        "jobs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48593361885/jobs",
-        "logs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48593361885/logs",
+        "run_number": 109,
+        "jobs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48593760967/jobs",
+        "logs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48593760967/logs",
         "workflow_id": 448503075
       }
     ],
-    "status": "validation_pending"
+    "status": "validation_pending",
+    "previousEngineRun": {
+      "id": 48593361858,
+      "conclusion": "success"
+    },
+    "controller": "405ebc193e934889d368d776209eeafc0b3d0995",
+    "deployment": {
+      "id": "dpl_GcVaYTJFJqwg2smr7EctmmABSoSM",
+      "state": "READY",
+      "target": null
+    }
   }
 }
