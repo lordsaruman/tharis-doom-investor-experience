@@ -337,5 +337,25 @@
       "step": 6,
       "conclusion": "success"
     }
+  },
+  "auxiliary": {
+    "branch": "preview/arena-functional-next",
+    "base": "acffdd5af90aeaad8c97895426aaaa11d01cfc1c",
+    "implementation": "7f9b2a1c3c2c373c91a5fc778402ef3bbe0ed53b",
+    "tests": "92660bad403d5e650866b64204ed10493a1672ac",
+    "workflow": "b2017b123b027c6eb5076aca2fa614ebf97837ef",
+    "runs": [
+      {
+        "id": 48595102941,
+        "name": "Arena auxiliary engine",
+        "status": "in_progress",
+        "conclusion": null,
+        "run_number": 1,
+        "jobs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48595102941/jobs",
+        "logs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48595102941/logs",
+        "workflow_id": 448667181
+      }
+    ],
+    "status": "validation_pending"
   }
 }
