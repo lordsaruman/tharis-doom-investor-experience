@@ -71,3 +71,6 @@ Importação 48628146457 success; 11 PNGs, 10 com alpha, manifesto posicoes.json
 
 ## V15
 48628419336: quatro jobs aprovados. Artefato 16446736150: três vídeos examinados por amostragem de 2,4,6,8,10,12s. Mobile com logo sobre rosto; movimento desktop discreto. Commit 3febf946617b2fb18bf98d46548e3eecdceb30ea altera enquadramento mobile para 27%, desloca centro 55px, limita logo e aumenta amplitude de cabelo/bandeiras. Pendente validação visual da nova versão e publicação Beta. Main não alterada.
+
+## V18
+0427fdd25af768f1c840bdda5303d5e91bdb68dc: vento com duas ondas, cabelo amplitude reduzida, asas com centro estável, água alongada 4–15 px de referência, brilho descendente restrito ao alpha, buffers reutilizados, névoa reposicionada. Valores experimentais; reconstrução da bandeira e articulação anatômica ainda pendentes. V16/V17 preservados. Publicação experimental separada autorizada; homologação visual e testes pendentes.
