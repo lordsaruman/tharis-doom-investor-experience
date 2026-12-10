@@ -1,7 +1,7 @@
 {
   "base": "1b473ba42ae673ced60da2a83d7c54b0ef159bd4",
   "branch": "preview/arena-pve",
-  "active": "A00",
+  "active": "A07.6",
   "status": "in_progress",
   "completed": [
     "branch isolation",
@@ -22,10 +22,10 @@
   "abilities": false,
   "characteristics": false,
   "victoryCondition": "hybrid approved; default 15 rounds; one point per elimination; equal score draw",
-  "runtimeChanges": false,
+  "runtimeChanges": true,
   "structuralChanges": true,
   "controller": "assets/js/arena-controller.js",
-  "lastImplementationCommit": "735ae60c65ce8b87328f800e96a673e6f9b05512",
+  "lastImplementationCommit": "c914f13846fcb0f0c831450e13ff071027faeb3e",
   "parallelWork": {
     "A01": "isolated state and event bus created; tests authored, not executed; not integrated",
     "A02": "initial hands, turn progression and supplies implemented; tests authored, not executed; isolated",
@@ -33,12 +33,17 @@
     "A04": "attack, retaliation, persistent damage, destruction and graveyard implemented; explicit target policy required; tests authored not executed",
     "A05": "deterministic summon/attack/pass AI implemented; movement strategy and execution tests pending",
     "A06": "elimination and round limit implemented; one point per destroyed opposing creature and equal score draw provisional; tests authored not executed",
-    "A07": "100 full matches passed run 48567194915; Chromium workflow added, first run pending; local playtest instructions published"
+    "A07": "100 simulations and initial Chromium smoke passed; expanded combat/reopen test pending"
   },
   "positionalPolicy": "official approved",
   "testRun": {
     "id": 48563723384,
     "job": 149212653910,
     "conclusion": "success"
+  },
+  "browserRun": {
+    "id": 48567969648,
+    "conclusion": "success",
+    "scope": "initial smoke"
   }
 }
