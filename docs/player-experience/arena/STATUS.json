@@ -33,7 +33,12 @@
     "A04": "attack, retaliation, persistent damage, destruction and graveyard implemented; explicit target policy required; tests authored not executed",
     "A05": "deterministic summon/attack/pass AI implemented; movement strategy and execution tests pending",
     "A06": "elimination and round limit implemented; one point per destroyed opposing creature and equal score draw provisional; tests authored not executed",
-    "A07": "isolated nonblocking tutorial observer and tests created; CI workflow published, execution not confirmed; no UI integration"
+    "A07": "isolated tutorial observer created; CI job 149212653910 passed; UI integration pending"
   },
-  "positionalPolicy": "official approved"
+  "positionalPolicy": "official approved",
+  "testRun": {
+    "id": 48563723384,
+    "job": 149212653910,
+    "conclusion": "success"
+  }
 }
