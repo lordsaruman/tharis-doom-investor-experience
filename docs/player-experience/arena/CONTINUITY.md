@@ -137,3 +137,6 @@ Vercel project tharis-doom-player-beta (prj_t25scTttxKTF7BPzmOJfcEo3b81v), deplo
 
 ## Functional-first priority — user decision
 Effekseer integration on standby; preserve all assets, tests and measurements in STATUS.json. Resume only after functional Arena stabilization and explicit authorization. Original active checkpoint B02.2 retained. Prioritize unresolved gameplay, AI movement, portal-to-match flow, normative confirmation and functional regressions. Defer complex visual polish; preserve existing animations. No roadmap renumbering or main merge.
+
+## Functional Beta 2 — tactical AI increment
+Baseline 68f47d3: engine 48591782796 and browser 48591782697 success; earlier browser 48591408492 cancelled. AI commit 6a7fcfe71e1d3030a6993f9cca9b074da797137f adds legal defensive swap and offensive follow-up/threat scoring; tests dfd0a2902729f90b75b0d09a353c3f041b46df4b. Heuristic weights experimental. New CI and browser swap rendering and Beta deployment verification pending. Effekseer remains standby; main untouched.
