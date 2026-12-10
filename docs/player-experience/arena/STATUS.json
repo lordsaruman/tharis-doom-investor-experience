@@ -25,7 +25,7 @@
   "runtimeChanges": false,
   "structuralChanges": true,
   "controller": "assets/js/arena-controller.js",
-  "lastImplementationCommit": "335d95743a278018145deac67686d33e9aed4ea1",
+  "lastImplementationCommit": "735ae60c65ce8b87328f800e96a673e6f9b05512",
   "parallelWork": {
     "A01": "isolated state and event bus created; tests authored, not executed; not integrated",
     "A02": "initial hands, turn progression and supplies implemented; tests authored, not executed; isolated",
@@ -33,7 +33,7 @@
     "A04": "attack, retaliation, persistent damage, destruction and graveyard implemented; explicit target policy required; tests authored not executed",
     "A05": "deterministic summon/attack/pass AI implemented; movement strategy and execution tests pending",
     "A06": "elimination and round limit implemented; one point per destroyed opposing creature and equal score draw provisional; tests authored not executed",
-    "A07": "A07.4 draw flight restored, cancellation and feedback improved; 100 full-match simulations authored; CI and browser validation pending"
+    "A07": "100 full matches passed run 48567194915; Chromium workflow added, first run pending; local playtest instructions published"
   },
   "positionalPolicy": "official approved",
   "testRun": {
