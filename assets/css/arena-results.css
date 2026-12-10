@@ -1,0 +1,10 @@
+#tdBattle #tdArenaResults[hidden]{display:none!important}
+#tdBattle #tdArenaResults{position:absolute;z-index:110;top:50%;left:50%;transform:translate(-50%,-50%);width:min(520px,90%);max-height:88%;overflow:auto;box-sizing:border-box;padding:clamp(12px,3vw,28px);border:1px solid #9b8051;border-radius:8px;background:linear-gradient(#171713ed,#11100fed),url('../arena-textura-pedra-v4.webp') center/cover;color:#e6d5b5;box-shadow:0 0 0 4px #241f18,0 18px 70px #000c;text-align:center}
+#tdBattle #tdArenaResults h2{font-family:Georgia,serif;font-size:clamp(26px,4vw,42px);letter-spacing:.12em;text-transform:uppercase;color:#d5bb82;margin:0}
+#tdBattle #tdArenaResults[data-outcome="enemy"] h2{color:#d6a49a}
+#tdBattle #tdArenaResults p{margin:8px 0 18px;color:#c4b69b}
+#tdBattle #tdArenaResults table{width:100%;border-collapse:collapse;font-size:clamp(11px,1.6vw,15px);font-variant-numeric:tabular-nums}
+#tdBattle #tdArenaResults th,#tdBattle #tdArenaResults td{padding:8px 4px;border-bottom:1px solid #9b805144}
+#tdBattle #tdArenaResults tbody th{text-align:left;font-weight:normal}
+#tdBattle #tdArenaResults button{margin-top:18px;padding:10px 24px;border:1px solid #9b8051;background:#29241b;color:#e6d5b5;border-radius:4px;cursor:pointer}
+#tdBattle #tdArenaResults button:focus-visible{outline:2px solid #e6d5b5;outline-offset:3px}
