@@ -287,3 +287,7 @@ Previous engine 48663438189 passed; browser 48663438244 in progress at inspectio
 ## B03 interaction checkpoint
 {"implementation":"106e58400845347e81ab7af76266a3990c4828ec","tests":"eb56bf5f049c4e3c493eb8bf1a52e8d45d3116e7","validation":"pending; static smoke checks only, dedicated browser behavior tests required","main":"untouched","effekseer":"standby"}
 Selection cancellation, legal reposition highlights and unavailable swap feedback implemented. Visual acceptance pending.
+
+## B03 interaction behavioral regression
+{"tests":"61e64f8ae24c55c772edf977f8bfed33ffbc90f0","previousEngine":48664000296,"previousEngineConclusion":"success","engine":48664153090,"browser":48664153123,"validation":"pending","main":"untouched","effekseer":"standby"}
+Existing swap fixtures expanded to assert cancellation, legal move/swap highlighting, rejected unavailable swap without dispatch and feedback. Await Chromium before acceptance.
