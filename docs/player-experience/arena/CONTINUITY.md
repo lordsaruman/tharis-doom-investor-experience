@@ -90,3 +90,6 @@ GitHub restored. Run 48572467797: 6/7 passed, free rematch and persistence passe
 
 ## A08.6
 A08.5.2 accepted: engine 48573143039 and browser 48573143101 successful. CI path filters and per-workflow concurrency cancellation e7d427ffc21d59f1bf20089ff5f130da1876bbe6 / c38f30f5f64254ff5f7a7974fcef22206d36c7c2; manual dispatch configured (availability depends on default branch). Relevant individual commits still trigger runs; no tests removed. Aggregate module be305e8dabfa4980619a720c6c3ae2982599c78a, unit tests 15f894a58e5468a97b3b203435c1cc0e24981053, history view aa709f9a1fcb0912ed8013efd29284d81f73c691; browser assertions 7258942395bb8daffb49659d7bd0a877e68d32c7. Metrics global, mode and deck name, recent ten, streaks; filters affect list only. CI pending. Manual visual review pending; main untouched.
+
+## A08.7
+A08.6 engine 48574125222 success; Chromium 48574125145 status at checkpoint: in_progress / null. Visual dashboard commit 8e26e3c0fc63e5cf1ed25afa3797509ddf2be748 groups metrics, outcome bar, counts, recent results, empty state; existing browser assertions preserved. Single runtime commit to minimize CI; documentation-only commits excluded. Consolidated acceptance pending both workflows and manual visual review. No rules, art or main changes. Next verify exact commit runs, investigate failures and record final acceptance before B00.
