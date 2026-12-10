@@ -204,3 +204,6 @@ Integrated after 45 passing engine tests; integrated Chromium pending.
 ## Equivalence approval and full-match regression
 {"approvedRuns":[48604496457,48604559519],"equivalence":40,"meanMs":{"json":3.763,"optimized":0.695},"chromium":48604496551,"chromiumStatus":"in_progress","preview":"dpl_TdndzeE4H2UfoHrZbEu5eQNEL9uU","local":"pending","main":"untouched","effekseer":"standby"}
 Full-match tests added on auxiliary branch; promotion awaits Chromium.
+
+## Full-match approval and asymmetric scenarios
+{"approvedRuns":[48604983667,48604496551],"engineTests":47,"vercel":{"status":402,"retryAfter":86400,"preview":"dpl_TdndzeE4H2UfoHrZbEu5eQNEL9uU"},"asymmetric":"not integrated","local":"independent execution pending","main":"untouched","effekseer":"standby"}

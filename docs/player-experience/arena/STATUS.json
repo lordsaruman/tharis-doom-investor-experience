@@ -606,5 +606,21 @@
     "local": "pending",
     "main": "untouched",
     "effekseer": "standby"
+  },
+  "asymmetricCheckpoint": {
+    "approvedRuns": [
+      48604983667,
+      48604496551
+    ],
+    "engineTests": 47,
+    "vercel": {
+      "status": 402,
+      "retryAfter": 86400,
+      "preview": "dpl_TdndzeE4H2UfoHrZbEu5eQNEL9uU"
+    },
+    "asymmetric": "not integrated",
+    "local": "independent execution pending",
+    "main": "untouched",
+    "effekseer": "standby"
   }
 }
