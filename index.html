@@ -441,4 +441,22 @@ body:has(#inicio:not([hidden])) .pillars svg{transition:filter .3s;animation:tdH
 body:has(#inicio:not([hidden])) .pillars div:nth-child(2n) svg{animation-delay:-4s}
 @keyframes tdHomeIcon{50%{filter:drop-shadow(0 0 8px #d2ad6577)}}
 @media(prefers-reduced-motion:reduce){#inicio .actions button{transition:none}body:has(#inicio:not([hidden])) .pillars svg{animation:none}}
-</style></body></html>
+</style><style id="tdHomeCinemaV2">
+#inicio{--td-px:0px;--td-py:0px}
+#inicio .ambient{transform:translate3d(var(--td-px),var(--td-py),0);transition:transform .35s ease-out}
+#inicio .td-home-sun{translate:calc(var(--td-px) * -.35) calc(var(--td-py) * -.35)}
+#inicio .td-cinema-layer{position:absolute;inset:-12px;pointer-events:none;z-index:0;transform:translate3d(calc(var(--td-px) * var(--depth)),calc(var(--td-py) * var(--depth)),0);transition:transform .35s ease-out}
+#inicio .td-cinema-air{--depth:.45;background:radial-gradient(ellipse at 63% 24%,#e9c18b0c,transparent 48%)}
+#inicio .td-cinema-mist{--depth:1.4;background:radial-gradient(ellipse at 65% 95%,#a9bac00e,transparent 55%)}
+#inicio[hidden] .ambient *,#inicio[hidden] .ambient:before,#inicio[hidden] .ambient:after,#inicio[hidden] .logo{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce),(pointer:coarse){#inicio .td-cinema-layer,#inicio .ambient{transform:none;transition:none}#inicio .td-home-sun{translate:none}}
+</style><script id="tdHomeCinemaMotionV2">(()=>{
+const home=document.getElementById('inicio');if(!home)return;
+const mq=matchMedia('(prefers-reduced-motion: reduce), (pointer: coarse)');
+for(const name of ['air','mist']){const layer=document.createElement('div');layer.className='td-cinema-layer td-cinema-'+name;layer.setAttribute('aria-hidden','true');home.prepend(layer)}
+let frame=0,x=0,y=0;
+function reset(){if(frame)cancelAnimationFrame(frame);frame=0;x=y=0;home.style.removeProperty('--td-px');home.style.removeProperty('--td-py')}
+function active(){return !home.hidden&&!document.hidden&&!mq.matches}
+home.addEventListener('pointermove',e=>{if(!active()||e.pointerType==='touch')return;const b=home.getBoundingClientRect();if(!b.width||!b.height)return;x=Math.max(-8,Math.min(8,16*((e.clientX-b.left)/b.width-.5)));y=Math.max(-5,Math.min(5,10*((e.clientY-b.top)/b.height-.5)));if(!frame)frame=requestAnimationFrame(()=>{frame=0;if(!active())return reset();home.style.setProperty('--td-px',x+'px');home.style.setProperty('--td-py',y+'px')})},{passive:true});
+home.addEventListener('pointerleave',reset);document.addEventListener('visibilitychange',reset);mq.addEventListener('change',reset);new MutationObserver(()=>{if(home.hidden)reset()}).observe(home,{attributes:true,attributeFilter:['hidden']});
+})();</script></body></html>
