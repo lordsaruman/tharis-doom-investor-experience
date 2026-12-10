@@ -386,5 +386,17 @@
     },
     "productionBrowser": "pending",
     "promotion": "pending integrated regressions"
+  },
+  "actionCostCheckpoint": {
+    "chromium": 48600542664,
+    "chromiumSteps": "success; job status in_progress",
+    "approvedOptimization": 48600676793,
+    "integrated": "0f111ffae790bd96c387b9d94d92def4069da3b0",
+    "benchmark": 48600844740,
+    "benchmarkStatus": "queued",
+    "actionCost": "67a78313b3641d7a883298f4bf935d9074524b5c",
+    "release": "batch; no production deployment",
+    "main": "untouched",
+    "effekseer": "standby"
   }
 }
