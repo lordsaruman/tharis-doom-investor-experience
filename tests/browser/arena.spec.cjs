@@ -27,6 +27,10 @@ test('combat animation, persistent damage and clean reopen',async({page})=>{
  await page.locator('#tdBattleHand button').first().click();await own.first().click();await idle();
  await page.locator('#tdPassFlag').click();await idle();
  await expect(own.first()).toHaveAttribute('data-ready','true');
+ await expect(dialog.locator('[aria-label="Campo adversário"] [data-targetable="true"]')).toHaveCount(0);
+ // Enemy first summons in round 2; shadows expire at its round 3 turn.
+ await page.locator('#tdPassFlag').click();await idle();
+ await expect(own.first()).toHaveAttribute('data-ready','true');
  await own.first().click();
  const target=dialog.locator('[aria-label="Campo adversário"] .td-arena-slot[data-targetable="true"]').first();
  await expect(target).toBeVisible();
@@ -57,4 +61,19 @@ test('complete match through browser controls',async({page})=>{
   await pass.click();await expect(d).toHaveAttribute('data-busy','false',{timeout:30000});
  }
  await expect(d).toHaveAttribute('data-phase','finished');await expect(pass).toBeDisabled();await expect(page.locator('#tdMissionText')).toHaveText(/Vitória|Derrota|Empate/);expect(errors).toEqual([]);
+});
+
+test('exit during summon flight and reopen without stale state',async({page})=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('http://127.0.0.1:8765/index.html');
+ await page.waitForFunction(()=>window.tharisEnterArena&&window.tharisPublicCards);
+ const open=()=>page.evaluate(async()=>{const data=await fetch('assets/arena-creature-catalog.snapshot.json').then(r=>r.json());const cheap=data.records.reduce((a,b)=>a.cost<b.cost?a:b);await window.tharisEnterArena({name:'Cancel test',cards:Array(40).fill(cheap.image)},{name:'Tester'});});
+ const d=page.locator('#tdBattle'),idle=()=>expect(d).toHaveAttribute('data-busy','false',{timeout:30000});
+ await open();await idle();await page.locator('#tdPassFlag').click();await idle();
+ await page.locator('#tdBattleHand button').first().click();await d.locator('[aria-label="Seu campo"] button').first().click();
+ await expect(d.locator('.td-arena-flight').first()).toBeAttached();
+ await page.evaluate(()=>document.getElementById('tdBattle').close());
+ await expect(d).not.toBeVisible();await expect(d.locator('.td-arena-flight')).toHaveCount(0);
+ await open();await idle();await expect(d.locator('[aria-label="Seu campo"] [data-filled="true"]')).toHaveCount(0);
+ await expect(page.locator('#tdBattleHand button')).toHaveCount(6);expect(errors).toEqual([]);
 });
