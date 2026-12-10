@@ -1,7 +1,7 @@
 {
   "base": "1b473ba42ae673ced60da2a83d7c54b0ef159bd4",
   "branch": "preview/arena-pve",
-  "active": "B00.3",
+  "active": "B00.4",
   "status": "in_progress",
   "completed": [
     "branch isolation",
@@ -33,7 +33,7 @@
   "runtimeChanges": true,
   "structuralChanges": true,
   "controller": "assets/js/arena-controller.js",
-  "lastImplementationCommit": "fb3369ee899cfed6eec213296e2b13fabf5321b0",
+  "lastImplementationCommit": "5811215cd9b46006cfda411e0cf77db8e7c3d131",
   "parallelWork": {
     "A01": "integrated; regression passed",
     "A02": "integrated; regression passed",
@@ -43,7 +43,7 @@
     "A06": "approved hybrid victory, 15 rounds, one point per elimination, equal score draw; regression passed",
     "A07": "automated acceptance passed; manual audiovisual review pending",
     "A08": "automated acceptance passed",
-    "B00": "Scaled audio scheduling and trails implemented; browser acceptance pending"
+    "B00": "Actual AudioContext state and measured impact test published; CI pending"
   },
   "positionalPolicy": "official approved",
   "testRun": {
@@ -118,26 +118,5 @@
       "workflow_id": 448477542
     }
   ],
-  "labRuns": [
-    {
-      "id": 48575933130,
-      "name": "Arena browser regression",
-      "status": "queued",
-      "conclusion": null,
-      "run_number": 77,
-      "jobs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48575933130/jobs",
-      "logs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48575933130/logs",
-      "workflow_id": 448503075
-    },
-    {
-      "id": 48575933274,
-      "name": "Arena PvE tests",
-      "status": "queued",
-      "conclusion": null,
-      "run_number": 110,
-      "jobs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48575933274/jobs",
-      "logs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48575933274/logs",
-      "workflow_id": 448477542
-    }
-  ]
+  "labRuns": []
 }
