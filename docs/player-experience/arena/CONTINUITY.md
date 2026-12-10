@@ -11,3 +11,6 @@ Controller moved verbatim to assets/js/arena-controller.js; index.html loads it 
 
 ## A01 isolated foundation
 Created assets/js/arena-state.js and tests/arena-state.test.cjs. State factory and event bus only; no integration or rule resolution. Run node tests/arena-state.test.cjs before integration. Tests authored, execution pending. A00 browser regression remains open. Next: initial hand and turn/supply commands after checking manual; victory policy remains pending. Numeric validation is provisional pending card schema confirmation.
+
+## A02 turn foundation
+Implemented startMatch/endTurn, initial five cards, normal draw at own turn start (including first round, provisional timing), hand cap ten, empty deck skip, supplies min(round,10), first player configurable. Printed attributes capped at ten; life zero rejected for PE. Tests authored in tests/arena-turns.test.cjs, not executed. Deck order supplied by caller; shuffle and automatic pass pending. No integration. Next: summon, instance identity, action readiness and movement. A00 browser regression remains open.
