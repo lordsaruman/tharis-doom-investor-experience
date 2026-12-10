@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "policy": {
+    "consultBeforeRetry": true,
+    "recordNewErrors": true,
+    "recordFailedAttempts": true,
+    "validateBeforeMarkingResolved": true,
+    "continueIndependentWork": true,
+    "scope": "Todos os módulos Tharis Doom"
+  },
+  "errors": [
+    {
+      "id": "ERR-001",
+      "category": "GitHub/path",
+      "symptom": "HTTP 404 assets/js/arena.js",
+      "cause": "Caminho presumido inexistente",
+      "attempts": [
+        "Consulta direta ao caminho incorreto"
+      ],
+      "solution": "Consultar árvore Git recursiva do checkpoint e localizar assets/js/arena-controller.js",
+      "evidence": "Commit 142b3a913e082cee2d542b9d6b3f5ce9ee59973f",
+      "status": "resolved",
+      "recurrences": null
+    },
+    {
+      "id": "ERR-002",
+      "category": "CI",
+      "symptom": "Chromium ausente na branch auxiliar",
+      "cause": "Filtro push restrito a preview/arena-pve",
+      "solution": "Incluir preview/arena-functional-next no workflow arena-browser.yml",
+      "evidence": "Commit 405a46702ef7db1f1715a9e6a4b194a58b99c516; execução Chromium ainda não confirmada",
+      "status": "pending-validation",
+      "recurrences": null
+    },
+    {
+      "id": "ERR-003",
+      "category": "Execution",
+      "symptom": "Resposta encerrada sem operações GitHub",
+      "cause": "Não determinada; indisponibilidade do conector não comprovada",
+      "solution": "Executar operação concreta, consultar resultados, dividir trabalho e usar caminhos alternativos; não atribuir falha sem evidência",
+      "evidence": "Commits 142b3a9 e 405a467 publicados após retomada",
+      "status": "mitigated",
+      "recurrences": null
+    },
+    {
+      "id": "ERR-004",
+      "category": "Deployment",
+      "symptom": "Vercel HTTP 402 api-deployments-young-hobby-team-24h",
+      "cause": "Limite de implantações informado pelo provedor",
+      "solution": "Continuar desenvolvimento e testes no GitHub; agrupar publicação e verificar quota antes de tentar novamente",
+      "status": "pending-recheck",
+      "recurrences": null
+    },
+    {
+      "id": "ERR-005",
+      "category": "GitHub/path",
+      "symptom": "HTTP 400 invalid repository path ao codificar branch com barra em URL de árvore",
+      "cause": "Formato de referência rejeitado pelo conector",
+      "solution": "Consultar git/ref/heads/preview/... sem codificar barras; extrair SHA e consultar git/trees/SHA?recursive=1",
+      "evidence": "Consultas bem-sucedidas aos três heads e árvores nesta execução",
+      "status": "resolved",
+      "recurrences": 1
+    }
+  ]
+}

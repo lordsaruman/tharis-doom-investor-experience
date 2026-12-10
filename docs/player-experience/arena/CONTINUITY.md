@@ -216,3 +216,6 @@ Full-match tests added on auxiliary branch; promotion awaits Chromium.
 
 ## 72-match benchmark and profile integration
 {"matches":72,"columns":["wins","draws","losses","kills","deaths","attack","summon","move","swap"],"original":{"offensive":[2,0,10,184,216,200,240,7,0],"defensive":[5,0,7,190,204,214,240,7,2],"balanced":[3,0,9,192,211,203,240,9,1]},"calibrated":{"offensive":[3,1,8,193,215,211,240,7,1],"defensive":[5,0,7,190,203,214,240,7,1],"balanced":[3,0,9,192,211,203,240,9,1]},"balancedIdenticalTraces":12,"approvedRuns":[48606165154,48606165208,48606191343],"main":"untouched","effekseer":"standby","offensive":"integrated pending combined regression","defensive":"original retained","selector":"pending"}
+
+## Governança transversal obrigatória
+Consultar `docs/governance/ERROR_PROTOCOL.md` e `docs/governance/ERROR_REGISTRY.json` no início de cada retomada e diante de erros; atualizar registros junto aos commits.
