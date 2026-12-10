@@ -47,7 +47,9 @@ function repositionGain(s,actor,type,from,to){
  return before-exposure(copy,actor);
 }
 function actionCost(unit){return unit?.ready?Math.min(2,Math.max(0,unit.card.attack)*.25):0;}
-function rankActions(s,actor="enemy"){
+const profiles=Object.freeze({balanced:Object.freeze({attack:1,summon:1,move:1,swap:1,endTurn:1}),offensive:Object.freeze({attack:1.4,summon:1.1,move:.8,swap:.8,endTurn:1}),defensive:Object.freeze({attack:.8,summon:1,move:1.6,swap:1.6,endTurn:1})});
+function rankActions(s,actor="enemy",profile="balanced"){
+ if(!Object.hasOwn(profiles,profile))throw new RangeError("unknown AI profile");
  if(s.phase!=="playing"||s.active!==actor)return [];
  const p=s.players[actor],q=s.players[actor==="enemy"?"player":"enemy"],options=[];
  for(let i=0;i<10;i++){const u=p.field[i];if(!u||!u.ready)continue;
@@ -86,6 +88,7 @@ function rankActions(s,actor="enemy"){
  if(threats.length&&b.life>a.life)options.push({type:"swap",from:j,to:j+5,score:1+Math.min(3,threats.length)+Math.max(0,repositionGain(s,actor,"swap",j,j+5))-actionCost(a)-actionCost(b)});}
  options.push({type:"endTurn",score:0});
  const priority={attack:0,summon:1,move:2,swap:3,endTurn:4};
+ if(profile!=="balanced")for(const a of options)a.score*=profiles[profile][a.type];
  options.sort((a,b)=>b.score-a.score||(a.score<=0?Number(b.type==="endTurn")-Number(a.type==="endTurn"):0)||priority[a.type]-priority[b.type]);return options;
 }
 function applyCandidate(s,actor,a){
@@ -99,8 +102,8 @@ function selectCandidates(ranked){
  for(const a of ranked){if(candidates.length>=4||a.score<=0)break;if(!selected.has(a)){selected.add(a);candidates.push(a);}}
  return candidates;
 }
-function planTurn(s,actor="enemy"){
- const ranked=rankActions(s,actor);if(!ranked.length)return null;
+function planTurn(s,actor="enemy",profile="balanced"){
+ const ranked=rankActions(s,actor,profile);if(!ranked.length)return null;
  let best=null;
  // Diversify first actions so equivalent summon slots do not monopolize the beam.
  const candidates=selectCandidates(ranked);
@@ -109,13 +112,13 @@ function planTurn(s,actor="enemy"){
   const copy=cloneBoard(s);applyCandidate(copy,actor,first);
   const p=copy.players[actor];
   const canContinue=p.field.some(u=>u?.ready)|| (p.field.some(u=>!u)&&p.hand.some(c=>c.cost<=p.supplies));
-  const second=first.type!=="endTurn"&&copy.phase==="playing"&&copy.active===actor?(canContinue?rankActions(copy,actor)[0]:{type:"endTurn",score:0}):null;
+  const second=first.type!=="endTurn"&&copy.phase==="playing"&&copy.active===actor?(canContinue?rankActions(copy,actor,profile)[0]:{type:"endTurn",score:0}):null;
   const score=first.score+.5*Math.max(0,second?.score??0);
   if(!best||score>best.score)best={first,second,score};
  }
  return best;
 }
-function choose(s,actor="enemy"){return planTurn(s,actor)?.first||null;}
-function step(s,actor="enemy"){const a=choose(s,actor);if(!a)return [];switch(a.type){case "attack":return rules.attack(s,actor,a.from,a.to);case "swap":return rules.swap(s,actor,a.from,a.to);case "move":return rules.move(s,actor,a.from,a.to);case "summon":return rules.summon(s,actor,a.handIndex,a.slot);default:return rules.endTurn(s,actor);}}
+function choose(s,actor="enemy",profile="balanced"){return planTurn(s,actor,profile)?.first||null;}
+function step(s,actor="enemy",profile="balanced"){const a=choose(s,actor,profile);if(!a)return [];switch(a.type){case "attack":return rules.attack(s,actor,a.from,a.to);case "swap":return rules.swap(s,actor,a.from,a.to);case "move":return rules.move(s,actor,a.from,a.to);case "summon":return rules.summon(s,actor,a.handIndex,a.slot);default:return rules.endTurn(s,actor);}}
 const api=Object.freeze({choose,step,predictRisk,repositionGain,actionCost,rankActions,planTurn,selectCandidates});if(typeof module==="object"&&module.exports)module.exports=api;else root.TharisArenaAI=api;
 })(typeof globalThis!=="undefined"?globalThis:this);
