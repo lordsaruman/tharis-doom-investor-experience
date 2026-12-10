@@ -183,3 +183,7 @@ Production alias verified via Vercel API; deployed browser smoke test pending. G
 ## Next-turn risk checkpoint
 {"approvedAuxRun":48596990306,"integrated":"4df97591bf59d21019cb3e4621ff0f8d92ca1c3e","experimental":"b2018e358a58d5c47a8caab6ac4005387736f276","productionHttp":{"root":200,"ai":200,"session":200},"productionBrowser":"pending","promotion":"pending integrated regressions"}
 HTTP smoke passed on permanent domain; interactive browser not yet tested. Main untouched; Effekseer standby.
+
+## Isolated next-turn simulation
+{"engine":48597313258,"browser":48597314052,"browserStatus":"in_progress","browserConclusion":null,"simulation":"87d4131937620ece0afa34875fd3936915e41a26","tests":"536f31691ef51828781d612538495115e7d80653","runs":[],"productionInteractive":"pending"}
+Main untouched; Effekseer standby. Keep arena preview unchanged until Chromium completes.
