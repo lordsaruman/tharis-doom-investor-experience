@@ -1,0 +1,20 @@
+{
+  "errors": [
+    {
+      "id": "ERR-003",
+      "category": "Execution",
+      "symptom": "Resposta encerrada sem operações GitHub",
+      "cause": "Não determinada",
+      "status": "mitigated",
+      "solution": "Aplicar ERROR_PROTOCOL.md V2",
+      "recurrences": null,
+      "sharedRecoveryV2": {
+        "source": "lordsaruman/tharis-doom-manager",
+        "commit": "8e23306833c7c3375f5bee72ccbc50d3600a47e7",
+        "run": 48663870666,
+        "conclusion": "success",
+        "classification": "A seguido de C; três recorrências sem chamada no gerenciador; recuperação por leitura única; não constitui evidência de ocorrência local"
+      }
+    }
+  ]
+}
