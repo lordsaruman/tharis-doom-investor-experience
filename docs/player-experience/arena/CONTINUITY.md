@@ -184,3 +184,7 @@ Await benchmark and approval before integrating experimental planner.
 ## Queue and candidate selection checkpoint
 {"statuses":[{"id":48601324935,"status":"queued","conclusion":null},{"id":48601494418,"status":"queued","conclusion":null},{"id":48601561083,"status":"queued","conclusion":null},{"id":48601561108,"status":"queued","conclusion":null},{"id":48601699271,"status":"queued","conclusion":null}],"experimental":"c15c9e5ff557d1bcfd5785feab81ad8c2b6c83ab","runs":[{"id":48601897926,"name":"Arena auxiliary engine","status":"queued","conclusion":null,"run_number":66,"jobs_url":"https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48601897926/jobs","logs_url":"https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48601897926/logs","workflow_id":448667181}],"baselineMs":[8.937,7.85],"queue":"root cause unconfirmed; auxiliary path filter added","release":"batch","main":"untouched","effekseer":"standby"}
 No unapproved strategy integrated. Benchmark pending.
+
+## Approved planner and performance checkpoint
+{"approvedRuns":[48601324935,48601494418,48601561083,48601561108,48601699271,48601897926],"meanMs":[8.937,7.85,6.6245,18.5025,38.053,36.844,53.3005],"integrated":"982de47ccb6c20adb038836866f6ff3b23956f3b","experimental":"123c320900744ad3bbd13fd1251bd635b2736942","runs":[],"local":"Node 22 available; direct GitHub DNS unavailable","release":"batch","main":"untouched","effekseer":"standby"}
+Performance regression observed; no release until reviewed. Local clone blocked by DNS.
