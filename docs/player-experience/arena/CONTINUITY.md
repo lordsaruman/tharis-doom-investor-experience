@@ -75,3 +75,6 @@ Published isolated arena-statistics.js (de0d2d8aedd56f3408807177c9b17a7026d8c7cd
 
 ## A08.2
 Result panel module defced3ca5fa6b709ed4b2143e78040a705b9971, scoped CSS 21fcb9688323b95ab4c8d70939251d98a72d4e53, index wiring 5714add04818f78736ca56bcb297dbb90931a13e, controller 55fbbea665796ac6a9ab82abe2391cb2aaa0e552, browser assertions 3b0e4b48b1dcb131c8c214cf61fa9bede94b4b06. Panel derives all values from finished state, resets on close/start, focuses heading, offers exit. Reuses existing stone texture; no art or combat FX changes. Engine CI 48571030045 success; browser 48571030107 pending. Manual visual approval pending. Next verify browser, then A08.3 free battle mode.
+
+## A08.3
+A08.2 browser run 48571030107 job 149238788108 passed. Portal selector db8f24cfbeb8435ecf6caa604352e9342d488efe; independent session modes c99cde1c62b42c2e4039875bfbdfe84c9df346d0; controller 0a1a5fd06d7021a5ed97ce46abe0ee6c72460e01. Default tutorial retained; free mode has no tutorial observer, same engine and results. Tests fe8cee6c5a257280ee60c78abd5c63c763c8d935 and 8fec9dac9e70668f611190d53210ea9b3b529ca0. CI pending. Existing 10-card portal limit, mirrored decks and player-first unchanged. Browser test uses entry API, not full portal click flow. No art changes or main merge. Next verify CI and A08.4 rematch.
