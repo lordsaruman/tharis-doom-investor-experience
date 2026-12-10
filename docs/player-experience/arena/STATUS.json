@@ -1,7 +1,7 @@
 {
   "base": "1b473ba42ae673ced60da2a83d7c54b0ef159bd4",
   "branch": "preview/arena-pve",
-  "active": "A08.3",
+  "active": "A08.4",
   "status": "in_progress",
   "completed": [
     "branch isolation",
@@ -12,7 +12,8 @@
     "controller extraction",
     "exact reconstruction verification",
     "A07 automated acceptance: five Chromium tests and accumulated engine regression",
-    "A08.2 automated panel regression passed"
+    "A08.2 automated panel regression passed",
+    "A08.3 automated regression passed"
   ],
   "pending": [
     "manual audiovisual playtest",
@@ -27,7 +28,7 @@
   "runtimeChanges": true,
   "structuralChanges": true,
   "controller": "assets/js/arena-controller.js",
-  "lastImplementationCommit": "0a1a5fd06d7021a5ed97ce46abe0ee6c72460e01",
+  "lastImplementationCommit": "5f68e9fa43ef59beae1acf5983837bae2e93476e",
   "parallelWork": {
     "A01": "integrated; regression passed",
     "A02": "integrated; regression passed",
@@ -36,7 +37,7 @@
     "A05": "summon/attack/pass integrated; movement strategy pending",
     "A06": "approved hybrid victory, 15 rounds, one point per elimination, equal score draw; regression passed",
     "A07": "automated acceptance passed; manual audiovisual review pending",
-    "A08": "A08.2 browser run 48571030107 passed; A08.3 portal mode selector, independent session observer and mode tests published; CI pending"
+    "A08": "A08.3 accepted; A08.4 rematch button and fresh session integration published; CI pending"
   },
   "positionalPolicy": "official approved",
   "testRun": {
@@ -50,5 +51,19 @@
     "conclusion": "success",
     "passed": 5,
     "failed": 0
-  }
+  },
+  "rematchRuns": [
+    {
+      "id": 48572002134,
+      "name": "Arena PvE tests",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 48572002162,
+      "name": "Arena browser regression",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ]
 }
