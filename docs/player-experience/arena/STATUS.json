@@ -1,0 +1,22 @@
+{
+  "base": "1b473ba42ae673ced60da2a83d7c54b0ef159bd4",
+  "branch": "preview/arena-pve",
+  "active": "A00",
+  "status": "in_progress",
+  "completed": [
+    "branch isolation",
+    "initial roadmap"
+  ],
+  "pending": [
+    "normative validation",
+    "visual baseline",
+    "regression tests",
+    "module extraction"
+  ],
+  "castles": false,
+  "creaturesOnly": true,
+  "abilities": false,
+  "characteristics": false,
+  "victoryCondition": "pending_approval",
+  "runtimeChanges": false
+}
