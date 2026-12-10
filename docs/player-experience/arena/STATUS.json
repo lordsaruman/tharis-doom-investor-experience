@@ -25,8 +25,9 @@
   "runtimeChanges": false,
   "structuralChanges": true,
   "controller": "assets/js/arena-controller.js",
-  "lastImplementationCommit": "e75040742dae88dbccf2afbf4ad887cfbdeffa28",
+  "lastImplementationCommit": "9a8e8f43a97e13e5182cd21fc37d0a3495cc1a0f",
   "parallelWork": {
-    "A01": "isolated state and event bus created; tests authored, not executed; not integrated"
+    "A01": "isolated state and event bus created; tests authored, not executed; not integrated",
+    "A02": "initial hands, turn progression and supplies implemented; tests authored, not executed; isolated"
   }
 }
