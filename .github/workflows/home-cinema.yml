@@ -23,6 +23,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: pip install opencv-python-headless numpy
       - run: python docs/home-cinema/dragon-layers.py
+      - run: python docs/home-cinema/recut-original.py
       - uses: actions/upload-artifact@v4
         with:
           name: dragon-layer-prototypes
@@ -32,7 +33,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/inicio/cinema/dragon-*.png
+          git add assets/inicio/cinema/dragon-*.png assets/inicio/cinema/layers/recuts/
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "assets(home): generated dragon layer prototypes"
           git pull --rebase origin preview/abertura-cinematografica
@@ -47,6 +48,7 @@ jobs:
           node-version: '22'
       - run: pip install opencv-python-headless numpy
       - run: python docs/home-cinema/dragon-layers.py
+      - run: python docs/home-cinema/recut-original.py
       - run: npm install --no-save playwright
       - run: npx playwright install --with-deps chromium
       - run: |
@@ -68,6 +70,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: pip install opencv-python-headless numpy
       - run: python docs/home-cinema/dragon-layers.py
+      - run: python docs/home-cinema/recut-original.py
       - run: |
           mkdir beta
           cp index.html beta/
