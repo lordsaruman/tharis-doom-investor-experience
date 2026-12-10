@@ -164,3 +164,7 @@ Bounded efficiency and reserve scoring experimental; no promotion yet. Main unto
 ## Integrated AI checkpoint
 {"approvedAuxRun":48595803860,"approvedMainEngine":48595929261,"swapBrowserRun":48595929178,"integrated":"c592889096876cfbf930882d995f875cb4e430b9","runs":[],"promotion":"pending integrated browser and engine"}
 Approved auxiliary AI and tests integrated into preview only. Main untouched; Effekseer standby.
+
+## Production release and guard-loss checkpoint
+{"production":{"deployment":"dpl_B9tZqWEV2vAu1T5BNAoDnFeUw9uN","commit":"c592889096876cfbf930882d995f875cb4e430b9","domain":"tharis-doom-player-beta.vercel.app","status":"READY","engine":48596093400,"browser":48596093810},"auxiliary":{"failed":48596564951,"implementation":"0b2912cfbcae44b01d60cb3f49988f443d761f5a","tests":"3302df8823d2ce761662c04838ab6fabdbf53965","runs":[{"id":48596990306,"name":"Arena auxiliary engine","status":"in_progress","conclusion":null,"run_number":24,"jobs_url":"https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48596990306/jobs","logs_url":"https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48596990306/logs","workflow_id":448667181}]},"main":"untouched","effekseer":"standby"}
+Production alias verified via Vercel API; deployed browser smoke test pending. Guard-loss heuristic experimental, not released.
