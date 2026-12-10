@@ -187,3 +187,7 @@ HTTP smoke passed on permanent domain; interactive browser not yet tested. Main 
 ## Isolated next-turn simulation
 {"engine":48597313258,"browser":48597314052,"browserStatus":"in_progress","browserConclusion":null,"simulation":"87d4131937620ece0afa34875fd3936915e41a26","tests":"536f31691ef51828781d612538495115e7d80653","runs":[],"productionInteractive":"pending"}
 Main untouched; Effekseer standby. Keep arena preview unchanged until Chromium completes.
+
+## Production and sequential response checkpoint
+{"production":{"deployment":"dpl_5X2sS1VxM9tRHJtSr4JTvCMNUb7J","commit":"4df97591bf59d21019cb3e4621ff0f8d92ca1c3e","status":"READY"},"approved":[48597313258,48597314052,48597617980,48599186589],"integrated":"62d2a34116fe5eb2de9138eb01a28ff94df2cba0","browser":48599186484,"experimental":"89ea27232091d435bafbd316bad75b9cabe6786a","interactive":"pending"}
+Keep preview branch unchanged until browser completes. Main untouched; Effekseer standby.
