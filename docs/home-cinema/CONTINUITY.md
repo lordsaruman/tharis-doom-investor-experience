@@ -68,3 +68,6 @@ Pages independente lordsaruman/tharis-doom-cinema-beta, workflow f7a675cf7fcb2f8
 
 ## Camadas independentes V14
 Importação 48628146457 success; 11 PNGs, 10 com alpha, manifesto posicoes.json. Fundo 1671x941 normalizado para 1672x941. Canvas integrado em 24cfc8ba46eed529780b9c34c0d35fb9ed66b2f5; testes adaptados em 11ec5fac864c6c6d71a360013d3f9f770990faa2; deformação aproximada das asas por tiras e ajuste água em 0bcd6cf2e7f9beddedea0d42d4ae3ad700246b36. Pendente regressão e inspeção de vídeos, qualidade dos recortes, publicação Pages somente após aprovação. Main não modificada.
+
+## V15
+48628419336: quatro jobs aprovados. Artefato 16446736150: três vídeos examinados por amostragem de 2,4,6,8,10,12s. Mobile com logo sobre rosto; movimento desktop discreto. Commit 3febf946617b2fb18bf98d46548e3eecdceb30ea altera enquadramento mobile para 27%, desloca centro 55px, limita logo e aumenta amplitude de cabelo/bandeiras. Pendente validação visual da nova versão e publicação Beta. Main não alterada.
