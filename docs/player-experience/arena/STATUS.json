@@ -189,7 +189,55 @@
     "testCommit": "7978c9ad3b88e98cf78599970521cd98cc586935",
     "deployment": "dpl_EyxsZ6YUQCyJsirVMFLGM41vpu5U",
     "httpStatus": 200,
-    "browserAcceptance": "pending",
-    "patch": "33 effects not acquired; bundle HTTP 403"
+    "browserAcceptance": "8/9 initial; framebuffer regression pending",
+    "patch": "33 effects not acquired; bundle HTTP 403",
+    "initialRun": 48589939515,
+    "measurements": [
+      {
+        "effect": "Simple_Ribbon_Sword",
+        "fps": 60,
+        "p95": 16.7
+      },
+      {
+        "effect": "Simple_Ribbon_Parent",
+        "fps": 60,
+        "p95": 16.7
+      },
+      {
+        "effect": "Simple_Sprite_FixedYAxis",
+        "fps": 25.5,
+        "p95": 116.6
+      },
+      {
+        "effect": "Simple_Ring_Shape2",
+        "fps": null,
+        "p95": null
+      },
+      {
+        "effect": "Simple_Track1",
+        "fps": 60,
+        "p95": 16.7
+      },
+      {
+        "effect": "Laser02",
+        "fps": 37.5,
+        "p95": 66.6
+      },
+      {
+        "effect": "Simple_Ring_Shape1",
+        "fps": 60,
+        "p95": 16.7
+      },
+      {
+        "effect": "Laser01",
+        "fps": 50.4,
+        "p95": 33.4
+      },
+      {
+        "effect": "block",
+        "fps": 58.1,
+        "p95": 16.8
+      }
+    ]
   }
 }
