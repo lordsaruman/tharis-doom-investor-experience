@@ -37,3 +37,6 @@ arena-session.js maps commands to rules/AI and tutorial, serializes animation li
 
 ## A07.3 catalog checkpoint
 PE index public cards contain name/image/faction/rarity only. Inspected PE assets and gallery and manager data directories; manager drafts not authoritative published library. Strict arena-catalog.js resolves exact image keys against verified creature records, rejects missing attributes/noncreatures, preserves copies. Loaded before session; legacy controller unchanged. Need authoritative published library export with image mapping before wiring live commands. Tests authored; CI pending.
+
+## Domestic catalog recovery
+Manager HANDOFF identifies GET http://127.0.0.1:8080/api/cards, SQLite domestic host. Recovered manager data/balance/library-local-snapshot.json blob ca00f43c33dd748efa98c876dfe0718939460541 (48 records). Exact UUID.webp join to 30 PE public images produced 19 approved creatures with valid numeric stats; 9 approved creatures missing public image match. Published historical projection assets/arena-creature-catalog.snapshot.json commit 06d53a2aa33e5b2fb90529ba8b0c9f1da7b6de63. Fresh local export required to confirm currency. No DB writes, no live controller changes. Previous CI run 48564816879 job success.
