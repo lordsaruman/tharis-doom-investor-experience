@@ -40,3 +40,6 @@ PE index public cards contain name/image/faction/rarity only. Inspected PE asset
 
 ## Domestic catalog recovery
 Manager HANDOFF identifies GET http://127.0.0.1:8080/api/cards, SQLite domestic host. Recovered manager data/balance/library-local-snapshot.json blob ca00f43c33dd748efa98c876dfe0718939460541 (48 records). Exact UUID.webp join to 30 PE public images produced 19 approved creatures with valid numeric stats; 9 approved creatures missing public image match. Published historical projection assets/arena-creature-catalog.snapshot.json commit 06d53a2aa33e5b2fb90529ba8b0c9f1da7b6de63. Fresh local export required to confirm currency. No DB writes, no live controller changes. Previous CI run 48564816879 job success.
+
+## A07.3 fresh domestic export
+User supplied biblioteca-local.json SHA256 2eb68fc2b7adbb0f59a10543e3b6d2d73dd3da84efa7de92c9aa74c7615f0e1a: 48 cards, 28 approved creatures, 19 approved spells, 1 pending test creature. Exact UUID.webp join yielded 19 approved creatures; numeric records identical to historical projection. Catalog refreshed commit b70d0972a41c6ec12094c17a27bb95d2a097abb9. Nine unmatched creatures excluded. Only minimal public combat attributes published, no raw export or creator IDs. Next wire session to DOM; no live integration or regression execution in this checkpoint.
