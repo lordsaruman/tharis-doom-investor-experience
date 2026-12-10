@@ -1,7 +1,7 @@
 {
   "base": "1b473ba42ae673ced60da2a83d7c54b0ef159bd4",
   "branch": "preview/arena-pve",
-  "active": "B01.3",
+  "active": "B01.4",
   "status": "in_progress",
   "completed": [
     "branch isolation",
@@ -37,7 +37,7 @@
   "runtimeChanges": true,
   "structuralChanges": true,
   "controller": "assets/js/arena-controller.js",
-  "lastImplementationCommit": "9c92c75938d84ae8ba6e257ed1a5df0c6da0640d",
+  "lastImplementationCommit": "e8bb5200558a14a32dd40f6dc699e232edcce67e",
   "parallelWork": {
     "A01": "integrated; regression passed",
     "A02": "integrated; regression passed",
@@ -48,7 +48,7 @@
     "A07": "automated acceptance passed; manual audiovisual review pending",
     "A08": "automated acceptance passed",
     "B00": "automated acceptance passed",
-    "B01": "warm and arcane lighting implemented; regression pending"
+    "B01": "particles implemented; B01.3 browser acceptance pending consolidated regression"
   },
   "positionalPolicy": "official approved",
   "testRun": {
