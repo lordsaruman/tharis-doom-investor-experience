@@ -1,7 +1,7 @@
 {
   "base": "1b473ba42ae673ced60da2a83d7c54b0ef159bd4",
   "branch": "preview/arena-pve",
-  "active": "A08.6",
+  "active": "A08.7",
   "status": "in_progress",
   "completed": [
     "branch isolation",
@@ -30,7 +30,7 @@
   "runtimeChanges": true,
   "structuralChanges": true,
   "controller": "assets/js/arena-controller.js",
-  "lastImplementationCommit": "7258942395bb8daffb49659d7bd0a877e68d32c7",
+  "lastImplementationCommit": "8e26e3c0fc63e5cf1ed25afa3797509ddf2be748",
   "parallelWork": {
     "A01": "integrated; regression passed",
     "A02": "integrated; regression passed",
@@ -39,7 +39,7 @@
     "A05": "summon/attack/pass integrated; movement strategy pending",
     "A06": "approved hybrid victory, 15 rounds, one point per elimination, equal score draw; regression passed",
     "A07": "automated acceptance passed; manual audiovisual review pending",
-    "A08": "A08.6 aggregate statistics and UI implemented; regression pending"
+    "A08": "Visual statistics dashboard published; consolidated regression pending"
   },
   "positionalPolicy": "official approved",
   "testRun": {
@@ -82,5 +82,36 @@
       "conclusion": null
     }
   ],
-  "aggregateRuns": []
+  "aggregateRuns": [
+    {
+      "id": 48574125222,
+      "conclusion": "success"
+    },
+    {
+      "id": 48574125145,
+      "conclusion": null
+    }
+  ],
+  "consolidatedRuns": [
+    {
+      "id": 48574432526,
+      "name": "Arena browser regression",
+      "status": "pending",
+      "conclusion": null,
+      "run_number": 72,
+      "jobs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48574432526/jobs",
+      "logs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48574432526/logs",
+      "workflow_id": 448503075
+    },
+    {
+      "id": 48574432470,
+      "name": "Arena PvE tests",
+      "status": "in_progress",
+      "conclusion": null,
+      "run_number": 105,
+      "jobs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48574432470/jobs",
+      "logs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48574432470/logs",
+      "workflow_id": 448477542
+    }
+  ]
 }
