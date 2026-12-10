@@ -140,3 +140,6 @@ Effekseer integration on standby; preserve all assets, tests and measurements in
 
 ## Functional Beta 2 — tactical AI increment
 Baseline 68f47d3: engine 48591782796 and browser 48591782697 success; earlier browser 48591408492 cancelled. AI commit 6a7fcfe71e1d3030a6993f9cca9b074da797137f adds legal defensive swap and offensive follow-up/threat scoring; tests dfd0a2902729f90b75b0d09a353c3f041b46df4b. Heuristic weights experimental. New CI and browser swap rendering and Beta deployment verification pending. Effekseer remains standby; main untouched.
+
+## Functional Beta 2 — board reposition and combined offense
+Engine 48593361858 passed; prior browser 48593361885 last observed in progress. Controller 405ebc193e934889d368d776209eeafc0b3d0995 exposes instance IDs and reposition events, no complex animation. AI a12a131b3da6c0ec1d21502cfc0c144d4f4788ff scores combined ready attackers; experimental heuristic. Browser test 3af1f8436a82e1ce4a8ea991cbe36b51f26edd0e exercises player swap via UI, identities and both action costs. Grouped CI pending; enemy swap browser-specific coverage pending. Vercel preview dpl_GcVaYTJFJqwg2smr7EctmmABSoSM READY for runtime commit; stable alias not verified. Main untouched; Effekseer standby.
