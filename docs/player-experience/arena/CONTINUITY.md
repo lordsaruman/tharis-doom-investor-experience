@@ -244,3 +244,6 @@ Full-match tests added on auxiliary branch; promotion awaits Chromium.
 
 ## Asymmetric approval and AI profiles
 {"approved":[48605213167,48605232435],"tests":{"principal":46,"auxiliary":51},"chromium":48605213465,"profiles":"experimental","local":"pending","main":"untouched","effekseer":"standby","release":"batch"}
+
+## Profile benchmark
+{"approved":[48605496660,48605521492],"chromium":48605496654,"benchmark":{"environment":"connector JavaScript runtime, actual fetched source","matches":18,"offensive":[3,0,3,101,96,120,120,5,1],"defensive":[3,0,3,102,99,117,120,9,0],"balanced":[3,0,3,101,99,118,120,8,0]},"calibration":"experimental","nativeLocal":"pending","main":"untouched","effekseer":"standby"}
