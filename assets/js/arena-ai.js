@@ -21,7 +21,9 @@ function choose(s,actor="enemy"){
  const threat=q.field.some(v=>v&&v.card.attack>0&&v.card.attack>=c.life);
  const protects=rear&&!rear.shadows&&q.field.some(v=>v&&v.card.attack>=rear.life)&&c.life>rear.life;
  const position=(j>=5?1:0)+(guard?2:0)+(protects?4:0)-(j<5&&threat?2:0);
- options.push({type:"summon",handIndex:i,slot:j,score:2+c.attack+c.defense+c.life+position});}}
+ const efficiency=(c.attack+c.defense+c.life)/(1+c.cost);
+ const reserveBonus=Math.min(2,Math.max(0,p.supplies-c.cost)*0.25);
+ options.push({type:"summon",handIndex:i,slot:j,score:2+c.attack+c.defense+c.life+position+Math.min(2,efficiency*0.4)+reserveBonus});}}
  // Experimental tactical policy: shield a vulnerable rear ally without exposing another.
  for(let i=0;i<10;i++){const u=p.field[i];if(!u?.ready)continue;
  for(let j=0;j<5;j++){const rear=p.field[j+5];if(p.field[j]||!rear||rear===u||rear.shadows||rear.life>=u.life||i===j+5)continue;
