@@ -93,3 +93,6 @@ A08.5.2 accepted: engine 48573143039 and browser 48573143101 successful. CI path
 
 ## A08.7
 A08.6 engine 48574125222 success; Chromium 48574125145 status at checkpoint: in_progress / null. Visual dashboard commit 8e26e3c0fc63e5cf1ed25afa3797509ddf2be748 groups metrics, outcome bar, counts, recent results, empty state; existing browser assertions preserved. Single runtime commit to minimize CI; documentation-only commits excluded. Consolidated acceptance pending both workflows and manual visual review. No rules, art or main changes. Next verify exact commit runs, investigate failures and record final acceptance before B00.
+
+## A08 automated acceptance / B00
+Engine 48574432470 job 149251002108 and Chromium 48574432526 job 149251143109 completed successfully. A08 automated gate accepted. B00.1 isolated assets/arena-lab.html commit b4c993d0b2da515fd481cc804dd274a6e5912968: illustrative attack/summon/draw, speed, reduced motion, cancel, elapsed time; uses existing card back, no engine or history writes. Lab approximates existing timing, not shared production FX; no audio or dedicated browser tests yet. Next B00.2 add tests and baseline comparison/audio/performance. Manual audiovisual review, AI movement strategy, final normative confirmation remain open. No main merge. One runtime commit; docs excluded from CI.
