@@ -1,0 +1,97 @@
+# Fase 2 — Imersão cinematográfica
+Base V18: 0427fdd25af768f1c840bdda5303d5e91bdb68dc. Branch exclusiva preview/abertura-cinematografica; main original intocada. Beta experimental separada.
+Critérios: composição preservada, 60 FPS como meta, fallback Canvas, movimento reduzido, áudio opt-in, evidência visual e testes por módulo. Pendências V18: bandeira cortada, extensão água experimental, articulação anatômica dragão.
+
+## C00 — Infraestrutura
+Checkpoint: pendente. Estado: planejado.
+- [ ] C00.01 Inventário V18
+- [ ] C00.02 Detecção WebGL2
+- [ ] C00.03 Limites GPU
+- [ ] C00.04 Protótipo shader
+- [ ] C00.05 Comparativo Canvas
+- [ ] C00.06 Fallback e decisão
+
+## C01 — Céu
+Checkpoint: pendente. Estado: planejado.
+- [ ] C01.01 Máscaras nuvens
+- [ ] C01.02 Camadas nuvens
+- [ ] C01.03 Vento
+- [ ] C01.04 Raios
+- [ ] C01.05 Sol
+- [ ] C01.06 Validação
+
+## C02 — Meredith
+Checkpoint: pendente. Estado: planejado.
+- [ ] C02.01 Máscara corpo
+- [ ] C02.02 Respiração
+- [ ] C02.03 Recorte cabelo
+- [ ] C02.04 Vento cabelo
+- [ ] C02.05 Recorte capa
+- [ ] C02.06 Vento capa
+- [ ] C02.07 Reflexos armadura
+- [ ] C02.08 Validação
+
+## C03 — Dragão
+Checkpoint: pendente. Estado: planejado.
+- [ ] C03.01 Recorte corpo
+- [ ] C03.02 Asa esquerda
+- [ ] C03.03 Asa direita
+- [ ] C03.04 Pivôs
+- [ ] C03.05 Trajetória
+- [ ] C03.06 Validação
+
+## C04 — Água
+Checkpoint: pendente. Estado: planejado.
+- [ ] C04.01 Recortes completos
+- [ ] C04.02 Fluxo
+- [ ] C04.03 Espuma
+- [ ] C04.04 Gotículas
+- [ ] C04.05 Névoa
+- [ ] C04.06 Correnteza
+- [ ] C04.07 Reflexos
+- [ ] C04.08 Validação
+
+## C05 — Ambiente
+Checkpoint: pendente. Estado: planejado.
+- [ ] C05.01 Máscara vale
+- [ ] C05.02 Névoa
+- [ ] C05.03 Vegetação
+- [ ] C05.04 Vento
+- [ ] C05.05 Partículas
+- [ ] C05.06 Validação
+
+## C06 — Profundidade
+Checkpoint: pendente. Estado: planejado.
+- [ ] C06.01 Planos
+- [ ] C06.02 Máscaras
+- [ ] C06.03 Parallax
+- [ ] C06.04 Mobile
+- [ ] C06.05 Validação
+
+## C07 — Interface
+Checkpoint: pendente. Estado: planejado.
+- [ ] C07.01 Máscara logo
+- [ ] C07.02 Reflexo logo
+- [ ] C07.03 Cursor botões
+- [ ] C07.04 Acessibilidade
+- [ ] C07.05 Validação
+
+## C08 — Áudio
+Checkpoint: pendente. Estado: planejado.
+- [ ] C08.01 Fontes
+- [ ] C08.02 Vento
+- [ ] C08.03 Água
+- [ ] C08.04 Dragão
+- [ ] C08.05 Mix espacial
+- [ ] C08.06 Validação
+
+## C09 — Homologação
+Checkpoint: pendente. Estado: planejado.
+- [ ] C09.01 Desktop
+- [ ] C09.02 Mobile
+- [ ] C09.03 Reduced motion
+- [ ] C09.04 FPS
+- [ ] C09.05 Memória
+- [ ] C09.06 Navegação
+- [ ] C09.07 Vídeos
+- [ ] C09.08 Publicação
