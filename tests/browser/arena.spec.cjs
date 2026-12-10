@@ -155,3 +155,11 @@ test('audiovisual lab replay, cancel, reduced motion and diagnostics',async({pag
  for(const effect of ['summon','draw']){await page.locator('#effect').selectOption(effect);await page.locator('#play').click();await expect(page.locator('#status')).toHaveText('Concluído.')}
  await page.locator('#reduced').check();await page.locator('#play').click();await expect(page.locator('#status')).toHaveText('Concluído sem movimento.');await expect(page.locator('.ghost,.spark')).toHaveCount(0);expect(errors).toEqual([]);
 });
+
+test('lab audio lifecycle and trails',async({page})=>{
+ await page.goto('http://127.0.0.1:8765/assets/arena-lab.html');
+ await page.locator('#audio').check();await page.locator('#speed').selectOption('.5');await page.locator('#play').click();
+ await expect(page.locator('body')).toHaveAttribute('data-audio','active');await expect(page.locator('.trail').first()).toBeAttached();
+ await page.locator('#stop').click();await expect(page.locator('body')).toHaveAttribute('data-audio','closed');await expect(page.locator('.ghost,.spark')).toHaveCount(0);
+ await page.locator('#speed').selectOption('2');await page.locator('#play').click();await expect(page.locator('#status')).toHaveText('Concluído.');await expect(page.locator('body')).toHaveAttribute('data-audio','closed');await expect(page.locator('#metrics')).toContainText('Quadros:');
+});
