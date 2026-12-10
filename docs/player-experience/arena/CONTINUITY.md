@@ -188,3 +188,7 @@ No unapproved strategy integrated. Benchmark pending.
 ## Approved planner and performance checkpoint
 {"approvedRuns":[48601324935,48601494418,48601561083,48601561108,48601699271,48601897926],"meanMs":[8.937,7.85,6.6245,18.5025,38.053,36.844,53.3005],"integrated":"982de47ccb6c20adb038836866f6ff3b23956f3b","experimental":"123c320900744ad3bbd13fd1251bd635b2736942","runs":[],"local":"Node 22 available; direct GitHub DNS unavailable","release":"batch","main":"untouched","effekseer":"standby"}
 Performance regression observed; no release until reviewed. Local clone blocked by DNS.
+
+## Paired benchmark and portable runner
+{"approved":[48602839970,48602840105,48602902951],"meanMs":{"principal":37.3065,"auxiliary":28.607},"approvedSource":"123c320900744ad3bbd13fd1251bd635b2736942","experimental":"4c486fd9dc200dc6966801c26862bfe26a465c4a","localRunner":"scripts/arena-local-regression.cjs; not executed locally","pairedBenchmark":"pending","release":"batch","main":"untouched","effekseer":"standby"}
+Run node scripts/arena-local-regression.cjs from a complete checkout. Local execution not verified.

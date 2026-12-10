@@ -519,5 +519,23 @@
     "release": "batch",
     "main": "untouched",
     "effekseer": "standby"
+  },
+  "pairedBenchmarkCheckpoint": {
+    "approved": [
+      48602839970,
+      48602840105,
+      48602902951
+    ],
+    "meanMs": {
+      "principal": 37.3065,
+      "auxiliary": 28.607
+    },
+    "approvedSource": "123c320900744ad3bbd13fd1251bd635b2736942",
+    "experimental": "4c486fd9dc200dc6966801c26862bfe26a465c4a",
+    "localRunner": "scripts/arena-local-regression.cjs; not executed locally",
+    "pairedBenchmark": "pending",
+    "release": "batch",
+    "main": "untouched",
+    "effekseer": "standby"
   }
 }
