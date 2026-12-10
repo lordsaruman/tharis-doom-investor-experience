@@ -191,3 +191,7 @@ Main untouched; Effekseer standby. Keep arena preview unchanged until Chromium c
 ## Production and sequential response checkpoint
 {"production":{"deployment":"dpl_5X2sS1VxM9tRHJtSr4JTvCMNUb7J","commit":"4df97591bf59d21019cb3e4621ff0f8d92ca1c3e","status":"READY"},"approved":[48597313258,48597314052,48597617980,48599186589],"integrated":"62d2a34116fe5eb2de9138eb01a28ff94df2cba0","browser":48599186484,"experimental":"89ea27232091d435bafbd316bad75b9cabe6786a","interactive":"pending"}
 Keep preview branch unchanged until browser completes. Main untouched; Effekseer standby.
+
+## Batched release and search optimization
+{"approvedAux":48600505367,"integrated":"9cffad44db52b84cf37cf7c7b60bb8dd3f24da69","engine":"success","browser":null,"optimization":"79c0b80c0af813b709fe0e7ccb0fc6036667df6b","optimizationRuns":[{"id":48600676793,"name":"Arena auxiliary engine","status":"queued","conclusion":null,"run_number":41,"jobs_url":"https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48600676793/jobs","logs_url":"https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/48600676793/logs","workflow_id":448667181}],"releasePolicy":"batch approved changes; Vercel quota 402; production remains 4df9759","main":"untouched","effekseer":"standby"}
+Do not trigger production deployments until quota clears; group approved changes. Preserve active Chromium run.
