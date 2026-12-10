@@ -45,6 +45,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: pip install opencv-python-headless numpy
+      - run: python docs/home-cinema/dragon-layers.py
       - run: npm install --no-save playwright
       - run: npx playwright install --with-deps chromium
       - run: |
