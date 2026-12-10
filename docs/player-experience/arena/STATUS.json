@@ -50,7 +50,7 @@
     "A07": "automated acceptance passed; manual audiovisual review pending",
     "A08": "automated acceptance passed",
     "B00": "automated acceptance passed",
-    "B01": "comparative benchmark published; browser acceptance pending"
+    "B01": "browser 48582542358 cancelled; consolidated 48582802667 pending with no jobs; engine 48582802830 passed; B02 gated"
   },
   "positionalPolicy": "official approved",
   "testRun": {
@@ -165,12 +165,16 @@
   ],
   "environmentRuns": [
     {
-      "id": 48578595936,
-      "conclusion": "success"
+      "id": 48582542358,
+      "conclusion": "cancelled"
     },
     {
-      "id": 48578595889,
-      "status": "in_progress"
+      "id": 48582802667,
+      "status": "pending"
+    },
+    {
+      "id": 48582802830,
+      "conclusion": "success"
     }
   ]
 }
