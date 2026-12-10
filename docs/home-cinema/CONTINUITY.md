@@ -59,3 +59,6 @@ Run 48610217002 consultado; geração gráfica aprovada, browser ainda não conf
 
 ## Atualização 13
 Runs 48610217002 e 48610478605 todos jobs success. Beta atualizada artefato 16436481051 (62841064 bytes), ZIP íntegro; resultados 16436421158 recuperados. Métricas desktop mediana 49.9ms p95 50.1ms nav 307.8ms; mobile 16.7/16.7/259.5; reduced 16.7/16.7/311.9; overflow false todos. Medição com gravação, não benchmark isolado. Vídeos WebM sem áudio; primeira versão inspecionada por quadros amostrados, última recuperada. Execução local independente tentada, Chromium bloqueou localhost ERR_BLOCKED_BY_ADMINISTRATOR; não homologada. Beta entregue para revisão visual, sem deploy. Próximo: medir sem gravação, otimizar desktop, revisar última captura e áudio, validar pacote em ambiente permitido. Main preservada.
+
+## Atualização 14
+c73c3faaebed9f577dff8b13ea787cb25f038533 separa benchmark sem vídeo; aafff4fbf4be39ada1813ad294616d6a61ccc252 executa ambos. 489b9fb2f8f8b07946213ee6d07a353db02c7f09 remove filtros animados caros, sujeito a revisão visual. Vercel projeto tharis-doom-player-beta existente compartilhado com Arena, último deploy cancelado e SSO ativo; não alterar produção nem proteção. Métricas, áudio por escuta, execução independente e publicação online ainda pendentes.
