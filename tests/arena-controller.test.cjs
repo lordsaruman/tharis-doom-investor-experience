@@ -1,1 +1,3 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');const src=fs.readFileSync('assets/js/arena-controller.js','utf8');new vm.Script(src);for(const term of ['TharisArenaSession.createSession','TharisArenaCatalog.resolveDeck','combatFX(owner,source,target','command({type:\'pass\'})'])assert.ok(src.includes(term),term);
+// B03 interaction contract smoke checks; browser behavior requires Playwright.
+for(const term of ['chosen.from===i','Seleção cancelada.','if(u&&!u.ready)','Troca indisponível','j!==i&&(!s.players.player.field[j]||s.players.player.field[j].ready)'])assert.ok(src.includes(term),term);
