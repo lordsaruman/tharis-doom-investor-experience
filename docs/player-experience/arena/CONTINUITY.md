@@ -234,3 +234,7 @@ Await regression and comparative benchmark before integrating clone optimization
 
 ## Clone equivalence checkpoint
 {"approved":[48604148266,48603767031],"pairedMs":[0.714,3.411],"principal":"e18f8eebf5568c830729f3ed179471379cb36759","equivalence":"40 deterministic boards, pending","local":"CI runner passed; independent transfer pending"}
+
+## Equivalence approval and full-match regression
+{"approvedRuns":[48604496457,48604559519],"equivalence":40,"meanMs":{"json":3.763,"optimized":0.695},"chromium":48604496551,"chromiumStatus":"in_progress","preview":"dpl_TdndzeE4H2UfoHrZbEu5eQNEL9uU","local":"pending","main":"untouched","effekseer":"standby"}
+Full-match tests added on auxiliary branch; promotion awaits Chromium.
