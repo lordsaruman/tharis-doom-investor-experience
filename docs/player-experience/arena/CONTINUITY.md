@@ -159,3 +159,7 @@ preview/arena-functional-next from acffdd5. AI rear opening bonus and zero damag
 ## Parallel validation checkpoint
 {"mainTest":"b3e9d2049ac0881d2bf6e21194ef5e8e57682475","mainEngine":48595321962,"mainBrowser":48595321934,"mainBrowserStatus":"in_progress","auxFailedRun":48595366660,"auxFix":"696b37bd8c0a2ea348f560c1e4419ee9e12c8534","auxRuns":[{"id":48595538819,"status":"in_progress","conclusion":null}],"integration":"pending"}
 Auxiliary syntax regression caused by extra closing brace fixed. Main browser pending; no promotion. Main untouched; Effekseer standby.
+
+## Summon efficiency checkpoint
+{"approvedAux":"696b37bd8c0a2ea348f560c1e4419ee9e12c8534","approvedRun":48595538819,"browserRun":48595321934,"browserStatus":"completed","efficiencyCommit":"5899a714ad2f23ee10253402375bb9e0aad01405","testCommit":"c8b91773926b73e6ecd7a67846df6e72a15fae3f","newRuns":[{"id":48595803860,"status":"in_progress","conclusion":null}],"integration":"pending browser gate"}
+Bounded efficiency and reserve scoring experimental; no promotion yet. Main untouched; Effekseer standby.
