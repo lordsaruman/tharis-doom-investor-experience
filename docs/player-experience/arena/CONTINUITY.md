@@ -271,3 +271,5 @@ Chromium 48609744453: 18 passed, 2 failed. ERR-006/007 candidate fixes; pending 
 48613729278: 20/21; mouse selection fails before summon. Candidate pointer capture removal and pointerleave cleanup; pending validation.
 
 48614796115: 20/21, pointer capture removal ineffective; reverted. Capture pointer targets and selection indices. Engine 48614796183 passed.
+
+B03 independent functional coverage: simultaneous lethal combat, graveyard identities, ordered events, surviving damage and atomic rejection of repeated attack. Both tests passed against fetched engine in connector runtime; native CI pending. Pointer trace 48618721878 still running.
