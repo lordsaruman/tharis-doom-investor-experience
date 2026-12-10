@@ -54,3 +54,6 @@ Controller commit 335d95743a278018145deac67686d33e9aed4ea1 restores 620ms automa
 100 full-match simulations passed CI run 48567194915 job 149225098353. Added Playwright Chromium smoke test and separate browser workflow, first run 48567842719 pending. Keyboard enemy targeting and preview feedback improved. PLAYTEST.md documents isolated local preview. No public deployment or browser approval yet. Next inspect browser CI logs and correct failures before visual approval.
 
 Browser run 48567842719 failed before tests: Playwright 1.51.1 does not support Ubuntu 26.04 runner. Retry configuration pins Ubuntu 22.04 and removes system dependency installation (commit bf4793377e637ed4403ebebfc126bdc352e48cd1). Retry not yet validated; no browser homologation.
+
+## A07.6
+Chromium retry 48567969648 succeeded (job 149227864922), initial smoke only. Controller c914f13846fcb0f0c831450e13ff071027faeb3e guards concurrent inspection/commands and settles cancelled combat; DOM state markers for regression. Expanded browser test cfc306a74a5d762954a88e1fa9226c17bb7ba486 covers combat flight, damage, cleanup and reopen; execution pending. Audio perception, visual quality, cancellation mid-flight and full browser match still need validation. No main merge or art changes.
