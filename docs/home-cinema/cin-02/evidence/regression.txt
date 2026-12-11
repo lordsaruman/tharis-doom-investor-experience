@@ -1,0 +1,6 @@
+desktop canvas identical=false
+desktop passed
+mobile canvas identical=false
+mobile passed
+reduced canvas identical=true
+reduced passed

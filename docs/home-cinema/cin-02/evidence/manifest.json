@@ -1,0 +1,273 @@
+{
+  "version": 1,
+  "sourceHash": "6426e319ce5c35a4a19701e70ef498e2da2433680bf7ea2e5777179ec5094329",
+  "scene": [
+    1672,
+    941
+  ],
+  "seed": 2902,
+  "frames": 24,
+  "duration": 2400,
+  "regions": [
+    {
+      "id": "w01",
+      "x": 1227,
+      "y": 348,
+      "w": 49,
+      "h": 96,
+      "z": 0,
+      "path": [
+        [
+          1260,
+          353
+        ],
+        [
+          1254,
+          395
+        ],
+        [
+          1249,
+          432
+        ]
+      ],
+      "speed": 10,
+      "impact": [
+        1247,
+        434,
+        9,
+        5
+      ],
+      "pixels": 1640
+    },
+    {
+      "id": "w02",
+      "x": 1200,
+      "y": 471,
+      "w": 69,
+      "h": 107,
+      "z": 1,
+      "path": [
+        [
+          1245,
+          478
+        ],
+        [
+          1238,
+          514
+        ],
+        [
+          1228,
+          559
+        ]
+      ],
+      "speed": 13,
+      "impact": [
+        1221,
+        565,
+        12,
+        5
+      ],
+      "pixels": 2854
+    },
+    {
+      "id": "w03",
+      "x": 1293,
+      "y": 578,
+      "w": 63,
+      "h": 84,
+      "z": 2,
+      "path": [
+        [
+          1335,
+          583
+        ],
+        [
+          1323,
+          606
+        ],
+        [
+          1308,
+          649
+        ]
+      ],
+      "speed": 12,
+      "impact": [
+        1304,
+        651,
+        10,
+        5
+      ],
+      "pixels": 1642
+    },
+    {
+      "id": "w04",
+      "x": 664,
+      "y": 669,
+      "w": 74,
+      "h": 130,
+      "z": 3,
+      "path": [
+        [
+          688,
+          674
+        ],
+        [
+          697,
+          719
+        ],
+        [
+          707,
+          782
+        ]
+      ],
+      "speed": 16,
+      "impact": [
+        714,
+        785,
+        14,
+        7
+      ],
+      "pixels": 5843
+    },
+    {
+      "id": "w05",
+      "x": 1315,
+      "y": 749,
+      "w": 30,
+      "h": 41,
+      "z": 4,
+      "path": [
+        [
+          1326,
+          750
+        ],
+        [
+          1329,
+          767
+        ],
+        [
+          1328,
+          783
+        ]
+      ],
+      "speed": 9,
+      "impact": [
+        1328,
+        782,
+        6,
+        4
+      ],
+      "pixels": 556
+    },
+    {
+      "id": "river",
+      "x": 846,
+      "y": 798,
+      "w": 474,
+      "h": 87,
+      "z": 5,
+      "path": [
+        [
+          1241,
+          805
+        ],
+        [
+          1085,
+          837
+        ],
+        [
+          985,
+          862
+        ],
+        [
+          852,
+          864
+        ]
+      ],
+      "speed": 15,
+      "impact": null,
+      "pixels": 6603
+    }
+  ],
+  "deltas": [
+    140692,
+    129774,
+    125414,
+    129034,
+    133583,
+    138545,
+    132313,
+    135594,
+    125846,
+    123693,
+    132623,
+    135577,
+    140709,
+    129802,
+    125686,
+    129286,
+    133869,
+    138710,
+    132355,
+    135412,
+    125655,
+    123589,
+    132784,
+    135669
+  ],
+  "files": {
+    "layers/w01.png": "907ee0a71225d59f37760a42ac71ec0290ff52d12352f52883006dd2966a6443",
+    "masks/w01-protect.png": "2a87e54f9fa832a9853c9e1f31d1754a78247d69309ee9c2ede368f1f9dcd703",
+    "masks/w01-impact.png": "b0cbaf5f4545d76ac9a885d6813073218dcb3b2f6ea62ade4d6ad0739056ee44",
+    "patches/w01.png": "8af48ceba89d8c70f04b9149ffe57554c74d4c4ea126487614c31911a11332d9",
+    "flow/w01.png": "82686a817231b6d494a45df7c222e470d24ab4c3ac417be525e1ae9eb9faa456",
+    "layers/w02.png": "a63914af6c82efe2860903e36f05dae08e1c1c2dca429f42514dcb9592e9158c",
+    "masks/w02-protect.png": "8dab8bc643d9e42c2deb32653762390b2a553560be0d8f4d759802d453089d7a",
+    "masks/w02-impact.png": "594b244990d59934193e6d359764c9b01edfa35631d5fda2d8b9780c3b58ff79",
+    "patches/w02.png": "b360d0270111fd80866a75475501c7f52e5587753c4781166080006315fc93a6",
+    "flow/w02.png": "6095e01987730f3f9f32121fdc733665994d9d108bf10d6f1853ba352c02f037",
+    "layers/w03.png": "b2672b2fd591765f8595fe3419784286fd52257bb7d065ba4e317354b88867f4",
+    "masks/w03-protect.png": "78b3ff6bab7f9d17bae4904be6514f69cee72ca03e0ca4025e8b4a523cbc799c",
+    "masks/w03-impact.png": "313020f8880aa010f79d7347643472b774eada226e8f850d17c82d9a2640e98a",
+    "patches/w03.png": "fdf89f905d90695c27dcbb08e04aa887432728c9f13d3a8ddc096dac3a851bd5",
+    "flow/w03.png": "32996c508edbab145a0a3c95c8aff4580efaa098e723ac039e9b209ea800eafd",
+    "layers/w04.png": "23d082da285f12a24555936adbd1ff71491fdfc4c833ed240481f249c76519a0",
+    "masks/w04-protect.png": "2b8b065d2387eea115373144a717ccf34c186df5b3443359e883f1ee6c4993ff",
+    "masks/w04-impact.png": "c317b7164e8e093776ab83fe613ac4356149908da027a2f5bfb2d89b3f5d7e12",
+    "patches/w04.png": "1e51434e9cf4267c7e6b724a64df4c4c0111bc6b1fa7a2148769ddf582ca6baa",
+    "flow/w04.png": "4fdf60ba138022660e8ca0fc50d8057ebb238a2d4f76b6ac244af0119af204f0",
+    "layers/w05.png": "6c75e178e08c57eea47e58293db26b380f414f41383e9803bfa2157424b0e8df",
+    "masks/w05-protect.png": "af2330d501b16cd6a5c022ac34ef036d0cbbf907e2c05eea91d1f31296123173",
+    "masks/w05-impact.png": "842e7bdd8b8e2d920448e9cd82577986982cbf46a80970b281c2eda3ac5a892e",
+    "patches/w05.png": "611d96e50d1f939456058da1a1d1cb6fa84f62cf2d627849c56fec96e93c65b8",
+    "flow/w05.png": "3539e649c2b270fa3f83a53554983954cb2605c529be5729275940f01bd094e3",
+    "layers/river.png": "a5925f9c88e62e723d06b848397f6e6c11eb09783f0495ee74d8aee1daa8b2e1",
+    "masks/river-protect.png": "4d5e2ab80bdbc28bd9c7e5e0fa6bb2ab7c0aa72ba62cd5cc21aa9fbb405accf4",
+    "masks/river-impact.png": "56108564005d54ae4a9a60b5e68c2de283f82658cc34be28f4f384575696e860",
+    "patches/river.png": "b1a40b7dd52a0cbd03b16bd9d38e10c7cbd1e387d791bdd86cc66892e9eec71c",
+    "flow/river.png": "545c6a379328d7ab48f5599372b7139fa3538f2671ac65fc3680aba96cbee1ab",
+    "atlas/w01-water.png": "89f31d02b671ee883c38fd25b0a24f6bece7b2fb270b70b61945258cc8a04207",
+    "atlas/w01-foam.png": "4324fdb870a8f636e1ebed4bcdead633316cd1de414a2942a44463f16cc7aa5e",
+    "atlas/w01-mist.png": "fefc3f3a85b678891d02e29cf0cdb95a3fbd87834b5638b80795a6fbbcdb39fc",
+    "atlas/w02-water.png": "caff312adae4468264f0d7f99fada60ac5aa76a4095d85170ac0a5751f39a6b6",
+    "atlas/w02-foam.png": "cdb875fee3e1185c0d34859d921fd91a660cd49fb1a0efa3039901e9b0f87e14",
+    "atlas/w02-mist.png": "04df6872f67f41876b1567fa8bc08891be8b5238c459fb3997b2486bda78fc2c",
+    "atlas/w03-water.png": "2f127f2c626df58a38aad8d3b52586d7c8d6292c26f018ee9f3ea3a258bc9a7b",
+    "atlas/w03-foam.png": "7d60d099288e192e898ad43dc8ff4d01fce6dcebddbc7f78f928676abd9a3e85",
+    "atlas/w03-mist.png": "5534a384ac120a57fed83d0499bf419ea0c5287e9970b6690bf0dfe7faf17b02",
+    "atlas/w04-water.png": "fd16e7954850060d0afa6bd36b71c229373891a6dc6b63b28e485a1a91ef359f",
+    "atlas/w04-foam.png": "a041f363f81baac2de49ea24d7bfe29c58b09dec86ffe86a1ceaefa3b4f4ae49",
+    "atlas/w04-mist.png": "7e570ff8516af5f9a88d254718d383a5a3a10b0c7581f0ca6a573c6cb9fcfb87",
+    "atlas/w05-water.png": "ea64e0a02acf0d1bbdbacc2e7297dba93fe52f3cec94707600d68a2bd6185ec6",
+    "atlas/w05-foam.png": "ba62b50416de8cc1da233de6425615ee1a733d8f0a6de6ee42949f06d60c95a6",
+    "atlas/w05-mist.png": "7df34cd1513919b6af308aac1f2dfc1ce96176c0a31e59d49eebd4184cb26e21",
+    "atlas/river-water.png": "194b9dccf397f7fd727f0d59aedfd6497ccad8b2f980f028860d5734c445f4b4",
+    "atlas/river-foam.png": "b62232a89c2090d25e1ccd06af6d99b164904ab3a9383db69b832dfae565e688",
+    "atlas/river-mist.png": "b62232a89c2090d25e1ccd06af6d99b164904ab3a9383db69b832dfae565e688",
+    "inspection.png": "fbbe2da0c40b74a27e04d202842550632c53cd99dddfe2cbc8439e8b83d72f45",
+    "close-100.png": "339b5eda9b499277761043ac2cb6aac7bcd0a7771df9000c8b1a82f81344905f",
+    "close-200.png": "30568f524e4e8bc1b428a54d870e4fc311c9d6a74dfae9c665461bbdea044d4e",
+    "close-400.png": "fb140e4c694c008fd25cbb4ec533b5cbfc6bf7a19b70fde04295b721ae19c6f5",
+    "inspection.gif": "c3e35c0c68b51f880b6fc53e02de1761dc1d9454c6e2f47f4e18a3e906f1abf3"
+  }
+}

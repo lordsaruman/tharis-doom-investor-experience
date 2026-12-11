@@ -1,0 +1,2 @@
+PASS original SHA-256; six masks; protected pixels byte-identical in all frames; 24 distinct frames and exact cycle endpoint
+PASS 53 artifact hashes; manifest CEF88EA037D78408D4C7448A7B68633A6A1DB49DCD38A6E6E5100063005BA173

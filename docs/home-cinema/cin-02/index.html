@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CIN-02 · Água</title>
+<style>
+body{margin:0 auto;padding:1rem;max-width:1440px;background:#17171d;color:#f1eee5;font:1rem system-ui}
+h1{margin:.25rem 0 1rem}a{color:#f1c081}
+fieldset{display:flex;flex-wrap:wrap;gap:.75rem;margin:1rem 0;border:1px solid #6d6455}
+select,button,input{font:inherit}
+#stage{overflow:auto;position:relative;background:#111}
+#scene{position:relative;width:100%;aspect-ratio:1672/941}
+#scene.zoom{width:200%}
+#scene img,#scene canvas{position:absolute;width:100%;height:100%;inset:0}
+#scene canvas[hidden]{display:none}
+</style>
+<h1>Cachoeiras e rio</h1>
+<a href="../../../index.html#inicio">Voltar à abertura</a>
+<fieldset>
+<legend>Inspeção</legend>
+<label>Imagem <select id="mode"><option value="composed">Composição</option><option value="original">Original</option><option value="background">Fundo reconstruído</option></select></label>
+<label><input id="water" type="checkbox" checked> Água</label>
+<label><input id="foam" type="checkbox" checked> Espuma</label>
+<label><input id="mist" type="checkbox" checked> Névoa</label>
+<label><input id="zoom" type="checkbox"> Zoom 200%</label>
+<button type="button" id="pause" aria-pressed="false">Pausar</button>
+</fieldset>
+<p id="status" role="status">Carregando camadas…</p>
+<div id="stage">
+  <div id="scene">
+    <img id="art" src="../../../assets/inicio/inicio-cenario-meredith-v3.png" alt="Vale de Tharis Doom com cachoeiras e rio">
+    <canvas id="effects" hidden aria-label="Camadas de inspeção da água"></canvas>
+  </div>
+</div>
+<script src="prototype.js" defer></script>
+</html>

@@ -1,0 +1,58 @@
+{
+  "browser": "158.0.8127.108",
+  "node": "v26.14.0",
+  "seconds": 30,
+  "profiles": {
+    "desktop": {
+      "original": {
+        "samples": 1799,
+        "medianMs": 16.700000000000273,
+        "p95Ms": 16.799999999999272,
+        "jsHeapBytes": 2768476,
+        "canvas": [
+          1408,
+          792
+        ],
+        "overflow": false
+      },
+      "composed": {
+        "samples": 1799,
+        "medianMs": 16.69999999999709,
+        "p95Ms": 16.80000000000291,
+        "jsHeapBytes": 3267798,
+        "canvas": [
+          1408,
+          792
+        ],
+        "overflow": false
+      }
+    },
+    "mobile": {
+      "original": {
+        "samples": 1799,
+        "medianMs": 16.699999999999818,
+        "p95Ms": 16.799999999999272,
+        "jsHeapBytes": 2821440,
+        "canvas": [
+          358,
+          201
+        ],
+        "overflow": false
+      },
+      "composed": {
+        "samples": 1799,
+        "medianMs": 16.69999999999709,
+        "p95Ms": 16.80000000000291,
+        "jsHeapBytes": 3319930,
+        "canvas": [
+          358,
+          201
+        ],
+        "overflow": false
+      }
+    },
+    "reduced": {
+      "static": true
+    }
+  }
+}
