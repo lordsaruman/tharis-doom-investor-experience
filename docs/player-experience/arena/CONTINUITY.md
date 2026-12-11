@@ -232,3 +232,5 @@ Chromium 48673785760 completed success 20/20; B03 interaction integration automa
 B03 exclusive selection baseline 23d752c: engine 48675480939 success, Chromium 48675481062 20/20. Added bidirectional selection, cancellation, visual cues, placement button and no-dispatch assertions to real session browser regression. Specific assertions pending CI.
 
 B03 profile integration: selective portal, session and controller changes from auxiliary 1251396; preserve exclusive selection and principal AI calibration. Profile session and portal tests added; CI pending.
+
+B03: ERR-007 stationary hitbox already present in principal; added auxiliary real mouse swap regression. Integrated ERR-006 opening guard without replacing exclusive selection. Profile engine 48682784518 success; browser 48682784471 pending at integration. New grouped CI pending.

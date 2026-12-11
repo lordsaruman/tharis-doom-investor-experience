@@ -853,5 +853,14 @@
     "status": "pending regression",
     "main": "untouched",
     "effekseer": "standby"
+  },
+  "b03PointerLifecycle": {
+    "source": "1251396e4ce384133e399a9fe05d1e0f1574fb61",
+    "stationaryHitbox": "already present in principal index.html; verified by source comparison",
+    "mouseRegression": "added",
+    "openingGuard": "integrated",
+    "status": "pending CI",
+    "main": "untouched",
+    "effekseer": "standby"
   }
 }
