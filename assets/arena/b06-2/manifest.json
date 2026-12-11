@@ -1,0 +1,275 @@
+[
+  {
+    "file": "assets/estandartes/baator.png",
+    "source": "a_detailed_realistic_fantasy_banner_on_a_transpare.png",
+    "source_size": [
+      1024,
+      1536
+    ],
+    "visible_crop": [
+      944,
+      1506
+    ],
+    "size": [
+      1024,
+      1536
+    ],
+    "alpha_extrema": [
+      0,
+      254
+    ],
+    "sha256": "d42772029c156fd4554311f5a386571bfde7cc58d80097ff7c8aca22ed212414"
+  },
+  {
+    "file": "assets/estandartes/baldurs-gate.png",
+    "source": "a_detailed_realistic_medieval_banner_on_a_transpa.png",
+    "source_size": [
+      1024,
+      1536
+    ],
+    "visible_crop": [
+      910,
+      1479
+    ],
+    "size": [
+      1024,
+      1536
+    ],
+    "alpha_extrema": [
+      0,
+      254
+    ],
+    "sha256": "82debeed1c7e230f1b6a2937848444f95a4378e99e1ee687aaabe3154e8ebb2b"
+  },
+  {
+    "file": "assets/estandartes/caras-galadhon.png",
+    "source": "a_detailed_realistic_fantasy_medieval_banner_vert.png",
+    "source_size": [
+      1024,
+      1536
+    ],
+    "visible_crop": [
+      876,
+      1480
+    ],
+    "size": [
+      1024,
+      1536
+    ],
+    "alpha_extrema": [
+      0,
+      254
+    ],
+    "sha256": "4c40f8178bac51282ae691e89fd1cca46c297f4188c65801e98579ed80d85e86"
+  },
+  {
+    "file": "assets/estandartes/kalassiria.png",
+    "source": "a_detailed_realistic_medieval_banner_pennant_on.png",
+    "source_size": [
+      1021,
+      1540
+    ],
+    "visible_crop": [
+      970,
+      1524
+    ],
+    "size": [
+      1024,
+      1536
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "fadc0bce1b8548252b3118e8b7da91a529ce73cd4e7be35a1e8becac8673cbfc"
+  },
+  {
+    "file": "assets/estandartes/monte-celestia.png",
+    "source": "a_detailed_high_resolution_realistic_medieval_st.png",
+    "source_size": [
+      1024,
+      1536
+    ],
+    "visible_crop": [
+      930,
+      1506
+    ],
+    "size": [
+      1024,
+      1536
+    ],
+    "alpha_extrema": [
+      0,
+      254
+    ],
+    "sha256": "b50831e403af4fc1c1b693a45fc48857a465f7849b90c6157a719ab97b15a75f"
+  },
+  {
+    "file": "assets/estandartes/thay.png",
+    "source": "a_detailed_photorealistic_heraldic_banner_on_a_tra.png",
+    "source_size": [
+      1024,
+      1536
+    ],
+    "visible_crop": [
+      967,
+      1468
+    ],
+    "size": [
+      1024,
+      1536
+    ],
+    "alpha_extrema": [
+      0,
+      254
+    ],
+    "sha256": "480e54032f353f725ebf0e219b791ec5cf023f177664bc426fd6c577a0547938"
+  },
+  {
+    "file": "assets/estandartes/yalugoth.png",
+    "source": "a_detailed_crisp_isolated_illustration_of_a_hera.png",
+    "source_size": [
+      1024,
+      1536
+    ],
+    "visible_crop": [
+      972,
+      1514
+    ],
+    "size": [
+      1024,
+      1536
+    ],
+    "alpha_extrema": [
+      0,
+      254
+    ],
+    "sha256": "b504a1d99c6ecd39092f500453c1294b4c2397ff3c4a579f699fb04e8cff9539"
+  },
+  {
+    "file": "assets/estandartes/moiras.png",
+    "source": "a_detailed_fantasy_heraldic_banner_on_a_transparen.png",
+    "source_size": [
+      1024,
+      1536
+    ],
+    "visible_crop": [
+      988,
+      1489
+    ],
+    "size": [
+      1024,
+      1536
+    ],
+    "alpha_extrema": [
+      0,
+      254
+    ],
+    "sha256": "813a39f78487daa129458381a60e1b67e6904045303eb76f3b3f5afe9952db23"
+  },
+  {
+    "file": "assets/interface/suprimentos.png",
+    "source": "a_png_game_ui_asset_a_single_ornate_horizontal_la.png",
+    "source_size": [
+      1945,
+      808
+    ],
+    "visible_crop": [
+      1874,
+      707
+    ],
+    "size": [
+      1890,
+      723
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "63f4ab496a9ab160992af9e51697f8eb353b47aa7285f39cf1eb1ffcfe800a0a"
+  },
+  {
+    "file": "assets/interface/tutorial.png",
+    "source": "a_standalone_ornate_game_ui_frame_a_large_vertica.png",
+    "source_size": [
+      1378,
+      1141
+    ],
+    "visible_crop": [
+      1228,
+      1131
+    ],
+    "size": [
+      1244,
+      1147
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "e034fe7550102d5b4096e11c0859a34c20741b58697e56b13003ce3e1c0a9308"
+  },
+  {
+    "file": "assets/interface/rodada.png",
+    "source": "a_standalone_ui_frame_asset_a_square_ish_rectangu.png",
+    "source_size": [
+      1341,
+      1173
+    ],
+    "visible_crop": [
+      1039,
+      998
+    ],
+    "size": [
+      1055,
+      1014
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "c77801554606950e25852c014a2009684500413e8eb679487d9e578b1afd333f"
+  },
+  {
+    "file": "assets/interface/turno-azul.png",
+    "source": "png_transparent_background_two_stacked_horizonta.png",
+    "source_size": [
+      1774,
+      887
+    ],
+    "visible_crop": [
+      1611,
+      278
+    ],
+    "size": [
+      1627,
+      294
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "8b8d719b7db3f6fdc5f927ca75f4b84003cb0a344246585cc27b70df174c971a"
+  },
+  {
+    "file": "assets/interface/turno-vermelho.png",
+    "source": "png_transparent_background_two_stacked_horizonta.png",
+    "source_size": [
+      1774,
+      887
+    ],
+    "visible_crop": [
+      1611,
+      297
+    ],
+    "size": [
+      1627,
+      313
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "6cbf1db0fa91045d306bdf238b8bc02480d229c54db595b7ca59320566644698"
+  }
+]

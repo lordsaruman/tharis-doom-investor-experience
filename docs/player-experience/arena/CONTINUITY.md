@@ -252,3 +252,6 @@ Card inspection: long press on hand and board; quick press remains an action; se
 
 ### PE-ARENA-ENEMY-HAND-004 / PE-ARENA-CARD-INSPECT-005
 Combined change: responsive opponent fan recalculated from each snapshot. Card inspection opens after 350 ms and closes on release. See governance queue for grouped regression and Beta evidence.
+
+### PE-ARENA-B06-2-001
+Publicação restrita aos 13 PNGs B06.2, manifesto original e especificação. Os hashes SHA-256 e dimensões conferiram com o pacote; o manifesto mantém os caminhos originais do ZIP (o prefixo assets/ corresponde a assets/arena/b06-2/ no repositório). Consulte a fila canônica para a verificação remota. Integração funcional fora do escopo.
