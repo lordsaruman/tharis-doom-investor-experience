@@ -846,5 +846,12 @@
     "specificAssertions": "added to real session interaction test; pending CI",
     "main": "untouched",
     "effekseer": "standby"
+  },
+  "b03Profiles": {
+    "source": "1251396e4ce384133e399a9fe05d1e0f1574fb61",
+    "scope": "session, portal selector, rematch, tutorial isolation; principal AI weights retained",
+    "status": "pending regression",
+    "main": "untouched",
+    "effekseer": "standby"
   }
 }

@@ -230,3 +230,5 @@ Checkpoint principal ea6c5f73ff7548bf2fe8485e6836cc85b4d58593: 1) a6fe97a adicio
 Chromium 48673785760 completed success 20/20; B03 interaction integration automated acceptance approved. Next candidate: exclusive hand/field selection and hand cancellation, pending browser regression.
 
 B03 exclusive selection baseline 23d752c: engine 48675480939 success, Chromium 48675481062 20/20. Added bidirectional selection, cancellation, visual cues, placement button and no-dispatch assertions to real session browser regression. Specific assertions pending CI.
+
+B03 profile integration: selective portal, session and controller changes from auxiliary 1251396; preserve exclusive selection and principal AI calibration. Profile session and portal tests added; CI pending.

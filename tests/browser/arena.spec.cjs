@@ -338,3 +338,6 @@ test('B03 interaction: cancellation, legal reposition cues and unavailable swap'
  await page.locator('#tdBattleExit').click();
 });
 
+
+test('portal profile selection and tutorial isolation',async({page})=>{await page.emulateMedia({reducedMotion:'reduce'});await page.goto('http://127.0.0.1:8765/index.html');await page.locator('nav a[href="#arena"]').click();const mode=page.locator('#sbArenaMode'),profile=page.locator('#sbArenaProfile'),d=page.locator('#tdBattle');await expect(mode).toHaveValue('tutorial');await expect(profile).toBeHidden();await expect(profile).toBeDisabled();await mode.selectOption('free');await expect(profile).toBeVisible();await expect(profile).toHaveValue('balanced');await profile.selectOption('offensive');await page.locator('#sbArenaPrepare').click();await expect(d).toHaveAttribute('data-ai-profile','offensive');await expect(d).toHaveAttribute('data-busy','false');await page.locator('#tdBattleExit').click();await page.locator('nav a[href="#arena"]').click();await mode.selectOption('tutorial');await expect(profile).toBeHidden();await page.locator('#sbArenaPrepare').click();await expect(d).toHaveAttribute('data-ai-profile','balanced');await expect(d).toHaveAttribute('data-mode','tutorial');});
+
