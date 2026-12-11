@@ -862,5 +862,20 @@
     "status": "pending CI",
     "main": "untouched",
     "effekseer": "standby"
+  },
+  "pagesPublication": {
+    "source": "4c672d49a6512add7ed66fff799e75e15e9c8891",
+    "run": 48691042927,
+    "attempt": 3,
+    "job": 149671574749,
+    "artifact": 16477111842,
+    "status": "success",
+    "url": "https://lordsaruman.github.io/tharis-doom-investor-experience/",
+    "officialCards": 30,
+    "missingSourceImages": 0,
+    "browserRegression": 48688253576,
+    "liveBrowser": "pending",
+    "main": "untouched",
+    "effekseer": "standby"
   }
 }

@@ -234,3 +234,10 @@ B03 exclusive selection baseline 23d752c: engine 48675480939 success, Chromium 4
 B03 profile integration: selective portal, session and controller changes from auxiliary 1251396; preserve exclusive selection and principal AI calibration. Profile session and portal tests added; CI pending.
 
 B03: ERR-007 stationary hitbox already present in principal; added auxiliary real mouse swap regression. Integrated ERR-006 opening guard without replacing exclusive selection. Profile engine 48682784518 success; browser 48682784471 pending at integration. New grouped CI pending.
+
+
+## GitHub Pages publication
+- Run 48691042927 attempt 3, job 149671574749: success; deploy reported success for 4c672d49a6512add7ed66fff799e75e15e9c8891.
+- Official catalog: 30 entries; missing source images: 0. Prior Chromium run 48688253576 approved. Live browser verification pending (web access unavailable).
+- URL: https://lordsaruman.github.io/tharis-doom-investor-experience/
+- main untouched; Effekseer standby.
