@@ -1,0 +1,82 @@
+{
+  "originalHash": "6426e319ce5c35a4a19701e70ef498e2da2433680bf7ea2e5777179ec5094329",
+  "origin": [
+    1085,
+    65
+  ],
+  "size": [
+    250,
+    150
+  ],
+  "frames": [
+    "frame-01.png",
+    "frame-02.png",
+    "frame-03.png",
+    "frame-04.png",
+    "frame-05.png",
+    "frame-06.png",
+    "frame-07.png",
+    "frame-08.png",
+    "frame-09.png",
+    "frame-10.png",
+    "frame-11.png",
+    "frame-12.png"
+  ],
+  "frameDeltas": [
+    2.1228,
+    1.9539,
+    1.4557,
+    0.7878,
+    1.0302,
+    1.789,
+    2.1575,
+    1.9835,
+    1.4725,
+    0.8737,
+    1.1136,
+    1.8086
+  ],
+  "pivots": {
+    "left": [
+      98,
+      85
+    ],
+    "right": [
+      129,
+      88
+    ],
+    "tail": [
+      145,
+      105
+    ],
+    "body": [
+      119,
+      96
+    ]
+  },
+  "files": {
+    "original-crop.png": "71ecddf8626d818f2c9b69f7a5ec47309012164815e5defc5ede65d3daab1d5b",
+    "left.png": "8236764c6b512b860632c52785652871a944f826b8160865b7f50d0e2391af45",
+    "right.png": "5c22641af5aed841f698f7a53916f88f4073b5d93f2f14026e219675ef42900e",
+    "tail.png": "d3ecec1cdd447820854dffe24d03ba20a3bff52a55cfc61ae1fe82565a316a94",
+    "body.png": "47cf7b19a41ba6fc5cc63e604cb1e75d4246d80a40421aec6f9e48bf8891a970",
+    "clean-sky.png": "245411eb9d7503f9ce3eac5b1236f14a0845d53b213c87157496a2410eaac842",
+    "frame-01.png": "cc6d36ace62361116ea47f86b9bd4308cab241b76be41768cb917e50ab5139b9",
+    "frame-02.png": "36f755ec15f974717ba0e588757ae974a4f992c0f882d82451b9dcbbcfeed31d",
+    "frame-03.png": "a81ac74fef718b86253843a1978b6e1c891b60c756855327d15addc641410815",
+    "frame-04.png": "e079bc4d6925c43aca30585082ed7aeba386b250c4de790c6403e908176b30be",
+    "frame-05.png": "acf581c9513af89b7e2f4fd28924c21cd2ca465e24b120c90ec9162daada15ab",
+    "frame-06.png": "bb61d54bc9225805f7fa4b60e090dcd524c710ae46d7b43b39416c28b0c69e1d",
+    "frame-07.png": "190191a851376be0aa548757eb020d117b68e9943e52fd8c998315f4787759f7",
+    "frame-08.png": "0910e9c011114cefc7313d7b9f6676b2367a2a6fbce54d19eaaa455a080ac124",
+    "frame-09.png": "959cc3184c3e5154bd70e5e9a425d2b10bc7ce18f9385aab878a86984ee3d977",
+    "frame-10.png": "692fc54a11ce044738bfb88bf7d7910c0c40c1abd1fe01eec2ff3dfd33fef622",
+    "frame-11.png": "fd3ae058f309c273fb115337a85a070d9950b7db00f53dd20ac46698ca233eb1",
+    "frame-12.png": "0b1c9a44440cf1c36660c59c07f658e4b8245aeb4a7bf8b8396f5c4b18496ec5",
+    "inspection.png": "19ca154310a3a36b9dda2b6f34c714e00a0b92058c3414e008b9d306b80308d3",
+    "inspection.gif": "2b3a66e379317b8d1d6f09faf9781191b6a7cb5ab79ba974ad38b5a2581dab9f",
+    "sky-100.png": "3e51deb522ec756743a26bda3c2f5e6b52d910dfe6c7e4f63c84f18bbefbb060",
+    "sky-200.png": "c7ec17a51c4f11fdae5848489e54f2eb1c2ebbfe5985d5a344796cdbae7f92ac",
+    "joints-extremes.png": "3f5d0d0ab10e7a1b164cdcbab6f12c7f69d8a581de51d0ef9e2c0d46e926adb6"
+  }
+}
