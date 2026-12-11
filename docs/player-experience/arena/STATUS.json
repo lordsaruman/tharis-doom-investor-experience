@@ -831,5 +831,20 @@
     "effekseer": "standby",
     "production": "not published",
     "automatedAcceptance": "approved"
+  },
+  "b03ExclusiveSelection": {
+    "baseline": "23d752cbfdb24eac45cca005036efeedc87322cc",
+    "engine": {
+      "run": 48675480939,
+      "status": "success"
+    },
+    "browser": {
+      "run": 48675481062,
+      "status": "success",
+      "passed": 20
+    },
+    "specificAssertions": "added to real session interaction test; pending CI",
+    "main": "untouched",
+    "effekseer": "standby"
   }
 }
