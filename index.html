@@ -388,10 +388,10 @@ header{background:linear-gradient(#100e0ce8,#100e0ce8),url('https://raw.githubus
   #tdBattle [aria-label="Campo adversário"] .td-attack-ready img { animation:none; }
 }
 </style><style id="tdCombatFX">#tdBattle .td-combat-ready img{animation:tdCombatHover 2.8s ease-in-out infinite;filter:drop-shadow(0 0 7px #e7b85b) drop-shadow(0 0 11px #d7a44488)}@keyframes tdCombatHover{0%,100%{transform:translateY(-5px)}50%{transform:translateY(-12px)}}#tdBattle .td-combat-fx{position:fixed!important;pointer-events:none!important;z-index:101;object-fit:contain}#tdBattle .td-arena-slot[data-acted="1"]{outline:none!important}@media(prefers-reduced-motion:reduce){#tdBattle .td-combat-ready img{animation:none}}</style><style id="tdPlacementGuide">#tdBattle .td-board .td-arena-lane .td-arena-slot.td-placement-ready:not([data-filled=true]){border:1px solid #85e85c!important;box-shadow:0 0 7px #65e83b55!important;cursor:pointer}#tdBattle .td-board .td-arena-lane .td-arena-slot.td-placement-ready:not([data-filled=true])::after{border-color:#9aff70!important;box-shadow:0 0 9px #65e83b88!important;animation:tdMinimalBreath 1.8s ease-in-out infinite}</style><style id="tdArenaStableHandHitbox">#tdBattle .td-arena-footer .td-arena-hand button{transform:none;transition:none}#tdBattle .td-arena-footer .td-arena-hand button img{transform:translateY(calc(38% + var(--arc,0px))) rotate(var(--angle,0deg));transform-origin:bottom center;pointer-events:none;transition:transform .22s ease}#tdBattle .td-arena-footer .td-arena-hand button:hover,#tdBattle .td-arena-footer .td-arena-hand button:focus-visible{transform:none}#tdBattle .td-arena-footer .td-arena-hand button:hover img,#tdBattle .td-arena-footer .td-arena-hand button:focus-visible img{transform:translateY(-2cqh) rotate(0)}@media(prefers-reduced-motion:reduce){#tdBattle .td-arena-footer .td-arena-hand button img{transition:none}}</style><style id="tdArenaB062">
-#tdBattle .td-b06-mask { position:absolute; z-index:1; pointer-events:none; background:#231a14 url('assets/arena-textura-pedra-v4.webp') center/76% auto; }
-#tdBattle .td-b06-mask.enemy { left:4.6%; top:0; width:10%; height:32.2%; clip-path:polygon(0 2%,100% 2%,96% 10%,88% 11%,88% 79%,54% 100%,15% 79%,15% 11%,0 10%); }
+#tdBattle .td-b06-mask { position:absolute; z-index:6; pointer-events:none; background:#231a14 url('assets/arena-textura-pedra-v4.webp') center/76% auto; }
+#tdBattle .td-b06-mask.enemy { left:4.6%; top:0; width:10%; height:32.2%; clip-path:polygon(0 0,100% 0,100% 10%,93% 11%,93% 79%,54% 100%,14% 79%,14% 11%,0 10%); }
 #tdBattle .td-b06-mask.player { left:85.9%; top:61.4%; width:13%; height:31.7%; clip-path:polygon(0 0,100% 0,100% 10%,80% 10%,80% 77%,47% 100%,17% 78%,17% 10%,0 10%); }
-#tdBattle #tdB06EnemyBanner { position:absolute; left:4.2%; top:-.5%; width:11.5%; height:32%; z-index:3; object-fit:contain; pointer-events:none; }
+#tdBattle #tdB06EnemyBanner { position:absolute; left:4.2%; top:-.5%; width:11.5%; height:32%; z-index:8; object-fit:contain; pointer-events:none; }
 #tdBattle #tdPassFlag img { position:absolute; inset:-8% -12%; width:124%; height:116%; object-fit:contain; pointer-events:none; }
 #tdBattle #tdPassFlag:focus-visible { outline:2px solid #ffe4a0; outline-offset:3px; }
 #tdBattle #tdPassFlag:not(:disabled) img { filter:drop-shadow(0 0 .55cqw #edcb78); animation:tdB06BannerGlow 2s ease-in-out infinite alternate; }
@@ -400,7 +400,7 @@ header{background:linear-gradient(#100e0ce8,#100e0ce8),url('https://raw.githubus
 #tdBattle .td-independent-supplies small { font-size:1cqw; }
 #tdBattle .td-independent-supplies .td-supply-crystals i { height:1.3cqw; }
 #tdBattle .td-independent-supplies.enemy { left:76%; top:1%; }
-#tdBattle .td-independent-supplies.player { left:23%; bottom:1%; }
+#tdBattle .td-independent-supplies.player { left:17%; bottom:1%; }
 #tdBattle .td-b06-round, #tdBattle .td-b06-turn { position:absolute; z-index:8; right:1.2%; width:11%; display:grid; place-content:center; text-align:center; color:#ffe4a3; text-shadow:0 2px 3px #000; pointer-events:none; font-size:1.1cqw; background-position:center; background-repeat:no-repeat; background-size:contain; }
 #tdBattle .td-b06-round { top:28%; width:8%; right:2.7%; aspect-ratio:1055/1014; background-image:url('assets/arena/b06-2/interface/rodada.png'); }
 #tdBattle .td-b06-round strong { display:block; font-size:1.5cqw; }
