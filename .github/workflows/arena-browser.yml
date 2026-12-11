@@ -9,8 +9,9 @@ on:
       - '.github/workflows/arena-*.yml'
       - 'package*.json'
   workflow_dispatch:
+  workflow_call:
 concurrency:
-  group: arena-browser-${{ github.ref }}
+  group: ${{ github.workflow }}-arena-browser-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   chromium:

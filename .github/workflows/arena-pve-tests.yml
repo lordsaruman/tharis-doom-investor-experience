@@ -9,8 +9,9 @@ on:
       - '.github/workflows/arena-*.yml'
       - 'package*.json'
   workflow_dispatch:
+  workflow_call:
 concurrency:
-  group: arena-engine-${{ github.ref }}
+  group: ${{ github.workflow }}-arena-engine-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   test:

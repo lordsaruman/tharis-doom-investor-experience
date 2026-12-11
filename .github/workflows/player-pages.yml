@@ -5,13 +5,20 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
   group: player-experience-pages
   cancel-in-progress: false
 jobs:
+  engine:
+    uses: ./.github/workflows/arena-pve-tests.yml
+  browser:
+    uses: ./.github/workflows/arena-browser.yml
   publish:
+    needs: [engine, browser]
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     if: github.ref == 'refs/heads/preview/arena-pve'
     runs-on: ubuntu-latest
     environment:

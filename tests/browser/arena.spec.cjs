@@ -367,3 +367,67 @@ test('player swap using mouse preserves instance identities and consumes both ac
 
 
 test('gallery combines official and local cards without duplicate IDs',async({page})=>{await page.goto('http://127.0.0.1:8765/index.html#galeria');const cards=page.locator('#galleryItems .td-lib-card');const count=await page.evaluate(()=>new Set(window.tharisPublicCards.map(c=>c[1])).size);await expect(cards).toHaveCount(count);await page.evaluate(async()=>{const db=await new Promise((resolve,reject)=>{const q=indexedDB.open('tharis-experience-library',1);q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error)});await new Promise((resolve,reject)=>{const tx=db.transaction('cards','readwrite');for(const id of ['local-test',window.tharisPublicCards[0][1]])tx.objectStore('cards').put({id,name:'Teste local',faction:'neutras',rarity:'Bronze',preview:new Blob(['test'],{type:'image/png'}),previewVersion:4,createdAt:1});tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});db.close()});await page.reload();await expect(cards).toHaveCount(count+1);await expect(page.locator('#galleryItems [data-source="local"]')).toHaveCount(1);await page.locator('#galleryRarity').selectOption('bronze');await expect(page.locator('#galleryItems [data-source="local"]')).toHaveCount(1);await page.locator('#galleryItems [data-source="official"]').first().click();await expect(page.locator('#tdLibraryDialog')).toBeVisible();});
+
+test('hand glow follows supplies and the active turn', async ({page}) => {
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.goto('http://127.0.0.1:8765/index.html');
+ await page.evaluate(async () => {
+  const original=window.TharisArenaSession;
+  window.TharisArenaSession={...original,createSession(config,view){
+   return original.createSession({
+    ...config,
+    playerDeck:config.playerDeck.map((card,index)=>({...card,cost:index===0?3:2})),
+    enemyDeck:config.enemyDeck.map(card=>({...card,cost:10}))
+   },view);
+  }};
+  const {records}=await fetch('assets/arena-creature-catalog.snapshot.json').then(r=>r.json());
+  await window.tharisEnterArena({name:'Hand glow',cards:Array(40).fill(records[0].image)},{name:'Tester'},{mode:'free'});
+ });
+ const dialog=page.locator('#tdBattle');
+ const hand=page.locator('#tdBattleHand button');
+ const lit=page.locator('#tdBattleHand button[data-affordable="true"]');
+ const pass=page.locator('#tdPassFlag');
+ const supplies=dialog.locator('.td-independent-supplies.player span');
+ const idle=()=>expect(dialog).toHaveAttribute('data-busy','false');
+ await idle();
+ await expect(supplies).toHaveText('1 / 1');
+ await expect(lit).toHaveCount(0);
+ const unaffordable=hand.last();
+ const hitbox=await unaffordable.boundingBox();
+ await unaffordable.hover();
+ expect(await unaffordable.boundingBox()).toEqual(hitbox);
+ await expect(unaffordable).toHaveCSS('box-shadow','none');
+ await page.mouse.down();
+ await expect(page.locator('#tdBattlePreview')).toBeVisible();
+ await page.mouse.up();
+ await expect(page.locator('#tdBattlePreview')).toBeHidden();
+
+ await pass.click();
+ await idle();
+ await expect(supplies).toHaveText('2 / 2');
+ await expect(hand.first()).toHaveAttribute('data-affordable','false');
+ const exactCost=hand.last();
+ await expect(exactCost).toHaveAttribute('data-affordable','true');
+ await expect(exactCost.locator('img')).toHaveCSS('animation-name','none');
+ await expect(exactCost.locator('img')).toHaveCSS('filter',/drop-shadow/);
+ await exactCost.click();
+ await dialog.locator('[aria-label="Seu campo"] .td-arena-slot').first().click();
+ await idle();
+ await expect(supplies).toHaveText('0 / 2');
+ await expect(lit).toHaveCount(0);
+
+ await pass.click();
+ await idle();
+ await expect(supplies).toHaveText('3 / 3');
+ await expect(hand.first()).toHaveAttribute('data-affordable','true');
+ await expect(hand.last()).toHaveAttribute('data-affordable','true');
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ await expect(hand.last().locator('img')).toHaveCSS('animation-name','tdHandGlow');
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await pass.click();
+ await expect(dialog).toHaveAttribute('data-active','enemy');
+ await expect(lit).toHaveCount(0);
+ await idle();
+ await expect(dialog).toHaveAttribute('data-active','player');
+ await expect(hand.last()).toHaveAttribute('data-affordable','true');
+});
