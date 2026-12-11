@@ -533,3 +533,73 @@ test('enemy hand refans whenever its size changes',async({page})=>{
   if(angles.length>2)expect(overlap).toBeLessThan(0);
  }
 });
+
+test('B06.2 panels and faction banners follow the Arena state',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.goto('http://127.0.0.1:8765/index.html');
+ const icons=await page.evaluate(async()=>{
+  const root='assets/arena/b06-2/';
+  const manifest=await fetch(root+'manifest.json').then(r=>r.json());
+  return Promise.all(manifest.map(async entry=>{
+   const response=await fetch(root+entry.file.slice(7));
+   if(!response.ok)throw Error(entry.file);
+   const bytes=await response.arrayBuffer();
+   const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(v=>v.toString(16).padStart(2,'0')).join('');
+   const bitmap=await createImageBitmap(new Blob([bytes],{type:'image/png'}));
+   const ok=hash===entry.sha256&&bitmap.width===entry.size[0]&&bitmap.height===entry.size[1]&&new Uint8Array(bytes)[25]===6;
+   bitmap.close();
+   return ok;
+  }));
+ });
+ expect(icons).toEqual(Array(13).fill(true));
+ const open=faction=>page.evaluate(async faction=>{
+  const {records}=await fetch('assets/arena-creature-catalog.snapshot.json').then(r=>r.json());
+  await window.tharisEnterArena({name:'B06.2',cards:Array(40).fill(records[0].image)},{name:'Tester',faction},{mode:'tutorial'});
+ },faction);
+ const dialog=page.locator('#tdBattle'),pass=dialog.locator('#tdPassFlag'),banner=pass.locator('img');
+ const factions={'Baator':'baator',"Baldur's Gate":'baldurs-gate','Caras Galadhon':'caras-galadhon','Kalassiria':'kalassiria','Monte Celestia':'monte-celestia','Thay':'thay','Yalugoth':'yalugoth','Moiras':'moiras'};
+ for(const [label,id] of Object.entries(factions)){
+  await open(label);
+  await expect(banner).toHaveAttribute('src','assets/arena/b06-2/estandartes/'+id+'.png');
+  await expect.poll(()=>banner.evaluate(img=>img.complete&&img.naturalWidth)).toBe(1024);
+  if(id!=='moiras')await dialog.locator('#tdBattleExit').click();
+ }
+ await expect(dialog.locator('#tdB06TutorialProgress i')).toHaveCount(5);
+ await expect(dialog.locator('.td-independent-supplies.player span').first()).toHaveText('1 / 1');
+ await expect(dialog.locator('#tdB06Round')).toHaveText('1 / 15');
+ await expect(dialog.locator('#tdB06Turn')).toHaveText('Seu turno');
+ await expect(dialog.locator('#tdB06Turn')).toHaveCSS('background-image',/turno-azul/);
+ await expect(dialog.locator('#tdB06EnemyBanner')).toHaveCSS('pointer-events','none');
+ await expect(banner).toHaveCSS('animation-name','none');
+ await pass.press('Enter');
+ await expect(dialog.locator('#tdB06Turn')).toHaveText('Turno adversário');
+ await expect(dialog.locator('#tdB06Turn')).toHaveCSS('background-image',/turno-vermelho/);
+ await expect(pass).toBeDisabled();
+ await expect(dialog).toHaveAttribute('data-busy','false');
+ await expect(dialog.locator('#tdB06Round')).toHaveText('2 / 15');
+ await expect(pass).toBeEnabled();
+});
+
+for(const [width,height,mobile] of [[1697,864,false],[1366,768,false],[1920,1080,false],[430,900,true]]){
+ test('B06.2 capture '+width+'x'+height,async({browser})=>{
+  const context=await browser.newContext({viewport:{width,height},hasTouch:mobile,isMobile:mobile,reducedMotion:'reduce'});
+  try{
+   const page=await context.newPage();
+   await page.goto('http://127.0.0.1:8765/index.html');
+   await page.evaluate(async()=>{
+    const {records}=await fetch('assets/arena-creature-catalog.snapshot.json').then(r=>r.json());
+    await window.tharisEnterArena({name:'B06.2',cards:Array(40).fill(records[0].image)},{name:'Tester',faction:'Caras Galadhon'},{mode:'tutorial'});
+   });
+   const dialog=page.locator('#tdBattle'),pass=dialog.locator('#tdPassFlag');
+   await expect(dialog).toHaveAttribute('data-busy','false');
+   await page.evaluate(()=>Promise.all([...document.querySelectorAll('#tdB06PlayerBanner,#tdB06EnemyBanner')].map(img=>img.decode())));
+   await expect(dialog.locator('.td-arena-layout')).toHaveCSS('background-image',/arena-cenario-medieval-v5/);
+   await page.screenshot({path:'test-results/b06-2/arena-'+width+'x'+height+'.png'});
+   if(mobile){
+    await pass.tap();
+    await expect(dialog).toHaveAttribute('data-busy','false');
+    await expect(dialog.locator('#tdB06Round')).toHaveText('2 / 15');
+   }
+  }finally{await context.close()}
+ });
+}

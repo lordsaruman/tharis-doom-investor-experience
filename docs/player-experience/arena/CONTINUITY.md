@@ -255,3 +255,6 @@ Combined change: responsive opponent fan recalculated from each snapshot. Card i
 
 ### PE-ARENA-B06-2-001
 Publicação restrita aos 13 PNGs B06.2, manifesto original e especificação. Os hashes SHA-256 e dimensões conferiram com o pacote; o manifesto mantém os caminhos originais do ZIP (o prefixo assets/ corresponde a assets/arena/b06-2/ no repositório). Consulte a fila canônica para a verificação remota. Integração funcional fora do escopo.
+
+### PE-ARENA-B06-2-002
+Integrates the approved panels, faction banners and existing pass-turn control. Original scene bitmap and B06.2 PNG bytes are preserved. Tutorial progress and round limit use the session snapshot. CI screenshots and Beta deployment evidence are recorded in the canonical queue.
