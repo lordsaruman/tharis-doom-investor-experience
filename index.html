@@ -323,12 +323,17 @@ header{background:linear-gradient(#100e0ce8,#100e0ce8),url('https://raw.githubus
 #tdBattle .td-attack-selected{outline:2px solid #8fff64!important;box-shadow:0 0 12px #8fff64!important}
 </style><style id="tdArenaHandGlow">
 #tdBattle #tdBattleHand button[data-affordable="true"] img {
-  filter: drop-shadow(0 0 5px #f5ce6c);
+  /* Persistent luminous edge follows the transformed card, not its stationary hitbox. */
+  outline: 2px solid #a4ff65;
+  outline-offset: -2px;
+  border-radius: 3px;
+  box-shadow: 0 0 5px 2px #8cff45, 0 0 13px 4px #65ff36aa;
+  filter: drop-shadow(0 0 5px #8bff49);
   animation: tdHandGlow 2.8s ease-in-out infinite alternate;
 }
 @keyframes tdHandGlow {
-  from { filter: drop-shadow(0 0 3px #e8b64a99); }
-  to { filter: drop-shadow(0 0 8px #ffe18dc9); }
+  from { filter: drop-shadow(0 0 5px #8bff49); }
+  to { filter: drop-shadow(0 0 10px #a4ff65); }
 }
 #tdBattle #tdBattleHand button[data-affordable="false"]:is(:hover, :focus-visible, [aria-pressed="true"]) {
   border-color: transparent;

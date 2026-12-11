@@ -877,5 +877,11 @@
     "liveBrowser": "pending",
     "main": "untouched",
     "effekseer": "standby"
+  },
+  "handGlowVisualCorrection": {
+    "task": "PE-ARENA-HAND-GLOW-002",
+    "base": "780dc02d583db9af1a63036c8cf10cf14008592d",
+    "state": "implementation_pending_ci_and_visual_acceptance",
+    "scope": "persistent green image outline and shadow at rest; unchanged hitbox and affordability"
   }
 }

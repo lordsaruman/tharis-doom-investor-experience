@@ -425,6 +425,14 @@ test('hand glow follows supplies and the active turn', async ({page}) => {
  await expect(supplies).toHaveText('3 / 3');
  await expect(hand.first()).toHaveAttribute('data-affordable','true');
  await expect(hand.last()).toHaveAttribute('data-affordable','true');
+ await page.mouse.move(1,1);
+ for(const card of [hand.first(),hand.last()]){
+  expect(await card.evaluate(el=>el.matches(':hover'))).toBe(false);
+  await expect(card.locator('img')).toHaveCSS('outline-color','rgb(164, 255, 101)');
+  await expect(card.locator('img')).toHaveCSS('outline-width','2px');
+  await expect(card.locator('img')).toHaveCSS('box-shadow',/rgb\(140, 255, 69\)/);
+ }
+ await test.info().attach('resting-hand-glow',{body:await dialog.screenshot(),contentType:'image/png'});
  await page.emulateMedia({reducedMotion:'no-preference'});
  await expect(hand.last().locator('img')).toHaveCSS('animation-name','tdHandGlow');
  await page.emulateMedia({reducedMotion:'reduce'});

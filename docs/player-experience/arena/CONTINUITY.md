@@ -241,3 +241,7 @@ B03: ERR-007 stationary hitbox already present in principal; added auxiliary rea
 - Official catalog: 30 entries; missing source images: 0. Prior Chromium run 48688253576 approved. Live browser verification pending (web access unavailable).
 - URL: https://lordsaruman.github.io/tharis-doom-investor-experience/
 - main untouched; Effekseer standby.
+
+
+### PE-ARENA-HAND-GLOW-002
+User reported glow only perceptible on hover. Authorized direct ChatGPT correction: persistent green outline and shadow on transformed image; minimum glow maintained through animation. Added resting-hand assertions and screenshot attachment. CI and manual visual acceptance pending. Main and Effekseer untouched.
