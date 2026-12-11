@@ -249,3 +249,6 @@ User reported glow only perceptible on hover. Authorized direct ChatGPT correcti
 ### PE-ARENA-CARD-INSPECT-003
 PE-ARENA-HAND-GLOW-002: browser 48837691554, engine 48837691419 and Pages 48837691745 passed on a1f6121af91e87abcc22f8bbbd1606c54a4db18a. Manual visual acceptance remains separate.
 Card inspection: long press on hand and board; quick press remains an action; selected cards retain a gold outline and valid attack targets pulse red. See governance queue for CI and publication evidence.
+
+### PE-ARENA-ENEMY-HAND-004 / PE-ARENA-CARD-INSPECT-005
+Combined change: responsive opponent fan recalculated from each snapshot. Card inspection opens after 350 ms and closes on release. See governance queue for grouped regression and Beta evidence.

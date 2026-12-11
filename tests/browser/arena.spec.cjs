@@ -403,7 +403,6 @@ test('hand glow follows supplies and the active turn', async ({page}) => {
  await expect(page.locator('#tdBattlePreview')).toBeVisible();
  await page.mouse.up();
  const preview=page.locator('#tdBattlePreview');
- if(await preview.isVisible()) await page.locator('#tdBattlePreviewClose').click();
  await expect(preview).toBeHidden();
 
  await pass.click();
@@ -469,21 +468,68 @@ for(const touch of [false,true]){
     const box=await card.boundingBox();
     await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:box.x+box.width/2,y:box.y+box.height/2}]});
     await expect(preview).toBeVisible();
+    await expect(preview.locator('img')).toBeVisible();
+    await testInfo.attach('hold-preview-mobile',{body:await page.screenshot(),contentType:'image/png'});
     await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
    }else{
     const box=await card.boundingBox();
     await page.mouse.move(box.x+box.width/2,box.y+box.height/2);
     await page.mouse.down();
     await expect(preview).toBeVisible();
+    await expect(preview.locator('img')).toBeVisible();
+    await testInfo.attach('hold-preview-desktop',{body:await page.screenshot(),contentType:'image/png'});
     await page.mouse.up();
    }
-   await expect(preview.locator('img')).toBeVisible();
-   await testInfo.attach('full-screen-card',{body:await page.screenshot(),contentType:'image/png'});
-   await preview.getByRole('button',{name:'Fechar carta'}).click();
+   await expect(preview.getByRole('button')).toHaveCount(0);
    await expect(preview).toBeHidden();
    await expect(card).toHaveAttribute('aria-pressed','true');
+   if(!touch){
+    await card.focus();
+    await page.keyboard.down('Enter');
+    await expect(preview).toBeVisible();
+    await page.keyboard.up('Enter');
+    await expect(preview).toBeHidden();
+    await expect(card).toHaveAttribute('aria-pressed','true');
+   }
    await dialog.locator('[aria-label="Seu campo"] .td-arena-slot').first().click();
    await expect(dialog.locator('[aria-label="Seu campo"] .td-arena-slot').first()).toHaveAttribute('data-filled','true');
   } finally {await context.close()}
  });
 }
+
+test('enemy hand refans whenever its size changes',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.goto('http://127.0.0.1:8765/index.html');
+ await page.evaluate(async()=>{
+  const hand=document.querySelector('#tdBattle .td-arena-enemy');
+  window.enemyFan=[];
+  new MutationObserver(()=>{
+   const cards=[...hand.children];
+   if(cards.length)window.enemyFan.push({
+    angles:cards.map(c=>parseFloat(c.style.getPropertyValue('--enemy-angle'))),
+    arcs:cards.map(c=>parseFloat(c.style.getPropertyValue('--enemy-arc'))),
+    overlap:cards[1]&&parseFloat(getComputedStyle(cards[1]).marginInlineStart)
+   });
+  }).observe(hand,{childList:true});
+  const original=window.TharisArenaSession;
+  window.TharisArenaSession={...original,createSession(config,view){
+   return original.createSession({...config,enemyDeck:config.enemyDeck.map(c=>({...c,cost:1}))},view);
+  }};
+  const {records}=await fetch('assets/arena-creature-catalog.snapshot.json').then(r=>r.json());
+  await window.tharisEnterArena({name:'Enemy hand',cards:Array(40).fill(records[0].image)},{name:'Tester'},{mode:'free'});
+ });
+ const dialog=page.locator('#tdBattle');
+ await expect(dialog).toHaveAttribute('data-busy','false');
+ await page.locator('#tdPassFlag').click();
+ await expect(dialog).toHaveAttribute('data-busy','false');
+ const samples=await page.evaluate(()=>window.enemyFan);
+ expect(samples.some(s=>s.angles.length===6)).toBe(true);
+ expect(samples.some((s,i)=>i&&s.angles.length<samples[i-1].angles.length)).toBe(true);
+ for(const {angles,arcs,overlap} of samples){
+  for(const [i,angle] of angles.entries()){
+   expect(angle+angles[angles.length-1-i]).toBeCloseTo(0);
+   expect(arcs[i]).toBeCloseTo(arcs[arcs.length-1-i]);
+  }
+  if(angles.length>2)expect(overlap).toBeLessThan(0);
+ }
+});
