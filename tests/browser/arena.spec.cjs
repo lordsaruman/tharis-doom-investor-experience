@@ -394,7 +394,9 @@ test('hand glow follows supplies and the active turn', async ({page}) => {
  await expect(lit).toHaveCount(0);
  const unaffordable=hand.last();
  const hitbox=await unaffordable.boundingBox();
- await unaffordable.hover();
+ await page.mouse.move(hitbox.x+hitbox.width/2,hitbox.y+hitbox.height/2);
+ await expect(unaffordable).toHaveCSS('transform','none');
+ expect(await unaffordable.evaluate(button=>button.matches(':hover'))).toBe(true);
  expect(await unaffordable.boundingBox()).toEqual(hitbox);
  await expect(unaffordable).toHaveCSS('box-shadow','none');
  await page.mouse.down();
