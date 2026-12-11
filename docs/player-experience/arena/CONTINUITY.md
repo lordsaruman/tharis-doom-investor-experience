@@ -258,3 +258,8 @@ Publicação restrita aos 13 PNGs B06.2, manifesto original e especificação. O
 
 ### PE-ARENA-B06-2-002
 Integrates the approved panels, faction banners and existing pass-turn control. Original scene bitmap and B06.2 PNG bytes are preserved. Tutorial progress and round limit use the session snapshot. CI screenshots and Beta deployment evidence are recorded in the canonical queue.
+
+- Homologação visual concedida por Thiago em 2026-12-11; B06.2 aceita no registro canônico 2d4691d7beb5cb18a564ff874b28814b202d0631. Baseline: 61 motor, 32 Chromium, Pages 48872470989, d88f679.
+
+### B06.3 — Auditoria inicial de controles
+Inventário estático do HTML/controlador: saída, qualidade gráfica, compra de carta, posicionamento, slots e inspeção; preservar estandarte de passar turno homologado. Revisão visual de capturas e definição artística pendentes. Sem alterações funcionais.
