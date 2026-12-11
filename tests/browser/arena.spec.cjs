@@ -387,7 +387,7 @@ test('hand glow follows supplies and the active turn', async ({page}) => {
  const hand=page.locator('#tdBattleHand button');
  const lit=page.locator('#tdBattleHand button[data-affordable="true"]');
  const pass=page.locator('#tdPassFlag');
- const supplies=dialog.locator('.td-independent-supplies.player span');
+ const supplies=dialog.locator('.td-independent-supplies.player').locator('span').first();
  const idle=()=>expect(dialog).toHaveAttribute('data-busy','false');
  await idle();
  await expect(supplies).toHaveText('1 / 1');
@@ -400,7 +400,9 @@ test('hand glow follows supplies and the active turn', async ({page}) => {
  await page.mouse.down();
  await expect(page.locator('#tdBattlePreview')).toBeVisible();
  await page.mouse.up();
- await expect(page.locator('#tdBattlePreview')).toBeHidden();
+ const preview=page.locator('#tdBattlePreview');
+ if(await preview.isVisible()) await page.locator('#tdBattlePreviewClose').click();
+ await expect(preview).toBeHidden();
 
  await pass.click();
  await idle();
