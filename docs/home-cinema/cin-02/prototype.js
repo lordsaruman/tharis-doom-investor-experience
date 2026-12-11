@@ -15,7 +15,7 @@ function render() {
   ctx.clearRect(0,0,canvas.width,canvas.height);
   for (const region of tiles) {
     const {x,y,w,h,background,images} = region;
-    if (mode === 'background' || !el('water').checked) ctx.drawImage(background,x,y);
+    ctx.drawImage(background,x,y);
     if (mode !== 'composed') continue;
     layers.forEach((name,i) => {
       if (el(name).checked && images[i]) ctx.drawImage(images[i],0,frame*h,w,h,x,y,w,h);
@@ -50,6 +50,21 @@ function resize() {
   ctx.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);
   render();
 }
+// Apply the original fractional coverage to legacy opaque water atlases.
+function maskedWater(image, mask, region) {
+  const surface = document.createElement('canvas');
+  surface.width = region.w;
+  surface.height = region.h * manifest.frames;
+  const c = surface.getContext('2d');
+  c.drawImage(image,0,0);
+  c.globalCompositeOperation = 'destination-in';
+  const coverage = document.createElement('canvas');
+  coverage.width = surface.width; coverage.height = surface.height;
+  const m = coverage.getContext('2d');
+  for(let f=0;f<manifest.frames;f++) m.drawImage(mask,0,f*region.h);
+  c.drawImage(coverage,0,0);
+  return surface;
+}
 function load(url) {
   const image = new Image();
   image.src = url;
@@ -76,6 +91,8 @@ new ResizeObserver(resize).observe(scene);
     const background = await load('evidence/patches/'+region.id+'.png');
     const images = await Promise.all(layers.map(name=>region.id==='river'&&name!=='water' ? null :
       load('evidence/atlas/'+region.id+'-'+name+'.png')));
+    const mask = await load('evidence/layers/'+region.id+'.png');
+    images[0] = maskedWater(images[0],mask,region);
     return {...region,background,images};
   }));
   status.textContent = 'Camadas prontas';
