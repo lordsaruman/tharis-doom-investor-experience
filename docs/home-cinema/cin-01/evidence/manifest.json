@@ -1,0 +1,64 @@
+{
+  "originalHash": "6426e319ce5c35a4a19701e70ef498e2da2433680bf7ea2e5777179ec5094329",
+  "origin": [
+    1085,
+    65
+  ],
+  "size": [
+    250,
+    150
+  ],
+  "frames": [
+    "frame-01.png",
+    "frame-02.png",
+    "frame-03.png",
+    "frame-04.png",
+    "frame-05.png",
+    "frame-06.png",
+    "frame-07.png",
+    "frame-08.png",
+    "frame-09.png",
+    "frame-10.png",
+    "frame-11.png",
+    "frame-12.png"
+  ],
+  "pivots": {
+    "left": [
+      98,
+      85
+    ],
+    "right": [
+      129,
+      88
+    ],
+    "tail": [
+      145,
+      105
+    ],
+    "body": [
+      119,
+      96
+    ]
+  },
+  "files": {
+    "original-crop.png": "71ecddf8626d818f2c9b69f7a5ec47309012164815e5defc5ede65d3daab1d5b",
+    "left.png": "7da8398b7fa8e38f78690e40b2b22294e8e7c58135a0fbd925ecb5785deaf535",
+    "right.png": "9684ff8f9095a097e04a65fd357005f81d74fa2b090dd8af2d936ec714ff6de0",
+    "tail.png": "1b68f21da2e1284e8f09282277e0744490af42b32e6e2ecaa595b86f9e975c40",
+    "body.png": "c9f14fa48c510ea344c0d63cc5484693662339b65af61d2c74f9e32ca46247e3",
+    "clean-sky.png": "3611dfa654396a9b24aa1584e2497994170704ee01bae84e30b1488aae7f0af3",
+    "frame-01.png": "51caf311fc90b18800599d687ea127aa53155d97632563a944b30491f747639d",
+    "frame-02.png": "bc0d6f833febc94845c72eb0917c539eef12a0cfcf899db638dbbd71a244be5d",
+    "frame-03.png": "25f8bf8c558f588cabe9febd38fc54969477b43c9527dee4b38d3d357e546c62",
+    "frame-04.png": "49d4d444f779a0fa7b095467d05be05bb6c1b9ccf7fd6abb7c436449a3831b8b",
+    "frame-05.png": "6a9aef770c866becb8180baa28a936fe1aac734273a183d5b87e2b346d734830",
+    "frame-06.png": "83b797a20bb1d433726e5a7ba7b51147ec69e57cf9be399333faac163fc20de8",
+    "frame-07.png": "f9f00a90c83d1cf8cdbf7211ab27331461e97013973543e53bbe4fe6afb4630e",
+    "frame-08.png": "18569a2bd29dd072768ba63d61b9f104464b25f2aee8a9a1df7a104d2046495e",
+    "frame-09.png": "ed9835360981df818df43f2fe0f5f11b84d52962b94213591622b7a54aa4e559",
+    "frame-10.png": "38f811a6f31bfa642ee56ffaa9966ec0b302805365da433ca78c03a68b6df652",
+    "frame-11.png": "586921aff5787a78b7cdf1694e7cf5a6cc41adf8f2ab1e827a40e5787ee7b668",
+    "frame-12.png": "c814dca3a185d50458fcc68345220c4fb184c1fb6a9cc4d5288d1f939eea5232",
+    "inspection.png": "d70f4456e39ccc8bbd079212facac631c1ebf61bfe537895574bca754451c7bd"
+  }
+}
