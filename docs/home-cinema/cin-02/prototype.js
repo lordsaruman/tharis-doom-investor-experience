@@ -21,6 +21,11 @@ function render() {
       if (el(name).checked && images[i]) ctx.drawImage(images[i],0,frame*h,w,h,x,y,w,h);
     });
   }
+  if (mode === 'composed' && el('mist').checked) {
+    for (const region of tiles) {
+      if (region.haze) ctx.drawImage(region.haze[frame],region.hazeX,region.hazeY);
+    }
+  }
 }
 function animate(now) {
   frame = Math.floor((now-start)/manifest.duration*manifest.frames)%manifest.frames;
@@ -65,6 +70,37 @@ function maskedWater(image, mask, region) {
   c.drawImage(coverage,0,0);
   return surface;
 }
+// Localized, feathered impact haze. Reject warm, green and dark foreground
+// pixels using the original artwork; never modify the original image.
+function impactHaze(region, art) {
+  if (!region.impact) return null;
+  const [cx,cy,rx,ry] = region.impact;
+  const x=Math.floor(cx-rx*2), y=Math.floor(cy-ry*4);
+  const w=Math.ceil(rx*4)+1, h=Math.ceil(ry*5)+1;
+  const source=document.createElement('canvas');
+  source.width=w; source.height=h;
+  const sc=source.getContext('2d');
+  sc.drawImage(art,x,y,w,h,0,0,w,h);
+  const original=sc.getImageData(0,0,w,h).data;
+  const clamp=v=>Math.max(0,Math.min(1,v));
+  const haze=Array.from({length:manifest.frames},(_,f)=>{
+    const tile=document.createElement('canvas');
+    tile.width=w; tile.height=h;
+    const c=tile.getContext('2d'), data=c.createImageData(w,h);
+    const phase=2*Math.PI*f/manifest.frames;
+    for(let j=0;j<h;j++) for(let i=0;i<w;i++){
+      const p=(j*w+i)*4, [r,g,b]=original.subarray(p,p+3);
+      const eligible=clamp((b-r+3)/20)*clamp((b-g+10)/20)*clamp((Math.max(r,g,b)-55)/65);
+      const dx=(x+i-cx)/(rx*1.8), dy=(y+j-cy+ry*1.1)/(ry*2.5);
+      const envelope=clamp(1-dx*dx-dy*dy)**2;
+      const pulse=.65+.35*Math.sin(phase+(x+i)*.13+(y+j)*.19);
+      data.data.set([154,176,186,Math.round(38*eligible*envelope*pulse)],p);
+    }
+    c.putImageData(data,0,0);
+    return tile;
+  });
+  return {haze,hazeX:x,hazeY:y};
+}
 function load(url) {
   const image = new Image();
   image.src = url;
@@ -87,13 +123,15 @@ new ResizeObserver(resize).observe(scene);
   const response = await fetch('evidence/manifest.json');
   if (!response.ok) throw new Error('Manifesto indisponível');
   manifest = await response.json();
+  const art = el('art');
+  await art.decode();
   tiles = await Promise.all(manifest.regions.map(async region=>{
     const background = await load('evidence/patches/'+region.id+'.png');
     const images = await Promise.all(layers.map(name=>region.id==='river'&&name!=='water' ? null :
       load('evidence/atlas/'+region.id+'-'+name+'.png')));
     const mask = await load('evidence/layers/'+region.id+'.png');
     images[0] = maskedWater(images[0],mask,region);
-    return {...region,background,images};
+    return {...region,background,images,...impactHaze(region,art)};
   }));
   status.textContent = 'Camadas prontas';
   status.dataset.ready = 'true';
