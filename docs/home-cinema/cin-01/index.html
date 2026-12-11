@@ -5,14 +5,19 @@
 <title>CIN-01 · Dragão</title>
 <style>
 body { margin: 1rem auto; padding: 0 1rem; max-width: 44rem; color: #eee; background: #19171c; font: 1rem system-ui; }
-img { display: block; width: 100%; height: auto; margin: 1rem 0; }
+img { display: block; width: 100%; max-width: 250px; height: auto; margin: 1rem 0; }
 a { color: #ecc886; }
+.zoom img { max-width: 500px; image-rendering: pixelated; }
 </style>
 <h1>Dragão</h1>
 <a href="../../../index.html#inicio">Voltar à abertura</a>
+<p><label><input type="checkbox" id="zoom"> Inspecionar a 200%</label></p>
 <img width="250" height="150" src="evidence/frame-01.png" alt="Dragão em voo no céu ao entardecer">
 <script>
 const picture = document.querySelector('img');
+document.querySelector('#zoom').addEventListener('change', event => {
+  document.body.classList.toggle('zoom', event.target.checked);
+});
 const preference = matchMedia('(prefers-reduced-motion: reduce)');
 const frames = Array.from({length: 12}, (_, i) => {
   const image = new Image();

@@ -1,1 +1,1 @@
-PASS: original SHA-256, 4 RGBA layers, 12 distinct frames, no geometric clipping
+PASS: original SHA-256, 4 RGBA layers, 12 distinct frames, no geometric clipping, joint coverage and unmasked sky pixels
