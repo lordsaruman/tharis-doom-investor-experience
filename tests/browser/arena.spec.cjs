@@ -443,3 +443,47 @@ test('hand glow follows supplies and the active turn', async ({page}) => {
  await expect(dialog).toHaveAttribute('data-active','player');
  await expect(hand.last()).toHaveAttribute('data-affordable','true');
 });
+
+for(const touch of [false,true]){
+ test('Arena inspection separates long and quick presses ('+(touch?'mobile':'desktop')+')',async({browser},testInfo)=>{
+  const context=await browser.newContext(touch?{hasTouch:true,isMobile:true,viewport:{width:430,height:900},reducedMotion:'reduce'}:{reducedMotion:'reduce'});
+  try{
+   const page=await context.newPage();
+   await page.goto('http://127.0.0.1:8765/index.html');
+   await page.evaluate(async()=>{
+    const original=window.TharisArenaSession;
+    window.TharisArenaSession={...original,createSession(config,view){return original.createSession({...config,playerDeck:config.playerDeck.map(c=>({...c,cost:0}))},view)}};
+    const {records}=await fetch('assets/arena-creature-catalog.snapshot.json').then(r=>r.json());
+    await window.tharisEnterArena({name:'Inspection',cards:Array(40).fill(records[0].image)},{name:'Tester'},{mode:'free'});
+   });
+   const dialog=page.locator('#tdBattle');
+   await expect(dialog).toHaveAttribute('data-busy','false');
+   const card=dialog.locator('#tdBattleHand button').last();
+   const preview=dialog.locator('#tdBattlePreview');
+   if(touch)await card.tap();else await card.click();
+   await expect(card).toHaveAttribute('aria-pressed','true');
+   await expect(card.locator('img')).toHaveCSS('outline-color','rgb(245, 206, 108)');
+   await expect(card.locator('img')).toHaveCSS('translate','0px -8px');
+   if(touch){
+    const cdp=await context.newCDPSession(page);
+    const box=await card.boundingBox();
+    await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:box.x+box.width/2,y:box.y+box.height/2}]});
+    await expect(preview).toBeVisible();
+    await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+   }else{
+    const box=await card.boundingBox();
+    await page.mouse.move(box.x+box.width/2,box.y+box.height/2);
+    await page.mouse.down();
+    await expect(preview).toBeVisible();
+    await page.mouse.up();
+   }
+   await expect(preview.locator('img')).toBeVisible();
+   await testInfo.attach('full-screen-card',{body:await page.screenshot(),contentType:'image/png'});
+   await preview.getByRole('button',{name:'Fechar carta'}).click();
+   await expect(preview).toBeHidden();
+   await expect(card).toHaveAttribute('aria-pressed','true');
+   await dialog.locator('[aria-label="Seu campo"] .td-arena-slot').first().click();
+   await expect(dialog.locator('[aria-label="Seu campo"] .td-arena-slot').first()).toHaveAttribute('data-filled','true');
+  } finally {await context.close()}
+ });
+}

@@ -245,3 +245,7 @@ B03: ERR-007 stationary hitbox already present in principal; added auxiliary rea
 
 ### PE-ARENA-HAND-GLOW-002
 User reported glow only perceptible on hover. Authorized direct ChatGPT correction: persistent green outline and shadow on transformed image; minimum glow maintained through animation. Added resting-hand assertions and screenshot attachment. CI and manual visual acceptance pending. Main and Effekseer untouched.
+
+### PE-ARENA-CARD-INSPECT-003
+PE-ARENA-HAND-GLOW-002: browser 48837691554, engine 48837691419 and Pages 48837691745 passed on a1f6121af91e87abcc22f8bbbd1606c54a4db18a. Manual visual acceptance remains separate.
+Card inspection: long press on hand and board; quick press remains an action; selected cards retain a gold outline and valid attack targets pulse red. See governance queue for CI and publication evidence.
