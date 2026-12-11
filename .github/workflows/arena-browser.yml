@@ -45,6 +45,14 @@ jobs:
           path: test-results/b06-2/*.png
           if-no-files-found: ignore
           retention-days: 3
+      - name: Upload Arena Portal screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: arena-portal-screenshots
+          path: test-results/arena-portal/*.png
+          if-no-files-found: ignore
+          retention-days: 3
       - name: HTTP diagnostics
         if: failure()
         run: cat /tmp/arena-http.log || true

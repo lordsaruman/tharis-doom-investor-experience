@@ -263,3 +263,6 @@ Integrates the approved panels, faction banners and existing pass-turn control. 
 
 ### B06.3 — Auditoria inicial de controles
 Inventário estático do HTML/controlador: saída, qualidade gráfica, compra de carta, posicionamento, slots e inspeção; preservar estandarte de passar turno homologado. Revisão visual de capturas e definição artística pendentes. Sem alterações funcionais.
+
+### PE-ARENA-PORTAL-001
+Portal shows eight official banners in two rows of four. Faction identity and provisional verified decks are separate. Saved decks remain selectable and the opponent receives its own explicit faction/deck pair. The selected banner uses the existing B06.2 pass control. See queue for CI, captures and Beta publication.

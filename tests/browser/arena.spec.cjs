@@ -603,3 +603,79 @@ for(const [width,height,mobile] of [[1697,864,false],[1366,768,false],[1920,1080
   }finally{await context.close()}
  });
 }
+
+const portalFactions=['baator','baldurs-gate','caras-galadhon','kalassiria','monte-celestia','thay','yalugoth','moiras'];
+
+test('Portal faction flags bind explicit player and opponent decks',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.goto('http://127.0.0.1:8765/index.html');
+ await page.evaluate(()=>{
+  const enter=window.tharisEnterArena;
+  window.portalEntries=[];
+  window.tharisEnterArena=(deck,profile,options)=>{
+   window.portalEntries.push({deck,profile,options});
+   return enter(deck,profile,options);
+  };
+ });
+ const portal=page.locator('#sbArena'),flags=portal.locator('#sbArenaFactions button');
+ const arena=page.locator('#tdBattle'),pass=arena.locator('#tdPassFlag');
+ const open=()=>page.locator('nav a[href="#arena"]').click();
+ await open();
+ await expect(flags).toHaveCount(8);
+ await expect(flags.locator('span')).toHaveText(['Baator',"Baldur's Gate",'Caras Galadhon','Kalassiria','Monte Celestia','Thay','Yalugoth','Moiras']);
+ for(const [index,id] of portalFactions.entries()){
+  const enemy=portalFactions[(index+1)%portalFactions.length],flag=flags.nth(index);
+  await expect(flag.locator('img')).toHaveAttribute('src','assets/arena/b06-2/estandartes/'+id+'.png');
+  await flag.click();
+  await expect(flag).toHaveAttribute('aria-pressed','true');
+  await expect(portal.locator('#sbArenaFactions [aria-pressed="true"]')).toHaveCount(1);
+  await expect(flag.locator('img')).toHaveCSS('filter',/drop-shadow/);
+  await expect(portal.locator('#sbArenaPrepare')).toBeEnabled();
+  await portal.locator('#sbArenaPrepare').click();
+  await expect(arena).toHaveAttribute('data-busy','false');
+  const {deck}=await page.evaluate(()=>window.portalEntries.at(-1));
+  expect(deck.factionId).toBe(id);
+  expect(new Set(deck.cards).size).toBe(10);
+  expect(deck.opponent.factionId).toBe(enemy);
+  expect(deck.opponent.cards).toEqual(deck.cards);
+  await expect(pass.locator('img')).toHaveAttribute('src','assets/arena/b06-2/estandartes/'+id+'.png');
+  await expect(arena.locator('#tdB06EnemyBanner')).toHaveAttribute('src','assets/arena/b06-2/estandartes/'+enemy+'.png');
+  if(index===0){
+   await expect(pass).toHaveCount(1);
+   await pass.press('Space');
+   await expect(arena).toHaveAttribute('data-busy','false');
+   await expect(arena.locator('#tdB06Round')).toHaveText('2 / 15');
+  }
+  await arena.locator('#tdBattleExit').click();
+  if(index<7)await open();
+ }
+});
+
+for(const [width,height,touch] of [[1366,768,false],[430,900,true]]){
+ test('Portal faction matrix '+width+'x'+height,async({browser})=>{
+  const context=await browser.newContext({viewport:{width,height},hasTouch:touch,isMobile:touch,reducedMotion:'reduce'});
+  try{
+   const page=await context.newPage();
+   await page.goto('http://127.0.0.1:8765/index.html');
+   await page.locator('nav a[href="#arena"]').click();
+   const portal=page.locator('#sbArena'),grid=portal.locator('#sbArenaFactions'),flags=grid.locator('button');
+   await expect(flags).toHaveCount(8);
+   const flag=flags.nth(2);
+   if(touch)await flag.tap();else await flag.click();
+   await expect(flag).toHaveAttribute('aria-pressed','true');
+   await page.evaluate(()=>Promise.all([...document.querySelectorAll('#sbArenaFactions img')].map(img=>img.decode())));
+   const layout=await grid.evaluate(el=>({
+    rows:[...el.children].map(node=>Math.round(node.getBoundingClientRect().top)),
+    overflow:el.scrollWidth>el.clientWidth
+   }));
+   expect(new Set(layout.rows.slice(0,4)).size).toBe(1);
+   expect(new Set(layout.rows.slice(4)).size).toBe(1);
+   expect(layout.rows[4]).toBeGreaterThan(layout.rows[0]);
+   expect(layout.overflow).toBe(false);
+   await expect(portal.locator('#sbArenaMode')).toBeVisible();
+   await expect(portal.locator('#sbArenaHistory')).toBeVisible();
+   await expect(portal.locator('#sbArenaBuild')).toBeVisible();
+   await page.screenshot({path:'test-results/arena-portal/portal-'+width+'x'+height+'.png'});
+  }finally{await context.close()}
+ });
+}
