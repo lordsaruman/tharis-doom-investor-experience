@@ -281,3 +281,6 @@ Suprimentos nas extremidades, máscara de pedra escurecida atrás dos estandarte
 
 ### PE-ARENA-EXPANSION-001
 Extensões laterais independentes com textura existente. Núcleo, proporções e coordenadas preservados. Suprimentos ampliados e controles na periferia; regressões geométricas em quatro tamanhos com mãos cheias. Atributos dinâmicos fora do escopo. Evidências de CI e Beta na fila canônica.
+
+### PE-ARENA-EXPANSION-002
+PNG panorâmico original, 1780×883, SHA-256 952e8a478e9863b3a58ef46892ca6624e63377d98cfbf21a17b83e036484ecb8. Cena v5 preservada no repositório. Layout recomposto nas coordenadas proporcionais da nova arte. Sem extensões provisórias ou máscaras de estandarte. Animações reutilizam as coordenadas de DOM recalibradas. Evidências, capturas e Beta na fila canônica.

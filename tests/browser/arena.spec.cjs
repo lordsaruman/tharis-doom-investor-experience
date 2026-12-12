@@ -183,7 +183,7 @@ test('environment depth preserves artwork, geometry and interaction',async({page
  for(const [width,height] of [[1280,720],[1024,768],[1920,1080]]){
  await page.setViewportSize({width,height});
  const data=await page.evaluate(()=>{const layout=document.querySelector('#tdBattle .td-arena-layout'),board=layout.querySelector('.td-board'),style=document.getElementById('tdArenaDepthB01'),slot=board.querySelector('.td-arena-slot');const rect=e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]};const before=[rect(layout),rect(board),rect(slot)];const bg=getComputedStyle(layout).backgroundImage,overlay=getComputedStyle(board,'::before').pointerEvents;style.sheet.disabled=true;const after=[rect(layout),rect(board),rect(slot)];style.sheet.disabled=false;return {before,after,bg,overlay}});
- expect(data.before).toEqual(data.after);expect(data.bg).toContain('arena-cenario-medieval-v5.webp');expect(data.bg).toContain('radial-gradient');expect(data.overlay).toBe('none');
+ expect(data.before).toEqual(data.after);expect(data.bg).toContain('arena-cenario-panoramico-v1.png');expect(data.bg).toContain('radial-gradient');expect(data.overlay).toBe('none');
  }
  await page.locator('#tdPassFlag').click();await expect(dialog).toHaveAttribute('data-busy','false',{timeout:60000});await page.locator('#tdBattleHand button').first().click();const slot=dialog.locator('[aria-label="Seu campo"] .td-arena-slot').first();await slot.click();await expect(slot).toHaveAttribute('data-filled','true');await page.locator('#tdBattleExit').click();await expect(dialog).not.toBeVisible();
 });
@@ -595,7 +595,7 @@ for(const [width,height,mobile] of [[1697,864,false],[1366,768,false],[1920,1080
    const dialog=page.locator('#tdBattle'),pass=dialog.locator('#tdPassFlag');
    await expect(dialog).toHaveAttribute('data-busy','false');
    await page.evaluate(()=>Promise.all([...document.querySelectorAll('#tdB06PlayerBanner,#tdB06EnemyBanner')].map(img=>img.decode())));
-   await expect(dialog.locator('.td-arena-layout')).toHaveCSS('background-image',/arena-cenario-medieval-v5/);
+   await expect(dialog.locator('.td-arena-layout')).toHaveCSS('background-image',/arena-cenario-panoramico-v1/);
    await page.screenshot({path:'test-results/b06-2/arena-'+width+'x'+height+'.png'});
    if(mobile){
     await pass.tap();
@@ -799,7 +799,7 @@ test('B06.3 supply indicators clear full hands',async({page})=>{
  await page.screenshot({path:'test-results/b06-2/b06-3-004-full-hands.png'});
 });
 
-test('expanded wings and peripheral controls preserve the Arena at supported sizes',async({page})=>{
+test('panoramic scene and peripheral controls preserve full hands at supported sizes',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});
  await page.goto('http://127.0.0.1:8765/index.html');
  await page.evaluate(async()=>{
@@ -823,16 +823,14 @@ test('expanded wings and peripheral controls preserve the Arena at supported siz
    const panels=['.td-independent-supplies.player','.td-independent-supplies.enemy','#tdBattleExit','#tdBattleQuality','.td-b06-round','.td-b06-turn'].map(box);
    const hands=[...el.querySelectorAll('#tdBattleHand img,.td-arena-enemy .td-arena-back')].map(card=>card.getBoundingClientRect().toJSON());
    const intersects=(a,b)=>Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1;
-   return {core,left:box('.td-arena-wing-left'),right:box('.td-arena-wing-right'),panels,
+   return {core,panels,
     overlap:panels.some(panel=>hands.some(card=>intersects(panel,card))),
     overlapsControls:panels.some((panel,i)=>panels.slice(i+1).some(other=>intersects(panel,other)))};
   });
-  expect(metrics.core.width).toBeCloseTo(Math.min(width,1.77586*height),0);
-  expect(metrics.core.height).toBeCloseTo(Math.min(height,.5631*width),0);
-  expect(metrics.left.right).toBeCloseTo(metrics.core.left,0);
-  expect(metrics.right.left).toBeCloseTo(metrics.core.right,0);
-  expect(metrics.right.right).toBeCloseTo(width,0);
-  expect(metrics.left.width+metrics.right.width+metrics.core.width).toBeCloseTo(width,0);
+  expect(metrics.core.width).toBeCloseTo(Math.min(width,1780*height/883),0);
+  expect(metrics.core.height).toBeCloseTo(Math.min(height,883*width/1780),0);
+  expect(metrics.core.left+metrics.core.width/2).toBeCloseTo(width/2,0);
+  expect(metrics.core.top+metrics.core.height/2).toBeCloseTo(height/2,0);
   expect(metrics.overlap,width+'x'+height+' controls vs hands').toBe(false);
   expect(metrics.overlapsControls,width+'x'+height+' controls vs controls').toBe(false);
   for(const panel of metrics.panels){
@@ -841,4 +839,41 @@ test('expanded wings and peripheral controls preserve the Arena at supported siz
   }
   await page.screenshot({path:'test-results/b06-2/expansion-'+width+'x'+height+'.png'});
  }
+});
+
+test('panorama uses approved bytes and aligns card piles to the painted frames',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.goto('http://127.0.0.1:8765/index.html');
+ const asset=await page.evaluate(async()=>{
+  const response=await fetch('assets/arena-cenario-panoramico-v1.png');
+  if(!response.ok)throw Error('Panorama unavailable');
+  const bytes=await response.arrayBuffer();
+  const bitmap=await createImageBitmap(new Blob([bytes],{type:'image/png'}));
+  const sha=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('');
+  const result={sha,width:bitmap.width,height:bitmap.height};bitmap.close();return result;
+ });
+ expect(asset).toEqual({sha:'952e8a478e9863b3a58ef46892ca6624e63377d98cfbf21a17b83e036484ecb8',width:1780,height:883});
+ await page.evaluate(async()=>{
+  const {records}=await fetch('assets/arena-creature-catalog.snapshot.json').then(r=>r.json());
+  await window.tharisEnterArena({name:'Geometry',cards:Array(20).fill(records[0].image)},{name:'Tester'},{mode:'tutorial'});
+ });
+ const arena=page.locator('#tdBattle');
+ await expect(arena).toHaveAttribute('data-busy','false');
+ await expect(arena.locator('.td-arena-wing,.td-b06-mask')).toHaveCount(0);
+ await expect(arena.locator('.td-independent-supplies.player .td-b063-coins i')).toHaveCount(10);
+ await expect(arena.locator('.td-independent-supplies.enemy .td-b063-coins i')).toHaveCount(10);
+ const points=await arena.evaluate(el=>{
+  const core=el.querySelector('.td-arena-layout').getBoundingClientRect();
+  return ['.td-v4-enemy-grave','.td-v4-enemy-deck','#tdDraw','.td-arena-piles>div'].map(sel=>{
+   const box=el.querySelector(sel).getBoundingClientRect();
+   return [(box.x+box.width/2-core.x)/core.width,(box.y+box.height/2-core.y)/core.height];
+  });
+ });
+ for(const [i,[x,y]] of points.entries()){
+  expect(x).toBeCloseTo(i%2?.7767:.2195,2);
+  expect(y).toBeCloseTo(i<2?.319:.659,2);
+ }
+ await arena.locator('#tdPassFlag').click();
+ await expect(arena).toHaveAttribute('data-busy','false');
+ await expect(arena.locator('#tdB06Round')).toHaveText('2 / 15');
 });
