@@ -28,6 +28,10 @@ jobs:
           BEFORE: ${{ github.event.before }}
         run: |
           portal_reuse=false
+          # Exact integrated revision: N3 engine 49033044673, browser 49035421436/49037433750/49037511328, assembled build 49037812247.
+          if [ "$BEFORE" = '86e9845d9e570ecffb70395c0f3afc0d45cc04a0' ] && git merge-base --is-ancestor '7d314fda6c966eff54db05897e2b4beb13d788e2' HEAD && git diff --quiet '7d314fda6c966eff54db05897e2b4beb13d788e2' HEAD -- . ':(exclude).github/workflows/player-pages.yml'; then
+            portal_reuse=true
+          fi
           # Exact N2-approved tree, except this publication coordinator. Run 49029436144: 3 passed.
           if [ "$BEFORE" = '403299580ad999a6200632b6af6269a3ed8eaf22' ] && git merge-base --is-ancestor '745ed8bcbd385394fd33cf40cce349a5b07abf97' HEAD && git diff --quiet '745ed8bcbd385394fd33cf40cce349a5b07abf97' HEAD -- . ':(exclude).github/workflows/player-pages.yml'; then
             portal_reuse=true
