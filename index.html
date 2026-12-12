@@ -45,7 +45,8 @@ header{background:linear-gradient(#100e0ce8,#100e0ce8),url('https://raw.githubus
 #tdBattle .td-camera-controls{position:absolute;right:2%;bottom:2%;z-index:40;display:flex;align-items:center;gap:6px;padding:5px 8px;background:#181611e8;border:1px solid #a98b54;border-radius:5px;color:#ead8b4;font-size:12px}
 #tdBattle .td-camera-controls input{width:clamp(65px,8vw,125px);accent-color:#c8a35e}
 #tdBattle .td-camera-controls button{font:inherit;color:inherit;background:#382d20;border:1px solid #a98b54;border-radius:3px;padding:4px}
-#tdBattle .td-board{touch-action:none}
+#tdBattle .td-board{touch-action:none;pointer-events:auto}
+@media(max-width:700px){#tdBattle .td-camera-controls{top:1%;bottom:auto;right:1%;gap:3px;padding:3px;font-size:10px}#tdBattle .td-camera-controls input{width:55px}}
 #tdBattle .td-arena-layout[data-camera-active]{background-size:calc(100% * var(--td-camera-z)),calc(100% * var(--td-camera-z))!important;background-position:calc(50% + var(--td-camera-x)) calc(50% + var(--td-camera-y))!important}
 #tdBattle .td-arena-layout[data-camera-active] :is(.td-board,.td-arena-piles){transform:translate(var(--td-camera-x),var(--td-camera-y)) scale(var(--td-camera-z));transform-origin:center}
 #tdBattle .td-board .td-live-stat{transform:scale(var(--td-camera-inverse,1))}

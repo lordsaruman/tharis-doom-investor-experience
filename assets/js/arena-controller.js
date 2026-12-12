@@ -34,7 +34,7 @@ cameraBoard.addEventListener('wheel',e=>{if(acting||flight||!$('tdBattlePreview'
 const cameraPointers=new Map();let pinch=null;
 function cameraDistance(){const [a,b]=cameraPointers.values();return Math.hypot(a.x-b.x,a.y-b.y)}
 cameraBoard.addEventListener('pointerdown',e=>{
- if(e.button!==0||acting||flight||e.target.closest('button,[role=button],.td-v4-pile'))return;
+ if(e.button!==0||acting||flight||!$('tdBattlePreview').hidden||e.target.closest('button,[role=button],.td-v4-pile'))return;
  if(cameraPointers.size>=2)return;
  cameraPointers.set(e.pointerId,{x:e.clientX,y:e.clientY});cameraBoard.setPointerCapture(e.pointerId);
  if(cameraPointers.size===2){pinch={distance:Math.max(1,cameraDistance()),zoom:cameraZoom};cameraDrag=null}
@@ -48,7 +48,7 @@ cameraBoard.addEventListener('pointermove',e=>{
  cameraX+=e.clientX-cameraDrag.x;cameraY+=e.clientY-cameraDrag.y;cameraDrag.x=e.clientX;cameraDrag.y=e.clientY;applyCamera();
 });
 for(const event of ['pointerup','pointercancel','lostpointercapture'])cameraBoard.addEventListener(event,e=>{
- cameraPointers.delete(e.pointerId);pinch=null;cameraDrag=null;
+ if(!cameraPointers.delete(e.pointerId))return;pinch=null;cameraDrag=null;
  if(cameraPointers.size===1){const [id,p]=cameraPointers.entries().next().value;cameraDrag={id,...p}}
 });
 cameraReset.addEventListener('click',()=>{cameraPointers.clear();pinch=null});

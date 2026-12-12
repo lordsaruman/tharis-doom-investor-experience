@@ -898,6 +898,7 @@ test('camera zoom, constant orbs, pan, pinch, banner and reset',async({page})=>{
  await page.mouse.move(point.x,point.y);await page.mouse.down();await page.mouse.move(point.x+25,point.y+15,{steps:4});await page.mouse.up();expect((await board.boundingBox()).x).toBeGreaterThan(box.x+10);
  await d.getByRole('button',{name:'Centralizar'}).click();
  const session=await page.context().newCDPSession(page);
+ await session.send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:2});
  await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:point.x-10,y:point.y,id:1},{x:point.x+10,y:point.y,id:2}]});
  await session.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:point.x-15,y:point.y,id:1},{x:point.x+15,y:point.y,id:2}]});
  await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
