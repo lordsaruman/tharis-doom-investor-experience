@@ -248,7 +248,7 @@ test('player swap preserves instance identities and consumes both actions',async
  await idle();
  await expect(own.nth(0)).toHaveAttribute('data-ready','true');await expect(own.nth(1)).toHaveAttribute('data-ready','true');
  const a=await own.nth(0).getAttribute('data-instance-id'),b=await own.nth(1).getAttribute('data-instance-id');expect(a).toBeTruthy();expect(b).toBeTruthy();expect(a).not.toBe(b);
- await own.nth(0).click();await own.nth(1).click();await idle();
+ await own.nth(0).click();await own.nth(1).click();await expect(page.locator('#tdSwapConfirm')).toBeVisible();await page.locator('#tdSwapConfirm button[value=cancel]').click();await expect(own.nth(0)).toHaveAttribute('data-instance-id',a);await expect(own.nth(1)).toHaveAttribute('data-ready','true');await own.nth(1).click();await page.locator('#tdSwapConfirm button[value=confirm]').click();await idle();
  await expect(own.nth(0)).toHaveAttribute('data-instance-id',b);await expect(own.nth(1)).toHaveAttribute('data-instance-id',a);
  await expect(own.nth(0)).toHaveAttribute('data-ready','false');await expect(own.nth(1)).toHaveAttribute('data-ready','false');
  await expect(d).toHaveAttribute('data-last-reposition','creatures.swapped');await expect(d).toHaveAttribute('data-reposition-side','player');
@@ -1009,7 +1009,7 @@ test('DEBILITAR official combat through field controls',async({page})=>{
  await own.click();await enemy.hover();
  await expect(page.locator('#tdCombatForecast')).toBeVisible();
  await expect(page.locator('#tdCombatForecast')).toContainText('Vida 3 → 1');
- await expect(page.locator('#tdCombatForecast')).toContainText('DEBILITAR');
+ await expect(page.locator('#tdCombatForecast')).toContainText('DEBILITAR');await expect(page.locator('.td-forecast-swords')).toBeVisible();await expect(page.locator('.td-forecast-result')).toHaveAttribute('data-alive','true');
  await expect(enemy).toHaveAttribute('data-life','3');
  await enemy.click();
  await expect(d).toHaveAttribute('data-busy','false',{timeout:30000});
