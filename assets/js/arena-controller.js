@@ -21,15 +21,38 @@ function applyCamera(){
  cameraLayout.style.setProperty('--td-camera-z',cameraZoom);cameraLayout.style.setProperty('--td-camera-inverse',1/cameraZoom);
  cameraLayout.style.setProperty('--td-camera-x',cameraX+'px');cameraLayout.style.setProperty('--td-camera-y',cameraY+'px');
  cameraLayout.toggleAttribute('data-camera-active',cameraZoom!==1||cameraX!==0||cameraY!==0);
+ for(const banner of cameraLayout.querySelectorAll(':scope > .td-b063-enemy-cloth')){
+ const x=banner.offsetLeft+banner.offsetWidth/2-w/2,y=banner.offsetTop+banner.offsetHeight/2-h/2;
+ banner.style.setProperty('--td-banner-x',cameraX+x*(cameraZoom-1)+'px');banner.style.setProperty('--td-banner-y',cameraY+y*(cameraZoom-1)+'px');
+ }
  cameraRange.value=String(Math.round(cameraZoom*100));cameraLabel.textContent=cameraRange.value+'%';
 }
 function resetCamera(){cameraZoom=1;cameraX=cameraY=0;cameraDrag=null;applyCamera()}
 function zoomCamera(value){cameraZoom=Math.max(.5,Math.min(1.5,value));applyCamera()}
 cameraRange.addEventListener('input',()=>zoomCamera(Number(cameraRange.value)/100));cameraReset.addEventListener('click',resetCamera);
 cameraBoard.addEventListener('wheel',e=>{if(acting||flight||!$('tdBattlePreview').hidden)return;e.preventDefault();zoomCamera(cameraZoom+(e.deltaY<0?.05:-.05))},{passive:false});
-cameraBoard.addEventListener('pointerdown',e=>{if(e.button!==0||acting||flight||e.target.closest('button,[role=button],.td-v4-pile'))return;cameraDrag={id:e.pointerId,x:e.clientX,y:e.clientY};cameraBoard.setPointerCapture(e.pointerId)});
-cameraBoard.addEventListener('pointermove',e=>{if(cameraDrag?.id!==e.pointerId)return;cameraX+=e.clientX-cameraDrag.x;cameraY+=e.clientY-cameraDrag.y;cameraDrag.x=e.clientX;cameraDrag.y=e.clientY;applyCamera()});
-for(const event of ['pointerup','pointercancel','lostpointercapture'])cameraBoard.addEventListener(event,e=>{if(cameraDrag?.id===e.pointerId)cameraDrag=null});
+const cameraPointers=new Map();let pinch=null;
+function cameraDistance(){const [a,b]=cameraPointers.values();return Math.hypot(a.x-b.x,a.y-b.y)}
+cameraBoard.addEventListener('pointerdown',e=>{
+ if(e.button!==0||acting||flight||e.target.closest('button,[role=button],.td-v4-pile'))return;
+ if(cameraPointers.size>=2)return;
+ cameraPointers.set(e.pointerId,{x:e.clientX,y:e.clientY});cameraBoard.setPointerCapture(e.pointerId);
+ if(cameraPointers.size===2){pinch={distance:Math.max(1,cameraDistance()),zoom:cameraZoom};cameraDrag=null}
+ else cameraDrag={id:e.pointerId,x:e.clientX,y:e.clientY};
+});
+cameraBoard.addEventListener('pointermove',e=>{
+ if(!cameraPointers.has(e.pointerId))return;
+ cameraPointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(pinch&&cameraPointers.size===2){zoomCamera(pinch.zoom*cameraDistance()/pinch.distance);return}
+ if(cameraDrag?.id!==e.pointerId)return;
+ cameraX+=e.clientX-cameraDrag.x;cameraY+=e.clientY-cameraDrag.y;cameraDrag.x=e.clientX;cameraDrag.y=e.clientY;applyCamera();
+});
+for(const event of ['pointerup','pointercancel','lostpointercapture'])cameraBoard.addEventListener(event,e=>{
+ cameraPointers.delete(e.pointerId);pinch=null;cameraDrag=null;
+ if(cameraPointers.size===1){const [id,p]=cameraPointers.entries().next().value;cameraDrag={id,...p}}
+});
+cameraReset.addEventListener('click',()=>{cameraPointers.clear();pinch=null});
+dialog.addEventListener('close',()=>{cameraPointers.clear();pinch=null});
 dialog.addEventListener('close',resetCamera);resetCamera();
 
 function imageFor(card){const im=document.createElement('img');im.src='assets/galeria/cartas/'+card.id;im.alt=card.name;return im}
