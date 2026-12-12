@@ -237,7 +237,7 @@ test('B01 graphics comparative frame measurements',async({page})=>{
 
 test('player swap preserves instance identities and consumes both actions',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});
- await page.route('**/assets/js/arena-session.js',async route=>{const response=await route.fetch();const source=await response.text();const marker='const state=rules.createState(config),guide=';if(!source.includes(marker))throw Error('session fixture marker missing');await route.fulfill({response,body:source.replace(marker,'const state=rules.createState({...config,firstPlayer:"player"}),guide=').replace('case "start":events=rules.startMatch(state);break;', 'case "start":events=rules.startMatch(state);for(let i=0;i<2;i++){const card=state.players.player.hand.shift();state.players.player.field[i]={card,life:card.life,ready:true,shadows:false};}break;')});});
+ await page.route(/\/assets\/js\/arena-session\.js(?:\?.*)?$/,async route=>{const response=await route.fetch();const source=await response.text();const marker='const state=rules.createState(config),guide=';if(!source.includes(marker))throw Error('session fixture marker missing');await route.fulfill({response,body:source.replace(marker,'const state=rules.createState({...config,firstPlayer:"player"}),guide=').replace('case "start":events=rules.startMatch(state);break;', 'case "start":events=rules.startMatch(state);for(let i=0;i<2;i++){const card=state.players.player.hand.shift();state.players.player.field[i]={card,life:card.life,ready:true,shadows:false};}break;')});});
  await page.goto('http://127.0.0.1:8765/index.html');
  await page.evaluate(async()=>{const data=await fetch('assets/arena-creature-catalog.snapshot.json').then(r=>r.json());const cheap=data.records.reduce((a,b)=>a.cost<b.cost?a:b);await window.tharisEnterArena({name:'Swap test',cards:Array(40).fill(cheap.image)},{name:'Tester'},{mode:'free'});});
  const d=page.locator('#tdBattle'),own=d.locator('[aria-label="Seu campo"] .td-arena-slot'),pass=page.locator('#tdPassFlag');
@@ -953,4 +953,23 @@ test('indicator layout: hand cost, field corners and synchronized motion',async(
  expect(movement).not.toBeNull();
  expect(Math.abs(movement[0])).toBeGreaterThan(4);
  expect(movement[0]).toBeCloseTo(movement[1],1);
+});
+
+test('official traits and life colors in browser session',async({page})=>{
+ await page.goto('http://127.0.0.1:8765/index.html');
+ const result=await page.evaluate(async()=>{
+ const records=(await fetch('assets/arena-creature-catalog.snapshot.json')).json();const cat=(await records).records;
+ const ids=['5b6dd351-5e31-44c0-9e18-a169e7176528.webp','8b691de2-8fd5-4e18-a1c8-d646b4cd8179.webp','2068d85d-8689-42d8-bd41-c5c658f3640b.webp'];
+ const cards=TharisArenaCatalog.resolveDeck(ids,window.tharisPublicCards,cat),r=TharisArenaState;
+ const s=r.createState({playerDeck:cards.slice(0,2),enemyDeck:[cards[2]],firstPlayer:'player',maxRounds:null});
+ r.startMatch(s);for(let n=1;n<3;n++){r.endTurn(s,'player');r.endTurn(s,'enemy');}
+ r.summon(s,'player',0,0);r.endTurn(s,'player');r.summon(s,'enemy',0,0);r.endTurn(s,'enemy');
+ r.attack(s,'player',0,0);const deb=r.effectiveStats(s,'enemy',0),negative=r.lifeStatus(s,'enemy',0);
+ for(let n=s.round;n<10;n++){r.endTurn(s,'player');r.endTurn(s,'enemy');}
+ r.summon(s,'player',0,1);r.endTurn(s,'player');r.endTurn(s,'enemy');
+ r.attack(s,'player',1,0);const damaged=s.players.player.field[1].life;
+ r.endTurn(s,'player');r.endTurn(s,'enemy');const healed=s.players.player.field[1].life;
+ const orb=document.createElement('span');orb.className='td-live-stat td-live-stat-life';document.querySelector('#tdBattle').append(orb);orb.dataset.condition='negative';const red=getComputedStyle(orb).color;orb.dataset.condition='positive';const green=getComputedStyle(orb).color;orb.remove();
+ return {attack:deb.attack,defense:deb.defense,negative,damaged,healed,red,green};
+ });expect(result).toEqual({attack:1,defense:2,negative:'negative',damaged:8,healed:10,red:'rgb(255, 81, 81)',green:'rgb(101, 232, 117)'});
 });
