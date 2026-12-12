@@ -32,9 +32,14 @@ jobs:
           if [ "$BEFORE" = '403299580ad999a6200632b6af6269a3ed8eaf22' ] && git merge-base --is-ancestor '745ed8bcbd385394fd33cf40cce349a5b07abf97' HEAD && git diff --quiet '745ed8bcbd385394fd33cf40cce349a5b07abf97' HEAD -- . ':(exclude).github/workflows/player-pages.yml'; then
             portal_reuse=true
           fi
-          # N1 ambient-only delivery: verify exact allowed file scope and unchanged navigation.
-          if [ "$BEFORE" = '5517c00d802c7155ceafeb311aea61638ed27fc1' ] && git diff --quiet "$BEFORE" HEAD -- . ':(exclude)index.html' ':(exclude)assets/arena-portal-ambient.css' ':(exclude)assets/arena-portal-embers.svg' ':(exclude).github/workflows/player-pages.yml' && git show "$BEFORE:index.html" > /tmp/portal-before.html && sed '/^<link rel="stylesheet" href="assets\/arena-portal-ambient.css">$/d' index.html | cmp - /tmp/portal-before.html && python3 -c "import xml.etree.ElementTree as E; E.parse('assets/arena-portal-embers.svg'); s=open('assets/arena-portal-ambient.css').read(); assert s.count('{')==s.count('}')" ; then
-            portal_reuse=true
+          # N1: compare against the last published functional baseline, including retries.
+          if git merge-base --is-ancestor '5517c00d802c7155ceafeb311aea61638ed27fc1' HEAD && git diff --quiet '5517c00d802c7155ceafeb311aea61638ed27fc1' HEAD -- . ':(exclude)index.html' ':(exclude)assets/arena-portal-ambient.css' ':(exclude)assets/arena-portal-embers.svg' ':(exclude).github/workflows/player-pages.yml'; then
+            if python3 -c "import pathlib, subprocess, xml.etree.ElementTree as E; old=subprocess.check_output(['git','show','5517c00d802c7155ceafeb311aea61638ed27fc1:index.html']).decode(); new=pathlib.Path('index.html').read_text(); old=old.replace(chr(13)+chr(10),chr(10)); link='<link rel=\"stylesheet\" href=\"assets/arena-portal-ambient.css\">'+chr(10); assert new.count(link)==1 and new.replace(link,'',1)==old; E.parse('assets/arena-portal-embers.svg'); s=pathlib.Path('assets/arena-portal-ambient.css').read_text(); assert s.count('{')==s.count('}')" ; then
+              portal_reuse=true
+              echo "N1 verified: unchanged functional HTML and scoped ambient assets"
+            else
+              echo "N1 verification rejected; functional gates retained"
+            fi
           fi
           echo "portal_reuse=$portal_reuse" >> "$GITHUB_OUTPUT"
           camera=false
