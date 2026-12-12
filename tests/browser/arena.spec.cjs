@@ -798,3 +798,47 @@ test('B06.3 supply indicators clear full hands',async({page})=>{
  expect(overlap).toBe(false);
  await page.screenshot({path:'test-results/b06-2/b06-3-004-full-hands.png'});
 });
+
+test('expanded wings and peripheral controls preserve the Arena at supported sizes',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.goto('http://127.0.0.1:8765/index.html');
+ await page.evaluate(async()=>{
+  const original=window.TharisArenaSession;
+  window.TharisArenaSession={...original,createSession(config,view){
+   return original.createSession({...config,enemyDeck:config.enemyDeck.map(card=>({...card,cost:10}))},view);
+  }};
+  const {records}=await fetch('assets/arena-creature-catalog.snapshot.json').then(r=>r.json());
+  await window.tharisEnterArena({name:'Expansion',cards:Array(20).fill(records[0].image)},{name:'Tester'},{mode:'tutorial'});
+ });
+ const arena=page.locator('#tdBattle'),pass=arena.locator('#tdPassFlag');
+ await expect(arena).toHaveAttribute('data-busy','false');
+ for(let i=0;i<5;i++){await pass.click();await expect(arena).toHaveAttribute('data-busy','false')}
+ await expect(arena.locator('#tdBattleHand img')).toHaveCount(10);
+ await expect(arena.locator('.td-arena-enemy .td-arena-back')).toHaveCount(10);
+ for(const [width,height] of [[1771,832],[1920,1080],[1366,768],[430,900]]){
+  await page.setViewportSize({width,height});
+  const metrics=await arena.evaluate(el=>{
+   const box=s=>el.querySelector(s).getBoundingClientRect().toJSON();
+   const core=box('.td-arena-layout');
+   const panels=['.td-independent-supplies.player','.td-independent-supplies.enemy','#tdBattleExit','#tdBattleQuality','.td-b06-round','.td-b06-turn'].map(box);
+   const hands=[...el.querySelectorAll('#tdBattleHand img,.td-arena-enemy .td-arena-back')].map(card=>card.getBoundingClientRect().toJSON());
+   const intersects=(a,b)=>Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1;
+   return {core,left:box('.td-arena-wing-left'),right:box('.td-arena-wing-right'),panels,
+    overlap:panels.some(panel=>hands.some(card=>intersects(panel,card))),
+    overlapsControls:panels.some((panel,i)=>panels.slice(i+1).some(other=>intersects(panel,other)))};
+  });
+  expect(metrics.core.width).toBeCloseTo(Math.min(width,1.77586*height),0);
+  expect(metrics.core.height).toBeCloseTo(Math.min(height,.5631*width),0);
+  expect(metrics.left.right).toBeCloseTo(metrics.core.left,0);
+  expect(metrics.right.left).toBeCloseTo(metrics.core.right,0);
+  expect(metrics.right.right).toBeCloseTo(width,0);
+  expect(metrics.left.width+metrics.right.width+metrics.core.width).toBeCloseTo(width,0);
+  expect(metrics.overlap,width+'x'+height+' controls vs hands').toBe(false);
+  expect(metrics.overlapsControls,width+'x'+height+' controls vs controls').toBe(false);
+  for(const panel of metrics.panels){
+   expect(panel.left).toBeGreaterThanOrEqual(0);expect(panel.right).toBeLessThanOrEqual(width);
+   expect(panel.top).toBeGreaterThanOrEqual(0);expect(panel.bottom).toBeLessThanOrEqual(height);
+  }
+  await page.screenshot({path:'test-results/b06-2/expansion-'+width+'x'+height+'.png'});
+ }
+});

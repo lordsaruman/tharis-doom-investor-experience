@@ -278,3 +278,6 @@ B06.3.1–B06.3.5: estandartes com haste estática e tecido animado, cabeçalho 
 
 ### PE-ARENA-B06-3-004
 Suprimentos nas extremidades, máscara de pedra escurecida atrás dos estandartes, som de turno padrão e inspeção contínua com faixa de mão. O gesto usa o mesmo ponteiro até soltar; miniaturas apenas alternam a imagem ampliada. Ver fila canônica para testes, capturas e publicação.
+
+### PE-ARENA-EXPANSION-001
+Extensões laterais independentes com textura existente. Núcleo, proporções e coordenadas preservados. Suprimentos ampliados e controles na periferia; regressões geométricas em quatro tamanhos com mãos cheias. Atributos dinâmicos fora do escopo. Evidências de CI e Beta na fila canônica.
