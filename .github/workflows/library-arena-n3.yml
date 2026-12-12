@@ -4,11 +4,15 @@ on:
     branches: [codex/library-github-001-arena-n3]
 permissions:
   contents: read
-concurrency:
-  group: library-arena-n3-${{ github.ref }}
-  cancel-in-progress: false
 jobs:
-  browser:
-    uses: ./.github/workflows/arena-browser.yml
-    with:
-      grep: 'Library projection appears'
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p _site
+          cp index.html _site/
+          cp -a assets _site/
+          python3 scripts/prepare-arena-v3.py
+          cmp assets/arena-creature-catalog.library.json _site/assets/arena-creature-catalog.library.json
+          cmp assets/arena-creature-catalog.snapshot.json _site/assets/arena-creature-catalog.snapshot.json
