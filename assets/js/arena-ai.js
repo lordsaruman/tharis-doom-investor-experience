@@ -1,9 +1,10 @@
 (function(root){
 "use strict";
 const rules=typeof module==="object"&&module.exports?require("./arena-state.js"):root.TharisArenaState;
+function stats(s,side,u){return rules.effectiveStats(s,side,s.players[side].field.indexOf(u));}
 // Cards are read-only to the Arena rules; clone mutable zones and unit wrappers.
 function cloneBoard(s){
- const participant=p=>({...p,deck:p.deck.slice(),hand:p.hand.slice(),graveyard:p.graveyard.slice(),field:p.field.map(u=>u?{...u}:null)});
+ const participant=p=>({...p,deck:p.deck.slice(),hand:p.hand.slice(),graveyard:p.graveyard.slice(),field:p.field.map(u=>u?{...u,card:{...u.card},...(u.modifiers?{modifiers:u.modifiers.map(m=>({...m}))}:{})}:null)});
  return {...s,players:{player:participant(s.players.player),enemy:participant(s.players.enemy)}};
 }
 function predictRisk(s,actor,from,to){
@@ -20,14 +21,14 @@ function predictRisk(s,actor,from,to){
   if(board.phase!=="playing")return false;
   const own=board.players[actor].field, foes=board.players[other].field;
   const victim=own[from],guard=from>=5?own[from-5]:null;
-  const available=foes.reduce((sum,w)=>sum+(w?.ready?Math.max(0,w.card.attack):0),0);
+  const available=foes.reduce((sum,w)=>sum+(w?.ready?Math.max(0,stats(board,other,w).attack):0),0);
   if(available<victim.life+(guard?guard.life:0))return false;
   const key=JSON.stringify([victim.life,victim.shadows,guard?.life,guard?.shadows,foes.map(w=>w?[w.life,w.ready]:null)]);
   if(seen.has(key)||budget<=0)return false;seen.add(key);budget--;
   const targets=from>=5?[from,from-5]:[from];
   for(const target of targets)for(let k=0;k<10;k++){
    const w=board.players[other].field[k];
-   if(!w?.ready||w.card.attack<=0||!rules.canTargetOfficial(board,other,k,target))continue;
+   if(!w?.ready||stats(board,other,w).attack<=0||!rules.canTargetOfficial(board,other,k,target))continue;
    const next=cloneBoard(board);rules.attack(next,other,k,target);
    if(search(next))return true;
   }
@@ -37,8 +38,8 @@ function predictRisk(s,actor,from,to){
 }
 function exposure(s,actor){
  const other=actor==="enemy"?"player":"enemy",p=s.players[actor],q=s.players[other];
- const damage=q.field.reduce((sum,w)=>sum+(w?Math.max(0,w.card.attack):0),0);
- return p.field.reduce((sum,w,k)=>sum+(w&&rules.canTargetOfficial(s,other,0,k)&&damage>=w.life?1+w.card.attack*.25:0),0);
+ const damage=q.field.reduce((sum,w)=>sum+(w?Math.max(0,stats(s,other,w).attack):0),0);
+ return p.field.reduce((sum,w,k)=>sum+(w&&rules.canTargetOfficial(s,other,0,k)&&damage>=w.life?1+stats(s,actor,w).attack*.25:0),0);
 }
 function repositionGain(s,actor,type,from,to){
  const copy=cloneBoard(s);
@@ -54,24 +55,25 @@ function rankActions(s,actor="enemy",profile="balanced"){
  const p=s.players[actor],q=s.players[actor==="enemy"?"player":"enemy"],options=[];
  for(let i=0;i<10;i++){const u=p.field[i];if(!u||!u.ready)continue;
  for(let j=0;j<10;j++){const v=q.field[j];if(!v||!rules.canTargetOfficial(s,actor,i,j))continue;
- if(u.card.attack===0)continue;
- const lethal=u.card.attack>=v.life; const survives=u.life>v.card.defense;
- const allies=p.field.filter((w,k)=>k!==i&&w?.ready&&w.card.attack>0&&rules.canTargetOfficial(s,actor,k,j));
- const followup=!lethal&&allies.reduce((sum,w)=>sum+w.card.attack,0)>=v.life-u.card.attack;
+ const ua=stats(s,actor,u).attack,va=stats(s,q.id,v).attack,vd=stats(s,q.id,v).defense;
+ if(ua===0)continue;
+ const lethal=ua>=v.life; const survives=u.life>vd;
+ const allies=p.field.filter((w,k)=>k!==i&&w?.ready&&stats(s,actor,w).attack>0&&rules.canTargetOfficial(s,actor,k,j));
+ const followup=!lethal&&allies.reduce((sum,w)=>sum+stats(s,actor,w).attack,0)>=v.life-ua;
  const opensRear=lethal&&j<5&&q.field[j+5]&&!q.field[j+5].shadows;
  const rearBonus=opensRear&&allies.length?2:0;
- const exposedThreat=v.card.attack>0?p.field.filter((w,k)=>w&&w.life<=v.card.attack&&rules.canTargetOfficial(s,actor==="enemy"?"player":"enemy",j,k)).length:0;
- const futureThreat=v.card.attack>0?p.field.filter((w,k)=>k>=5&&w&&!w.shadows&&w.life<=v.card.attack&&p.field[k-5]&&p.field[k-5].life<=v.card.attack).length:0;
+ const exposedThreat=va>0?p.field.filter((w,k)=>w&&w.life<=va&&rules.canTargetOfficial(s,actor==="enemy"?"player":"enemy",j,k)).length:0;
+ const futureThreat=va>0?p.field.filter((w,k)=>k>=5&&w&&!w.shadows&&w.life<=va&&p.field[k-5]&&p.field[k-5].life<=va).length:0;
  const threatBonus=lethal?Math.min(3,exposedThreat+futureThreat*0.5):0;
  const nextTurnRisk=survives&&!lethal?predictRisk(s,actor,i,j):0;
- const score=Math.min(u.card.attack,v.life)*2+(lethal?6+v.card.attack*.5:0)+(followup&&u.card.attack>0?2+Math.min(2,v.card.attack*.25):0)-Math.min(v.card.defense,u.life)-(survives?0:4)+rearBonus+threatBonus-nextTurnRisk;
+ const score=Math.min(ua,v.life)*2+(lethal?6+va*.5:0)+(followup&&ua>0?2+Math.min(2,va*.25):0)-Math.min(vd,u.life)-(survives?0:4)+rearBonus+threatBonus-nextTurnRisk;
  if(score>0)options.push({type:"attack",from:i,to:j,score});}}
  for(let i=0;i<p.hand.length;i++){const c=p.hand[i];if(c.cost>p.supplies)continue;
  for(let j=0;j<10;j++)if(!p.field[j]){
  const rear=j<5?p.field[j+5]:null;
  const guard=j>=5?p.field[j-5]:null;
- const threat=q.field.some(v=>v&&v.card.attack>0&&v.card.attack>=c.life);
- const protects=rear&&!rear.shadows&&q.field.some(v=>v&&v.card.attack>=rear.life)&&c.life>rear.life;
+ const threat=q.field.some(v=>v&&stats(s,q.id,v).attack>0&&stats(s,q.id,v).attack>=c.life);
+ const protects=rear&&!rear.shadows&&q.field.some(v=>v&&stats(s,q.id,v).attack>=rear.life)&&c.life>rear.life;
  const position=(j>=5?1:0)+(guard?2:0)+(protects?4:0)-(j<5&&threat?2:0);
  const efficiency=(c.attack+c.defense+c.life)/(1+c.cost);
  const reserveBonus=Math.min(2,Math.max(0,p.supplies-c.cost)*0.25);
@@ -80,11 +82,11 @@ function rankActions(s,actor="enemy",profile="balanced"){
  for(let i=0;i<10;i++){const u=p.field[i];if(!u?.ready)continue;
  for(let j=0;j<5;j++){const rear=p.field[j+5];if(p.field[j]||!rear||rear===u||rear.shadows||rear.life>=u.life||i===j+5)continue;
  if(i<5&&p.field[i+5])continue;
- if(!q.field.some(v=>v&&v.card.attack>=rear.life))continue;
+ if(!q.field.some(v=>v&&stats(s,q.id,v).attack>=rear.life))continue;
  options.push({type:"move",from:i,to:j,score:1+Math.max(0,repositionGain(s,actor,"move",i,j))-actionCost(u)});}}
  // Swap a threatened front unit with a healthier rear ally, only when both can act.
  for(let j=0;j<5;j++){const a=p.field[j],b=p.field[j+5];if(!a?.ready||!b?.ready||a.shadows||b.shadows)continue;
- const threats=q.field.filter(v=>v&&v.card.attack>=a.life&&v.card.attack<b.life);
+ const threats=q.field.filter(v=>v&&stats(s,q.id,v).attack>=a.life&&stats(s,q.id,v).attack<b.life);
  if(threats.length&&b.life>a.life)options.push({type:"swap",from:j,to:j+5,score:1+Math.min(3,threats.length)+Math.max(0,repositionGain(s,actor,"swap",j,j+5))-actionCost(a)-actionCost(b)});}
  options.push({type:"endTurn",score:0});
  const priority={attack:0,summon:1,move:2,swap:3,endTurn:4};
