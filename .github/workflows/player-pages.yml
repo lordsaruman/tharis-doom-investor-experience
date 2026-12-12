@@ -39,6 +39,13 @@ jobs:
               echo "N1 verified: unchanged functional HTML and scoped ambient assets"
             fi
           fi
+          if git diff --quiet '4908a414364bf20ff253b360da474d05174f5a61' HEAD -- . ':(exclude)assets/arena_integracao_v3 (1).zip' ':(exclude)scripts/prepare-arena-v3.py' ':(exclude).github/workflows/player-pages.yml'; then
+            mkdir -p _site
+            cp index.html _site/
+            cp -a assets _site/
+            python3 scripts/prepare-arena-v3.py
+            portal_reuse=true
+          fi
           echo "portal_reuse=$portal_reuse" >> "$GITHUB_OUTPUT"
           camera=false
           if [ "$BEFORE" = '08ee7c24055a4de839a82e3149e7b0fcc409d2b5' ]; then
@@ -104,6 +111,7 @@ jobs:
           mkdir -p _site
           cp index.html _site/
           cp -a assets _site/
+          python3 scripts/prepare-arena-v3.py
           touch _site/.nojekyll
           printf '%s\n' "$GITHUB_SHA" > _site/version.txt
       - uses: actions/upload-pages-artifact@v3
