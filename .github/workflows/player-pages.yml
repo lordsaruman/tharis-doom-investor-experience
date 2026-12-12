@@ -32,6 +32,10 @@ jobs:
           if [ "$BEFORE" = '403299580ad999a6200632b6af6269a3ed8eaf22' ] && git merge-base --is-ancestor '745ed8bcbd385394fd33cf40cce349a5b07abf97' HEAD && git diff --quiet '745ed8bcbd385394fd33cf40cce349a5b07abf97' HEAD -- . ':(exclude).github/workflows/player-pages.yml'; then
             portal_reuse=true
           fi
+          # N1 ambient-only delivery: verify exact allowed file scope and unchanged navigation.
+          if [ "$BEFORE" = '5517c00d802c7155ceafeb311aea61638ed27fc1' ] && git diff --quiet "$BEFORE" HEAD -- . ':(exclude)index.html' ':(exclude)assets/arena-portal-ambient.css' ':(exclude)assets/arena-portal-embers.svg' ':(exclude).github/workflows/player-pages.yml' && git show "$BEFORE:index.html" > /tmp/portal-before.html && sed '/^<link rel="stylesheet" href="assets\/arena-portal-ambient.css">$/d' index.html | cmp - /tmp/portal-before.html && python3 -c "import xml.etree.ElementTree as E; E.parse('assets/arena-portal-embers.svg'); s=open('assets/arena-portal-ambient.css').read(); assert s.count('{')==s.count('}')" ; then
+            portal_reuse=true
+          fi
           echo "portal_reuse=$portal_reuse" >> "$GITHUB_OUTPUT"
           camera=false
           if [ "$BEFORE" = '08ee7c24055a4de839a82e3149e7b0fcc409d2b5' ]; then
