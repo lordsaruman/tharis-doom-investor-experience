@@ -68,7 +68,7 @@ function rankActions(s,actor="enemy",profile="balanced"){
  const nextTurnRisk=survives&&!lethal?predictRisk(s,actor,i,j):0;
  const score=Math.min(ua,v.life)*2+(lethal?6+va*.5:0)+(followup&&ua>0?2+Math.min(2,va*.25):0)-Math.min(vd,u.life)-(survives?0:4)+rearBonus+threatBonus-nextTurnRisk;
  if(score>0)options.push({type:"attack",from:i,to:j,score});}}
- for(let i=0;i<p.hand.length;i++){const c=p.hand[i];if(c.cost>p.supplies)continue;
+ for(let i=0;i<p.hand.length;i++){const c={...p.hand[i],cost:rules.effectiveCost(s,actor,p.hand[i])};if(c.cost>p.supplies)continue;
  for(let j=0;j<10;j++)if(!p.field[j]){
  const rear=j<5?p.field[j+5]:null;
  const guard=j>=5?p.field[j-5]:null;
@@ -113,7 +113,7 @@ function planTurn(s,actor="enemy",profile="balanced"){
   if(first.type==="endTurn"){if(!best||first.score>best.score)best={first,second:null,score:first.score};continue;}
   const copy=cloneBoard(s);applyCandidate(copy,actor,first);
   const p=copy.players[actor];
-  const canContinue=p.field.some(u=>u?.ready)|| (p.field.some(u=>!u)&&p.hand.some(c=>c.cost<=p.supplies));
+  const canContinue=p.field.some(u=>u?.ready)|| (p.field.some(u=>!u)&&p.hand.some(c=>rules.effectiveCost(copy,actor,c)<=p.supplies));
   const second=first.type!=="endTurn"&&copy.phase==="playing"&&copy.active===actor?(canContinue?rankActions(copy,actor,profile)[0]:{type:"endTurn",score:0}):null;
   const score=first.score+.5*Math.max(0,second?.score??0);
   if(!best||score>best.score)best={first,second,score};

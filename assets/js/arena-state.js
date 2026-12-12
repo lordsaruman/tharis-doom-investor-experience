@@ -29,6 +29,28 @@ function draw(p){
 }
 function has(unit,trait){return (unit.card.traits||[]).some(t=>typeof t==="string"&&t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase()===trait);}
 function level(unit,name){return has(unit,name+" II")?2:has(unit,name+" I")?1:0;}
+// Explicit expiry boundary supplied by the resolving card; no default duration.
+function effectiveCost(s,side,card){
+ const mods=(s.players[side].costModifiers||[]).filter(m=>m.instanceId===card.instanceId);
+ const value=card.cost+mods.reduce((n,m)=>n+m.cost,0);
+ return Math.max(card.cost>0&&!mods.some(m=>m.allowFree)?1:0,Math.min(10,value));
+}
+function expiryValid(expiry){return expiry===undefined||expiry&&["turn.started","turn.ended"].includes(expiry.event)&&["player","enemy"].includes(expiry.player)&&Number.isSafeInteger(expiry.round)&&expiry.round>=1;}
+function addCostModifier(s,side,instanceId,cost,expiry,allowFree=false){
+ const p=s.players[side];if(!p.hand.some(c=>c.instanceId===instanceId)||!Number.isSafeInteger(cost)||!expiryValid(expiry))throw new Error("invalid cost modifier");
+ p.costModifiers=[...(p.costModifiers||[]),{instanceId,cost,expiry,allowFree:allowFree===true}];
+}
+function expire(s,event,player,events){
+ const expired=m=>m.expiry&&m.expiry.event===event&&m.expiry.player===player&&m.expiry.round<=s.round;
+ for(const p of Object.values(s.players)){
+ if(p.costModifiers)p.costModifiers=p.costModifiers.filter(m=>!expired(m));
+ for(let i=0;i<10;i++){const u=p.field[i];if(!u?.modifiers?.some(expired))continue;
+ u.modifiers=u.modifiers.filter(m=>!expired(m));u.life=Math.min(u.life,effectiveStats(s,p.id,i).life);
+ events.push({type:"creature.modifiers.expired",player:p.id,slot:i});
+ if(u.life===0){p.field[i]=null;p.graveyard.push(u.card);events.push({type:"creature.destroyed",player:p.id,slot:i,instanceId:u.card.instanceId});}
+ }
+ }
+}
 function effectiveStats(s,side,slot){
  const u=s.players[side].field[slot];if(!u)return null;
  const row=s.players[side].field.slice(slot<5?0:5,slot<5?5:10);
@@ -43,13 +65,15 @@ function heal(s,side,slot,amount,events){
  if(u.life>before)events.push({type:"creature.healed",player:side,slot,amount:u.life-before,life:u.life});
 }
 function modify(s,side,slot,modifier,events){
- const u=s.players[side].field[slot],before=effectiveStats(s,side,slot).life;
- u.modifiers=[...(u.modifiers||[]),modifier];
+ const u=s.players[side].field[slot];if(!u||!expiryValid(modifier.expiry)||!["attack","defense","life"].every(k=>modifier[k]===undefined||Number.isSafeInteger(modifier[k])))throw new Error("invalid modifier");
+ const before=effectiveStats(s,side,slot).life;
+ u.modifiers=[...(u.modifiers||[]),{...modifier}];
  const max=effectiveStats(s,side,slot).life;
  u.life=Math.max(0,Math.min(max,u.life+Math.max(0,max-before)));
  events.push({type:"creature.modified",player:side,slot,modifier});
 }
 function beginTurn(s,events){
+ expire(s,"turn.started",s.active,events);
  const p=s.players[s.active];p.supplies=Math.min(s.round,10);
  for(const unit of p.field)if(unit){unit.ready=true;unit.shadows=false;}
  events.push({type:"turn.started",player:s.active,round:s.round,supplies:p.supplies});
@@ -83,6 +107,7 @@ function startMatch(s){
 function endTurn(s,actor){
  if(s.phase!=="playing"||actor!==s.active)throw new Error("invalid turn");
  const events=[{type:"turn.ended",player:actor,round:s.round}];
+ expire(s,"turn.ended",actor,events);
  const next=actor==="player"?"enemy":"player";
  if(checkElimination(s,events))return events;
  if(next===s.firstPlayer&&s.maxRounds!==null&&s.round>=s.maxRounds){finishByScore(s,events);return events;}
@@ -98,8 +123,9 @@ function summon(s,actor,handIndex,slot){
  const p=ownTurn(s,actor);
  integer(handIndex,"handIndex",0,p.hand.length-1);integer(slot,"slot",0,9);
  const card=p.hand[handIndex];
- if(p.field[slot]||p.supplies<card.cost)throw new Error("summon unavailable");
- p.hand.splice(handIndex,1);p.supplies-=card.cost;
+ const cost=effectiveCost(s,actor,card);
+ if(p.field[slot]||p.supplies<cost)throw new Error("summon unavailable");
+ p.hand.splice(handIndex,1);p.supplies-=cost;if(p.costModifiers)p.costModifiers=p.costModifiers.filter(m=>m.instanceId!==card.instanceId);
  p.field[slot]={card,life:card.life,ready:false,shadows:slot>=5};
  return [{type:"creature.summoned",player:actor,slot,instanceId:card.instanceId},{type:"supplies.changed",player:actor,supplies:p.supplies}];
 }
@@ -140,7 +166,7 @@ function attack(s,actor,from,to,canTarget=canTargetOfficial){
  }
  events.push({type:"attack.resolved",player:actor,from,to});checkElimination(s,events);return events;
 }
-const api=Object.freeze({createState,createEventBus,startMatch,endTurn,summon,move,swap,attack,canTargetOfficial,effectiveStats});
+const api=Object.freeze({createState,createEventBus,startMatch,endTurn,summon,move,swap,attack,canTargetOfficial,effectiveStats,effectiveCost,addCostModifier,modify});
 if(typeof module==="object"&&module.exports)module.exports=api;
 else root.TharisArenaState=api;
 })(typeof globalThis!=="undefined"?globalThis:this);
