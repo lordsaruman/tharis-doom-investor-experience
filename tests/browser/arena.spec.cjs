@@ -901,10 +901,11 @@ test('camera zoom, constant orbs, pan, pinch, banner and reset',async({page})=>{
  const box=await board.boundingBox(),fxBox=await effects.boundingBox();const point=await board.evaluate(el=>{const r=el.getBoundingClientRect();for(let y=.4;y<.6;y+=.025)for(let x=.3;x<.7;x+=.025){const a=r.left+r.width*x,b=r.top+r.height*y,t=document.elementFromPoint(a,b);if(t&&el.contains(t)&&!t.closest('button,[role=button],.td-v4-pile'))return {x:a,y:b}}return null});expect(point).not.toBeNull();
  await page.mouse.move(point.x,point.y);await page.mouse.down();await page.mouse.move(point.x+25,point.y+15,{steps:4});await page.mouse.up();expect((await board.boundingBox()).x).toBeGreaterThan(box.x+10);expect(Math.abs(((await effects.boundingBox()).x-fxBox.x)-((await board.boundingBox()).x-box.x))).toBeLessThan(2);
  await d.getByRole('button',{name:'Centralizar'}).click();
+ const pinchPoint=await board.evaluate(el=>{const r=el.getBoundingClientRect();for(let y=.4;y<.6;y+=.025)for(let x=.3;x<.7;x+=.025){const a=r.left+r.width*x,b=r.top+r.height*y;if([-15,-10,10,15].every(dx=>{const t=document.elementFromPoint(a+dx,b);return t&&el.contains(t)&&!t.closest('button,[role=button],.td-v4-pile')}))return {x:a,y:b}}return null});expect(pinchPoint).not.toBeNull();
  const session=await page.context().newCDPSession(page);
  await session.send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:2});
- await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:point.x-10,y:point.y,id:1},{x:point.x+10,y:point.y,id:2}]});
- await session.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:point.x-15,y:point.y,id:1},{x:point.x+15,y:point.y,id:2}]});
+ await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:pinchPoint.x-10,y:pinchPoint.y,id:1},{x:pinchPoint.x+10,y:pinchPoint.y,id:2}]});
+ await session.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:pinchPoint.x-15,y:pinchPoint.y,id:1},{x:pinchPoint.x+15,y:pinchPoint.y,id:2}]});
  await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
  await expect(range).toHaveValue('150');await d.getByRole('button',{name:'Centralizar'}).click();await expect(range).toHaveValue('100');expect(errors).toEqual([]);
 });

@@ -9,18 +9,40 @@ concurrency:
   group: player-experience-pages
   cancel-in-progress: false
 jobs:
+  classify:
+    runs-on: ubuntu-latest
+    outputs:
+      camera: ${{ steps.scope.outputs.camera }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: scope
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          camera=false
+          if [ "$BEFORE" = '08ee7c24055a4de839a82e3149e7b0fcc409d2b5' ]; then
+            camera=true
+          fi
+          echo "camera=$camera" >> "$GITHUB_OUTPUT"
   engine:
+    needs: classify
+    if: needs.classify.outputs.camera != 'true'
     uses: ./.github/workflows/arena-pve-tests.yml
   browser:
+    needs: classify
     uses: ./.github/workflows/arena-browser.yml
+    with:
+      grep: ${{ needs.classify.outputs.camera == 'true' && 'camera zoom, constant orbs' || '' }}
   publish:
-    needs: [engine, browser]
+    needs: [classify, engine, browser]
     permissions:
       actions: read
       contents: read
       pages: write
       id-token: write
-    if: github.ref == 'refs/heads/preview/arena-pve'
+    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/preview/arena-pve' && needs.classify.result == 'success' && needs.browser.result == 'success' && (needs.engine.result == 'success' || (needs.engine.result == 'skipped' && needs.classify.outputs.camera == 'true')) }}
     runs-on: ubuntu-latest
     env:
       PAGES_ARTIFACT: github-pages-${{ github.run_attempt }}

@@ -1,18 +1,10 @@
 name: Arena PvE tests
 on:
-  push:
-    branches: [preview/arena-pve]
-    paths:
-      - 'assets/**'
-      - 'index.html'
-      - 'tests/**'
-      - '.github/workflows/arena-*.yml'
-      - 'package*.json'
   workflow_dispatch:
   workflow_call:
 concurrency:
   group: ${{ github.workflow }}-arena-engine-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   test:
     runs-on: ubuntu-latest

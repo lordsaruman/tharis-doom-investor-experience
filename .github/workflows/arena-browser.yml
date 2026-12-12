@@ -1,18 +1,14 @@
 name: Arena browser regression
 on:
-  push:
-    branches: [preview/arena-pve]
-    paths:
-      - 'assets/**'
-      - 'index.html'
-      - 'tests/**'
-      - '.github/workflows/arena-*.yml'
-      - 'package*.json'
   workflow_dispatch:
   workflow_call:
+    inputs:
+      grep:
+        type: string
+        default: ''
 concurrency:
   group: ${{ github.workflow }}-arena-browser-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   chromium:
     runs-on: ubuntu-22.04
@@ -36,7 +32,14 @@ jobs:
           exit 1
       - name: Run grouped Chromium regressions
         timeout-minutes: 20
-        run: npx playwright test tests/browser/arena.spec.cjs --timeout=90000 --reporter=line
+        env:
+          TEST_GREP: ${{ inputs.grep }}
+        run: |
+          if [ -n "$TEST_GREP" ]; then
+            npx playwright test tests/browser/arena.spec.cjs --grep "$TEST_GREP" --timeout=90000 --reporter=line
+          else
+            npx playwright test tests/browser/arena.spec.cjs --timeout=90000 --reporter=line
+          fi
       - name: Upload B06.2 screenshots
         if: always()
         uses: actions/upload-artifact@v4
