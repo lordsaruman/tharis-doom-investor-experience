@@ -269,3 +269,6 @@ Portal shows eight official banners in two rows of four. Faction identity and pr
 
 ### PE-ARENA-PORTAL-001 — correção da matriz visual
 Oito painéis com bandeiras oficiais e pilhas ilustrativas da galeria, seletores acima e três ações abaixo. A arte das pilhas é independente dos baralhos de jogo. Use as capturas desktop e móvel vinculadas na fila para homologação visual.
+
+### PE-ARENA-PORTAL-PLAQUE-002
+Plaquetas de facção reutilizam o arquivo original do Glossário `plaqueta-universal.webp` (blob 67ce43911be1868d13f9294d5fa22a0a71d2a606). CSS restrito aos nomes dos painéis; seleção existente preservada. CI e homologação pendentes.
