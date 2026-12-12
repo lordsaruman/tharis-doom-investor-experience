@@ -1001,11 +1001,15 @@ test('DEBILITAR official combat through field controls',async({page})=>{
  });
  await page.goto('http://127.0.0.1:8765/index.html');
  await page.evaluate(()=>window.tharisEnterArena({name:'DEBILITAR',cards:Array(10).fill('5b6dd351-5e31-44c0-9e18-a169e7176528.webp'),opponent:{cards:Array(10).fill('2068d85d-8689-42d8-bd41-c5c658f3640b.webp')}},{name:'Tester'},{mode:'free'}));
- const d=page.locator('#tdBattle'),own=d.locator('[aria-label="Seu campo"] .td-arena-slot').first(),enemy=d.locator('[aria-label="Campo adversário"] .td-arena-slot').first();
+ const d=page.locator('#tdBattle'),own=d.locator('[aria-label="Seu campo"] .td-arena-slot').first(),enemy=d.locator('[aria-label="Campo adversário"] .td-arena-slot').nth(5);
  await expect(d).toHaveAttribute('data-busy','false',{timeout:30000});
  await expect(own).toHaveAttribute('data-ready','true');
+ await expect(enemy).toHaveAttribute('data-life','3');
+ const targetId=await enemy.getAttribute('data-instance-id');
  await own.click();await enemy.click();
  await expect(d).toHaveAttribute('data-busy','false',{timeout:30000});
+ await expect(enemy).toHaveAttribute('data-instance-id',targetId);
+ await expect(enemy).toHaveAttribute('data-life','1');
  await expect(enemy.locator('[data-stat=attack]')).toHaveText('1');
  await expect(enemy.locator('[data-stat=defense]')).toHaveText('2');
  await expect(enemy.locator('[data-stat=life]')).toHaveAttribute('data-condition','negative');

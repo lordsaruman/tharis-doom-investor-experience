@@ -39,7 +39,7 @@ jobs:
             trait_fix=true
           fi
           trait_ui=false
-          if [ "$BEFORE" = '6ca0f7665d2740b6bca2d8fbfad803ea17c88fa1' ] && git diff --quiet "$BEFORE" HEAD -- . ':(exclude)tests/browser/arena.spec.cjs' ':(exclude).github/workflows/player-pages.yml'; then
+          if [ "$BEFORE" = '82848759be83ab6d6d5cb2aa9203eaf210a80fed' ] && git diff --quiet "$BEFORE" HEAD -- . ':(exclude)tests/browser/arena.spec.cjs' ':(exclude).github/workflows/player-pages.yml'; then
             trait_ui=true
           fi
           echo "trait_ui=$trait_ui" >> "$GITHUB_OUTPUT"
