@@ -675,6 +675,17 @@ for(const [width,height,touch] of [[1366,768,false],[430,900,true]]){
    await expect(portal.locator('#sbArenaMode')).toBeVisible();
    await expect(portal.locator('#sbArenaHistory')).toBeVisible();
    await expect(portal.locator('#sbArenaBuild')).toBeVisible();
+   const piles=grid.locator('.sb-arena-stack');
+   await expect(piles).toHaveCount(8);
+   const order=await portal.evaluate(el=>Array.from(el.children).map(node=>node.className||node.id));
+   expect(order.indexOf('sb-portal-controls')).toBeLessThan(order.indexOf('sbArenaFactions'));
+   const covers=await piles.evaluateAll(async nodes=>Promise.all(nodes.map(async node=>{
+    const face=node.style.getPropertyValue('--face').match(/"([^"]+)"/)?.[1];
+    const image=new Image();image.src=face;await image.decode();
+    return image.naturalWidth>0;
+   })));
+   expect(covers).toEqual(Array(8).fill(true));
+   if(!touch)await expect(portal.locator('#sbArenaBuild')).toBeInViewport();
    await page.screenshot({path:'test-results/arena-portal/portal-'+width+'x'+height+'.png'});
   }finally{await context.close()}
  });

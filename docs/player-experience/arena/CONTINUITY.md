@@ -266,3 +266,6 @@ Inventário estático do HTML/controlador: saída, qualidade gráfica, compra de
 
 ### PE-ARENA-PORTAL-001
 Portal shows eight official banners in two rows of four. Faction identity and provisional verified decks are separate. Saved decks remain selectable and the opponent receives its own explicit faction/deck pair. The selected banner uses the existing B06.2 pass control. See queue for CI, captures and Beta publication.
+
+### PE-ARENA-PORTAL-001 — correção da matriz visual
+Oito painéis com bandeiras oficiais e pilhas ilustrativas da galeria, seletores acima e três ações abaixo. A arte das pilhas é independente dos baralhos de jogo. Use as capturas desktop e móvel vinculadas na fila para homologação visual.
