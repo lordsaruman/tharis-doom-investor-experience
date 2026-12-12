@@ -1052,9 +1052,13 @@ test('Library projection appears in gallery and preserves fixed Arena rendering'
  const image=hand.locator('img');
  await expect(image).toHaveAttribute('src',selected.field);
  await expect(image).toHaveAttribute('data-complete-src',selected.complete);
- await page.locator('#tdPassFlag').click();
- await expect(battle).toHaveAttribute('data-busy','false');
+ for(let round=0;round<3 && await hand.getAttribute('data-affordable')!=='true';round++){
+  await page.locator('#tdPassFlag').click();
+  await expect(battle).toHaveAttribute('data-busy','false');
+ }
+ await expect(hand).toHaveAttribute('data-affordable','true');
  await hand.click();
+ await expect(hand).toHaveAttribute('aria-pressed','true');
  const field=battle.locator('[aria-label="Seu campo"] .td-arena-slot').first();
  await field.click();
  await expect(field).toHaveAttribute('data-filled','true');
