@@ -294,3 +294,9 @@ Zoom 100–150%, pan limitado à extensão ampliada, efeitos e ambos estandartes
 
 ### PE-ARENA-INDICATORS-LAYOUT-001
 A mão exibe custo no topo direito. Campo: vida no topo esquerdo, custo no direito, ataque e defesa na base. A arte e os indicadores compartilham o contêiner animado; câmera, regras e informações ocultas preservadas. Entrega isolada até liberar a reserva Beta.
+
+### PE-ARENA-CREATURE-FIELD-FRAME-001
+
+Campo usa a arte fieldImage do registro verificado e sobrepõe a moldura homologada, blob 220cecb94791827711470c81e34afc235cbe021b. Os números continuam dinâmicos e a Vida mantém a coloração da partida. A inspeção e a mão conservam o Completo; cartas sem Campo ou com imagem inválida usam a representação anterior. As regras, a câmera e o contêiner de animação permanecem os existentes. O catálogo ainda não recebe cartas da Forja por sincronização automática; quando o feed aprovado fornecer fieldImage, o consumidor já está preparado.
+
+Validação local: 12 testes relacionados ao catálogo, estado, sessão e modificadores; fixture Chromium de centros, cor da Vida e tamanho constante em zoom 150%. Preparado em branch isolada a partir de 64ef691; promoção Beta condicionada à reconciliação da reserva de preview/arena-pve.

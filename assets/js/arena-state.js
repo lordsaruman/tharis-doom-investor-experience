@@ -7,7 +7,7 @@ function integer(value,name,min,max){
 }
 function creature(card){
  if(!card||typeof card.id!=="string"||!card.id.trim())throw new TypeError("card.id");
- return Object.freeze({id:card.id,name:String(card.name||card.id),cost:integer(card.cost,"cost",0,10),attack:integer(card.attack,"attack",0,10),defense:integer(card.defense,"defense",0,10),life:integer(card.life,"life",1,10),...(Array.isArray(card.traits)?{traits:Object.freeze(card.traits.slice())}:{})});
+ return Object.freeze({id:card.id,name:String(card.name||card.id),cost:integer(card.cost,"cost",0,10),attack:integer(card.attack,"attack",0,10),defense:integer(card.defense,"defense",0,10),life:integer(card.life,"life",1,10),...(typeof card.fieldImage==="string"?{fieldImage:card.fieldImage}:{}),...(Array.isArray(card.traits)?{traits:Object.freeze(card.traits.slice())}:{})});
 }
 function participant(id,deck){
  if(!Array.isArray(deck))throw new TypeError("deck");
