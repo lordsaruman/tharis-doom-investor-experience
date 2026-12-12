@@ -973,3 +973,17 @@ test('official traits and life colors in browser session',async({page})=>{
  return {attack:deb.attack,defense:deb.defense,negative,damaged,healed,red,green};
  });expect(result).toEqual({attack:1,defense:2,negative:'negative',damaged:8,healed:10,red:'rgb(255, 81, 81)',green:'rgb(101, 232, 117)'});
 });
+
+test('trait test deck available without collection changes',async({page})=>{
+ await page.goto('http://127.0.0.1:8765/index.html');
+ const before=await page.evaluate(()=>sessionStorage.getItem('tharis-demo-decks'));
+ await page.locator('nav a[href="#arena"]').click();
+ await page.locator('#sbArenaDeck').selectOption('traits');
+ await expect(page.locator('#sbArenaPrepare')).toBeEnabled();
+ expect(await page.evaluate(()=>sessionStorage.getItem('tharis-demo-decks'))).toBe(before);
+ await page.locator('#sbArenaMode').selectOption('free');
+ await page.locator('#sbArenaPrepare').click();
+ await expect(page.locator('#tdBattle')).toBeVisible();
+ await expect(page.locator('#tdBattle')).toHaveAttribute('data-busy','false',{timeout:30000});
+ await page.locator('#tdBattleExit').click();
+});
