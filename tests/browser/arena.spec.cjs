@@ -1026,3 +1026,45 @@ test('DEBILITAR official combat through field controls',async({page})=>{
  await page.keyboard.up('Enter');
  await page.locator('#tdBattleExit').click();
 });
+
+test('Library projection appears in gallery and preserves fixed Arena rendering',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.goto('http://127.0.0.1:8765/index.html#galeria');
+ await page.waitForFunction(()=>window.tharisEnterArena&&window.tharisLegacyPublicCards);
+ const selected=await page.evaluate(async()=>{
+  const files=await Promise.all([
+   fetch('assets/arena-creature-catalog.snapshot.json').then(r=>r.json()),
+   fetch('assets/arena-creature-catalog.library.json').then(r=>r.json())
+  ]);
+  const prior=new Set(files[0].records.map(x=>x.image));
+  const shared=files[1].records.find(x=>x.completeImage&&prior.has(x.image)&&x.cost<=3);
+  if(!shared)throw Error('No comparable Library creature');
+  const row=window.tharisPublicCards.find(x=>x[1]===shared.image);
+  const im=new Image();im.src=window.tharisGallerySource(row[1]);await im.decode();
+  return {id:shared.image,field:shared.fieldImage,complete:'assets/galeria/cartas/'+shared.completeImage};
+ });
+ const open=mode=>page.evaluate(async({mode,id})=>{
+  await window.tharisEnterArena({name:'Library regression',cards:Array(10).fill(id)},{name:'Tester'},{mode});
+ },{mode,id:selected.id});
+ const battle=page.locator('#tdBattle'),hand=battle.locator('#tdBattleHand button').first();
+ await open('free');
+ await expect(battle).toHaveAttribute('data-busy','false');
+ const image=hand.locator('img');
+ await expect(image).toHaveAttribute('src',selected.field);
+ await expect(image).toHaveAttribute('data-complete-src',selected.complete);
+ await page.locator('#tdPassFlag').click();
+ await expect(battle).toHaveAttribute('data-busy','false');
+ await hand.click();
+ const field=battle.locator('[aria-label="Seu campo"] .td-arena-slot').first();
+ await field.click();
+ await expect(field).toHaveAttribute('data-filled','true');
+ await expect(field.locator('img').first()).toHaveAttribute('src',selected.field);
+ await field.locator('img').first().evaluate(im=>im.dispatchEvent(new Event('error')));
+ await expect(field.locator('img').first()).toHaveAttribute('src',selected.complete);
+ await page.locator('#tdBattleExit').click();
+ await expect(battle).not.toBeVisible();
+ await open('tutorial');
+ await expect(battle).toHaveAttribute('data-mode','tutorial');
+ await expect(hand.locator('img')).not.toHaveAttribute('data-complete-src',/library-/);
+ await expect(battle.locator('[aria-label="Seu campo"] [data-filled="true"]')).toHaveCount(0);
+});

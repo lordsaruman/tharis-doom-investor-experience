@@ -1,0 +1,14 @@
+name: Library Arena N3
+on:
+  push:
+    branches: [codex/library-github-001-arena-n3]
+permissions:
+  contents: read
+concurrency:
+  group: library-arena-n3-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  engine:
+    uses: ./.github/workflows/arena-pve-tests.yml
+  browser:
+    uses: ./.github/workflows/arena-browser.yml
