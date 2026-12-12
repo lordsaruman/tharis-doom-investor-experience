@@ -423,7 +423,7 @@ test('hand glow follows supplies and the active turn', async ({page}) => {
 
  await pass.click();
  await idle();
- await expect(supplies).toHaveText('3 / 3');
+ await expect(supplies).toHaveText('3');
  await expect(hand.first()).toHaveAttribute('data-affordable','true');
  await expect(hand.last()).toHaveAttribute('data-affordable','true');
  await page.mouse.move(1,1);
