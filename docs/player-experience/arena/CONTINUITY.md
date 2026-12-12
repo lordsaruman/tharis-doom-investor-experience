@@ -291,3 +291,6 @@ Correção direta ChatGPT 95f3137bb6bd68d84aeab26b080eb496242b72b2: CSS legado d
 
 ### Camera — revisão visual solicitada
 Zoom 100–150%, pan limitado à extensão ampliada, efeitos e ambos estandartes vinculados à câmera, ocultação das sobreposições legadas de bandeiras. Teste Chromium específico atualizado. CI, Pages e homologação visual pendentes.
+
+### PE-ARENA-INDICATORS-LAYOUT-001
+A mão exibe custo no topo direito. Campo: vida no topo esquerdo, custo no direito, ataque e defesa na base. A arte e os indicadores compartilham o contêiner animado; câmera, regras e informações ocultas preservadas. Entrega isolada até liberar a reserva Beta.

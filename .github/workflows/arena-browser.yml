@@ -1,6 +1,11 @@
 name: Arena browser regression
 on:
   workflow_dispatch:
+    inputs:
+      grep:
+        description: Playwright test name filter for targeted N2 validation
+        type: string
+        default: ''
   workflow_call:
     inputs:
       grep:

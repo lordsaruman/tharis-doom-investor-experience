@@ -40,7 +40,7 @@ test('combat animation, persistent damage and clean reopen',async({page})=>{
  const fixed=enemy.nth(index);
  const before=Number(await fixed.getAttribute('data-life'));
  await target.click();
- await expect(dialog.locator('.td-combat-fx').first()).toBeAttached({timeout:5000});
+ await expect(dialog.locator('.td-combat-fx.td-card-visual [data-stat=life]')).toHaveCount(1,{timeout:5000});
  await expect(dialog.locator('.td-b01-response[data-kind="impact"]')).toBeAttached();await expect(dialog.locator('.td-b01-response')).toHaveCSS('pointer-events','none');
  await idle();await expect(dialog.locator('.td-arena-flight')).toHaveCount(0);await expect(dialog.locator('.td-b01-response')).toHaveCount(0);
  const after=await fixed.getAttribute('data-life');expect(after===''||Number(after)<before).toBeTruthy();
@@ -105,7 +105,7 @@ test('exit during combat flight and clean reopen',async({page})=>{
  const fixed=enemy.nth(index);
  const before=Number(await fixed.getAttribute('data-life'));
  await target.click();
- await expect(dialog.locator('.td-combat-fx').first()).toBeAttached({timeout:5000});
+ await expect(dialog.locator('.td-combat-fx.td-card-visual [data-stat=life]')).toHaveCount(1,{timeout:5000});
  await page.evaluate(()=>document.getElementById('tdBattle').close());
  await expect(dialog).not.toBeVisible();await expect(dialog.locator('.td-arena-flight')).toHaveCount(0);
  await open();await idle();await expect(dialog.locator('[aria-label="Seu campo"] [data-filled="true"]')).toHaveCount(0);
@@ -430,7 +430,7 @@ test('hand glow follows supplies and the active turn', async ({page}) => {
  await page.mouse.move(1,1);
  for(const card of [hand.first(),hand.last()]){
   expect(await card.evaluate(el=>el.matches(':hover'))).toBe(false);
-  await expect(card.locator('img')).toHaveCSS('outline-color','rgb(164, 255, 101)');
+  await expect(card.locator('.td-card-visual')).toHaveCSS('outline-color','rgb(164, 255, 101)');
   await expect(card.locator('img')).toHaveCSS('outline-width','2px');
   await expect(card.locator('img')).toHaveCSS('box-shadow',/rgb\(140, 255, 69\)/);
  }
@@ -464,8 +464,8 @@ for(const touch of [false,true]){
    const preview=dialog.locator('#tdBattlePreview');
    if(touch)await card.tap();else await card.click();
    await expect(card).toHaveAttribute('aria-pressed','true');
-   await expect(card.locator('img')).toHaveCSS('outline-color','rgb(245, 206, 108)');
-   await expect(card.locator('img')).toHaveCSS('translate','0px -8px');
+   await expect(card.locator('.td-card-visual')).toHaveCSS('outline-color','rgb(245, 206, 108)');
+   await expect(card.locator('.td-card-visual')).toHaveCSS('translate','0px -8px');
    if(touch){
     const cdp=await context.newCDPSession(page);
     const box=await card.boundingBox();
@@ -908,4 +908,49 @@ test('camera zoom, constant orbs, pan, pinch, banner and reset',async({page})=>{
  await session.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:pinchPoint.x-15,y:pinchPoint.y,id:1},{x:pinchPoint.x+15,y:pinchPoint.y,id:2}]});
  await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
  await expect(range).toHaveValue('150');await d.getByRole('button',{name:'Centralizar'}).click();await expect(range).toHaveValue('100');expect(errors).toEqual([]);
+});
+
+test('indicator layout: hand cost, field corners and synchronized motion',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.goto('http://127.0.0.1:8765/index.html');
+ await page.evaluate(async()=>{
+  const {records}=await fetch('assets/arena-creature-catalog.snapshot.json').then(r=>r.json());
+  const cheap=records.reduce((a,b)=>a.cost<b.cost?a:b);
+  await window.tharisEnterArena({name:'Indicators',cards:Array(20).fill(cheap.image)},{name:'Tester'},{mode:'free'});
+ });
+ const arena=page.locator('#tdBattle'),hand=arena.locator('#tdBattleHand button'),pass=arena.locator('#tdPassFlag');
+ const idle=()=>expect(arena).toHaveAttribute('data-busy','false');
+ await idle();
+ await expect(hand.first().locator('[data-stat]')).toHaveCount(1);
+ await expect(hand.first().locator('[data-stat="cost"]')).toBeVisible();
+ await expect(arena.locator('.td-arena-enemy [data-stat]')).toHaveCount(0);
+ await pass.click();await idle();
+ await hand.last().click();
+ const slot=arena.locator('[aria-label="Seu campo"] button').first();
+ await slot.click();await idle();
+ await expect(slot.locator('[data-stat]')).toHaveCount(4);
+ await expect(slot.locator('[data-stat="life"]')).toHaveText(await slot.getAttribute('data-life'));
+ const corners=await slot.evaluate(node=>{
+  const b=node.querySelector('img').getBoundingClientRect();
+  return Object.fromEntries([...node.querySelectorAll('[data-stat]')].map(orb=>{
+   const o=orb.getBoundingClientRect();
+   return [orb.dataset.stat,[(o.x+o.width/2)<(b.x+b.width/2),(o.y+o.height/2)<(b.y+b.height/2)]];
+  }));
+ });
+ expect(corners).toEqual({life:[true,true],cost:[false,true],attack:[true,false],defense:[false,false]});
+ await pass.click();await idle();
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ const movement=await slot.locator('.td-card-visual').evaluate(node=>{
+  const animation=node.getAnimations().find(a=>a.animationName==='tdCombatHover');
+  if(!animation)return null;
+  animation.pause();
+  const measure=time=>{
+   animation.currentTime=time;
+   return ['img','[data-stat=life]'].map(sel=>node.querySelector(sel).getBoundingClientRect().y);
+  };
+  const first=measure(0),second=measure(1400);return second.map((y,i)=>y-first[i]);
+ });
+ expect(movement).not.toBeNull();
+ expect(Math.abs(movement[0])).toBeGreaterThan(4);
+ expect(movement[0]).toBeCloseTo(movement[1],1);
 });
