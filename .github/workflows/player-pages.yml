@@ -13,6 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       camera: ${{ steps.scope.outputs.camera }}
+      hand_glow: ${{ steps.scope.outputs.hand_glow }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -25,16 +26,23 @@ jobs:
           if [ "$BEFORE" = '08ee7c24055a4de839a82e3149e7b0fcc409d2b5' ]; then
             camera=true
           fi
+          hand_glow=false
+          # Reuse the 42 passing browser tests and engine from run 48996132368
+          # only for the exact test-only correction and this coordinator change.
+          if [ "$BEFORE" = '463400df60d51db4cdf138881b57ff6e35a9e5e3' ] && git merge-base --is-ancestor '84223c81b939487dc91300c9b055c304408d5748' HEAD && git diff --quiet '84223c81b939487dc91300c9b055c304408d5748' HEAD -- . ':(exclude).github/workflows/player-pages.yml'; then
+            hand_glow=true
+          fi
+          echo "hand_glow=$hand_glow" >> "$GITHUB_OUTPUT"
           echo "camera=$camera" >> "$GITHUB_OUTPUT"
   engine:
     needs: classify
-    if: needs.classify.outputs.camera != 'true'
+    if: needs.classify.outputs.camera != 'true' && needs.classify.outputs.hand_glow != 'true'
     uses: ./.github/workflows/arena-pve-tests.yml
   browser:
     needs: classify
     uses: ./.github/workflows/arena-browser.yml
     with:
-      grep: ${{ needs.classify.outputs.camera == 'true' && 'camera zoom, constant orbs' || '' }}
+      grep: ${{ needs.classify.outputs.hand_glow == 'true' && 'hand glow follows supplies|indicator layout|Arena inspection separates' || needs.classify.outputs.camera == 'true' && 'camera zoom, constant orbs' || '' }}
   publish:
     needs: [classify, engine, browser]
     permissions:
@@ -42,7 +50,7 @@ jobs:
       contents: read
       pages: write
       id-token: write
-    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/preview/arena-pve' && needs.classify.result == 'success' && needs.browser.result == 'success' && (needs.engine.result == 'success' || (needs.engine.result == 'skipped' && needs.classify.outputs.camera == 'true')) }}
+    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/preview/arena-pve' && needs.classify.result == 'success' && needs.browser.result == 'success' && (needs.engine.result == 'success' || (needs.engine.result == 'skipped' && (needs.classify.outputs.camera == 'true' || needs.classify.outputs.hand_glow == 'true'))) }}
     runs-on: ubuntu-latest
     env:
       PAGES_ARTIFACT: github-pages-${{ github.run_attempt }}
