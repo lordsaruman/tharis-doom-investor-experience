@@ -15,6 +15,7 @@ jobs:
       camera: ${{ steps.scope.outputs.camera }}
       hand_glow: ${{ steps.scope.outputs.hand_glow }}
       trait_fix: ${{ steps.scope.outputs.trait_fix }}
+      trait_ui: ${{ steps.scope.outputs.trait_ui }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,18 +38,23 @@ jobs:
           if [ "$BEFORE" = '26b15350bccead97bd0e48bcfa76c1d52d9fddc4' ] && git diff --quiet "$BEFORE" HEAD -- . ':(exclude)tests/browser/arena.spec.cjs' ':(exclude).github/workflows/player-pages.yml'; then
             trait_fix=true
           fi
+          trait_ui=false
+          if [ "$BEFORE" = '6ca0f7665d2740b6bca2d8fbfad803ea17c88fa1' ] && git diff --quiet "$BEFORE" HEAD -- . ':(exclude)tests/browser/arena.spec.cjs' ':(exclude).github/workflows/player-pages.yml'; then
+            trait_ui=true
+          fi
+          echo "trait_ui=$trait_ui" >> "$GITHUB_OUTPUT"
           echo "trait_fix=$trait_fix" >> "$GITHUB_OUTPUT"
           echo "hand_glow=$hand_glow" >> "$GITHUB_OUTPUT"
           echo "camera=$camera" >> "$GITHUB_OUTPUT"
   engine:
     needs: classify
-    if: needs.classify.outputs.camera != 'true' && needs.classify.outputs.hand_glow != 'true' && needs.classify.outputs.trait_fix != 'true'
+    if: needs.classify.outputs.camera != 'true' && needs.classify.outputs.hand_glow != 'true' && needs.classify.outputs.trait_fix != 'true' && needs.classify.outputs.trait_ui != 'true'
     uses: ./.github/workflows/arena-pve-tests.yml
   browser:
     needs: classify
     uses: ./.github/workflows/arena-browser.yml
     with:
-      grep: ${{ needs.classify.outputs.trait_fix == 'true' && 'player swap preserves instance identities|official traits and life colors' || needs.classify.outputs.hand_glow == 'true' && 'hand glow follows supplies|indicator layout|Arena inspection separates' || needs.classify.outputs.camera == 'true' && 'camera zoom, constant orbs' || '' }}
+      grep: ${{ needs.classify.outputs.trait_ui == 'true' && 'DEBILITAR official combat through field controls' || needs.classify.outputs.trait_fix == 'true' && 'player swap preserves instance identities|official traits and life colors' || needs.classify.outputs.hand_glow == 'true' && 'hand glow follows supplies|indicator layout|Arena inspection separates' || needs.classify.outputs.camera == 'true' && 'camera zoom, constant orbs' || '' }}
   publish:
     needs: [classify, engine, browser]
     permissions:
@@ -56,7 +62,7 @@ jobs:
       contents: read
       pages: write
       id-token: write
-    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/preview/arena-pve' && needs.classify.result == 'success' && needs.browser.result == 'success' && (needs.engine.result == 'success' || (needs.engine.result == 'skipped' && (needs.classify.outputs.camera == 'true' || needs.classify.outputs.hand_glow == 'true' || needs.classify.outputs.trait_fix == 'true'))) }}
+    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/preview/arena-pve' && needs.classify.result == 'success' && needs.browser.result == 'success' && (needs.engine.result == 'success' || (needs.engine.result == 'skipped' && (needs.classify.outputs.camera == 'true' || needs.classify.outputs.hand_glow == 'true' || needs.classify.outputs.trait_fix == 'true' || needs.classify.outputs.trait_ui == 'true'))) }}
     runs-on: ubuntu-latest
     env:
       PAGES_ARTIFACT: github-pages-${{ github.run_attempt }}

@@ -987,3 +987,28 @@ test('trait test deck available without collection changes',async({page})=>{
  await expect(page.locator('#tdBattle')).toHaveAttribute('data-busy','false',{timeout:30000});
  await page.locator('#tdBattleExit').click();
 });
+
+test('DEBILITAR official combat through field controls',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.route(/\/assets\/js\/arena-session\.js(?:\?.*)?$/,async route=>{
+ const response=await route.fetch(),source=await response.text();
+ const marker='case "start":events=rules.startMatch(state);break;';
+ if(!source.includes(marker))throw Error('session fixture marker missing');
+ await route.fulfill({response,body:source.replace('const state=rules.createState(config),guide=','const state=rules.createState({...config,firstPlayer:"player"}),guide=').replace(marker,'case "start":events=rules.startMatch(state);for(const side of ["player","enemy"]){const card=state.players[side].hand.shift();state.players[side].field[0]={card,life:card.life,ready:true,shadows:false};}break;')});
+ });
+ await page.goto('http://127.0.0.1:8765/index.html');
+ await page.evaluate(()=>window.tharisEnterArena({name:'DEBILITAR',cards:Array(10).fill('5b6dd351-5e31-44c0-9e18-a169e7176528.webp'),opponent:{cards:Array(10).fill('2068d85d-8689-42d8-bd41-c5c658f3640b.webp')}},{name:'Tester'},{mode:'free'}));
+ const d=page.locator('#tdBattle'),own=d.locator('[aria-label="Seu campo"] .td-arena-slot').first(),enemy=d.locator('[aria-label="Campo adversário"] .td-arena-slot').first();
+ await expect(d).toHaveAttribute('data-busy','false',{timeout:30000});
+ await expect(own).toHaveAttribute('data-ready','true');
+ await own.click();await enemy.click();
+ await expect(d).toHaveAttribute('data-busy','false',{timeout:30000});
+ await expect(enemy.locator('[data-stat=attack]')).toHaveText('1');
+ await expect(enemy.locator('[data-stat=defense]')).toHaveText('2');
+ await expect(enemy.locator('[data-stat=life]')).toHaveAttribute('data-condition','negative');
+ await enemy.focus();await page.keyboard.down('Enter');
+ await expect(page.locator('#tdInspectStats')).toBeVisible();
+ await expect(page.locator('#tdInspectStats')).toContainText('ATQ 1 · DEF 2');
+ await page.keyboard.up('Enter');
+ await page.locator('#tdBattleExit').click();
+});
