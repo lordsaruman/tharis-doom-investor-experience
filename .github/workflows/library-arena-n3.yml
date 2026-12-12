@@ -11,4 +11,4 @@ jobs:
   browser:
     uses: ./.github/workflows/arena-browser.yml
     with:
-      grep: 'Library projection appears'
+      grep: 'portal validates deck|portal profile selection|B03 interaction|player swap using mouse|Portal faction|B06.3 cloth|portal.*persist|Library projection appears'

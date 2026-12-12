@@ -236,7 +236,7 @@ test('B01 graphics comparative frame measurements',async({page})=>{
  await page.locator('#tdBattleExit').click();
 });
 
- test('portal validates deck and enters free battle through UI',async({page})=>{await page.goto('http://127.0.0.1:8765/index.html');await page.evaluate(()=>{const spell=window.tharisPublicCards.find(c=>c[0]==='Animar os Mortos')[1];sessionStorage.setItem('tharis-demo-decks',JSON.stringify([{name:'Incompatível',cards:Array(10).fill(spell)}]));sessionStorage.setItem('tharis-demo-shop',JSON.stringify({collection:Array(10).fill(spell)}));});await page.locator('nav a[href="#arena"]').click();await expect(page.locator('#sbArenaPrepare')).toBeEnabled();await page.locator('#sbArenaDeck').selectOption('1');await expect(page.locator('#sbArenaPrepare')).toBeDisabled();await page.locator('#sbArenaDeck').selectOption('0');await page.locator('#sbArenaMode').selectOption('free');await page.locator('#sbArenaPrepare').click();await expect(page.locator('#tdBattle')).toBeVisible();await expect(page.locator('#tdBattle')).toHaveAttribute('data-busy','false',{timeout:20000});await page.locator('#tdBattleExit').click();});
+ test('portal validates deck and enters free battle through UI',async({page})=>{await page.goto('http://127.0.0.1:8765/index.html');await page.evaluate(()=>{const spell=window.tharisPublicCards.find(c=>c[0]==='Animar os Mortos')[1];sessionStorage.setItem('tharis-demo-decks',JSON.stringify([{name:'Incompatível',cards:Array(10).fill(spell)}]));sessionStorage.setItem('tharis-demo-shop',JSON.stringify({collection:Array(10).fill(spell)}));});await page.locator('nav a[href="#arena"]').click();await page.locator('#tdCinematicPrepare').click();await expect(page.locator('#sbArenaPrepare')).toBeEnabled();await page.locator('#sbArenaDeck').selectOption('1');await expect(page.locator('#sbArenaPrepare')).toBeDisabled();await page.locator('#sbArenaDeck').selectOption('0');await page.locator('#sbArenaMode').selectOption('free');await page.locator('#sbArenaPrepare').click();await expect(page.locator('#tdBattle')).toBeVisible();await expect(page.locator('#tdBattle')).toHaveAttribute('data-busy','false',{timeout:20000});await page.locator('#tdBattleExit').click();});
 
 test('player swap preserves instance identities and consumes both actions',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});
@@ -336,7 +336,7 @@ test('B03 interaction: cancellation, legal reposition cues and unavailable swap'
  await expect(d.locator('.td-placement-ready,.td-attack-selected,.td-attack-ready')).toHaveCount(0);
  expect(await page.evaluate(()=>window.__swapTrace.length)).toBe(selectionBefore);
  const a=await own.nth(0).getAttribute('data-instance-id'),b=await own.nth(1).getAttribute('data-instance-id');expect(a).toBeTruthy();expect(b).toBeTruthy();expect(a).not.toBe(b);
- await own.nth(0).click();await expect(own.nth(1)).toHaveClass(/td-placement-ready/);await own.nth(1).click();await idle();
+ await own.nth(0).click();await expect(own.nth(1)).toHaveClass(/td-placement-ready/);await own.nth(1).click();await page.locator('#tdSwapConfirm button[value=confirm]').click();await idle();
  await expect(own.nth(0)).toHaveAttribute('data-instance-id',b);await expect(own.nth(1)).toHaveAttribute('data-instance-id',a);
  await expect(own.nth(0)).toHaveAttribute('data-ready','false');await expect(own.nth(1)).toHaveAttribute('data-ready','false');
  await expect(d).toHaveAttribute('data-last-reposition','creatures.swapped');await expect(d).toHaveAttribute('data-reposition-side','player');
@@ -344,7 +344,7 @@ test('B03 interaction: cancellation, legal reposition cues and unavailable swap'
 });
 
 
-test('portal profile selection and tutorial isolation',async({page})=>{await page.emulateMedia({reducedMotion:'reduce'});await page.goto('http://127.0.0.1:8765/index.html');await page.locator('nav a[href="#arena"]').click();const mode=page.locator('#sbArenaMode'),profile=page.locator('#sbArenaProfile'),d=page.locator('#tdBattle');await expect(mode).toHaveValue('tutorial');await expect(profile).toBeHidden();await expect(profile).toBeDisabled();await mode.selectOption('free');await expect(profile).toBeVisible();await expect(profile).toHaveValue('balanced');await profile.selectOption('offensive');await page.locator('#sbArenaPrepare').click();await expect(d).toHaveAttribute('data-ai-profile','offensive');await expect(d).toHaveAttribute('data-busy','false');await page.locator('#tdBattleExit').click();await page.locator('nav a[href="#arena"]').click();await mode.selectOption('tutorial');await expect(profile).toBeHidden();await page.locator('#sbArenaPrepare').click();await expect(d).toHaveAttribute('data-ai-profile','balanced');await expect(d).toHaveAttribute('data-mode','tutorial');});
+test('portal profile selection and tutorial isolation',async({page})=>{await page.emulateMedia({reducedMotion:'reduce'});await page.goto('http://127.0.0.1:8765/index.html');await page.locator('nav a[href="#arena"]').click();await page.locator('#tdCinematicPrepare').click();const mode=page.locator('#sbArenaMode'),profile=page.locator('#sbArenaProfile'),d=page.locator('#tdBattle');await expect(mode).toHaveValue('tutorial');await expect(profile).toBeHidden();await expect(profile).toBeDisabled();await mode.selectOption('free');await expect(profile).toBeVisible();await expect(profile).toHaveValue('balanced');await profile.selectOption('offensive');await page.locator('#sbArenaPrepare').click();await expect(d).toHaveAttribute('data-ai-profile','offensive');await expect(d).toHaveAttribute('data-busy','false');await page.locator('#tdBattleExit').click();await page.locator('nav a[href="#arena"]').click();await page.locator('#tdCinematicPrepare').click();await mode.selectOption('tutorial');await expect(profile).toBeHidden();await page.locator('#sbArenaPrepare').click();await expect(d).toHaveAttribute('data-ai-profile','balanced');await expect(d).toHaveAttribute('data-mode','tutorial');});
 
 
 test('player swap using mouse preserves instance identities and consumes both actions',async({page})=>{
@@ -362,7 +362,7 @@ test('player swap using mouse preserves instance identities and consumes both ac
  await pass.click();await idle();
  console.log('SWAP_TRACE',JSON.stringify(await page.evaluate(()=>window.__swapTrace)));await expect(own.nth(0)).toHaveAttribute('data-ready','true');await expect(own.nth(1)).toHaveAttribute('data-ready','true');
  const a=await own.nth(0).getAttribute('data-instance-id'),b=await own.nth(1).getAttribute('data-instance-id');expect(a).toBeTruthy();expect(b).toBeTruthy();expect(a).not.toBe(b);
- await own.nth(0).click();await own.nth(1).click();await idle();
+ await own.nth(0).click();await own.nth(1).click();await page.locator('#tdSwapConfirm button[value=confirm]').click();await idle();
  await expect(own.nth(0)).toHaveAttribute('data-instance-id',b);await expect(own.nth(1)).toHaveAttribute('data-instance-id',a);
  await expect(own.nth(0)).toHaveAttribute('data-ready','false');await expect(own.nth(1)).toHaveAttribute('data-ready','false');
  await expect(d).toHaveAttribute('data-last-reposition','creatures.swapped');await expect(d).toHaveAttribute('data-reposition-side','player');
@@ -625,7 +625,7 @@ test('Portal faction flags bind explicit player and opponent decks',async({page}
  });
  const portal=page.locator('#sbArena'),flags=portal.locator('#sbArenaFactions button');
  const arena=page.locator('#tdBattle'),pass=arena.locator('#tdPassFlag');
- const open=()=>page.locator('nav a[href="#arena"]').click();
+ const open=async()=>{await page.locator('nav a[href="#arena"]').click();await page.locator('#tdCinematicPrepare').click();};
  await open();
  await expect(flags).toHaveCount(8);
  await expect(flags.locator('span')).toHaveText(['Baator',"Baldur's Gate",'Caras Galadhon','Kalassiria','Monte Celestia','Thay','Yalugoth','Moiras']);
@@ -663,7 +663,7 @@ for(const [width,height,touch] of [[1366,768,false],[430,900,true]]){
   try{
    const page=await context.newPage();
    await page.goto('http://127.0.0.1:8765/index.html');
-   await page.locator('nav a[href="#arena"]').click();
+   await page.locator('nav a[href="#arena"]').click();await page.locator('#tdCinematicPrepare').click();
    const portal=page.locator('#sbArena'),grid=portal.locator('#sbArenaFactions'),flags=grid.locator('button');
    await expect(flags).toHaveCount(8);
    const flag=flags.nth(2);
@@ -704,7 +704,7 @@ test('B06.3 cloth, supply coins, cosmetic back and one resonance per player turn
   OscillatorNode.prototype.start=function(...args){window.arenaTones++;return start.apply(this,args)};
  });
  await page.goto('http://127.0.0.1:8765/index.html');
- await page.locator('nav a[href="#arena"]').click();
+ await page.locator('nav a[href="#arena"]').click();await page.locator('#tdCinematicPrepare').click();
  const portal=page.locator('#sbArena'),arena=page.locator('#tdBattle'),back=portal.locator('#sbArenaBack');
  await expect(portal.locator('#sbArenaFactions img[data-cloth]')).toHaveCount(8);
  const cloth=portal.locator('.td-b063-cloth').first();
@@ -730,7 +730,7 @@ test('B06.3 cloth, supply coins, cosmetic back and one resonance per player turn
  expect(await arena.locator('.td-b063-enemy-cloth').evaluate(el=>getComputedStyle(el,'::after').animationName)).toBe('none');
  await arena.locator('#tdBattleExit').click();
  await page.reload();
- await page.locator('nav a[href="#arena"]').click();
+ await page.locator('nav a[href="#arena"]').click();await page.locator('#tdCinematicPrepare').click();
  await expect(back).toHaveValue('arcane');
  await expect(portal.locator('#sbArenaTurnSound')).toHaveCount(0);
  await page.evaluate(()=>localStorage.setItem('tharis-arena-cosmetics',JSON.stringify({back:'arcane',turnSound:false})));
@@ -980,7 +980,7 @@ test('official traits and life colors in browser session',async({page})=>{
 test('trait test deck available without collection changes',async({page})=>{
  await page.goto('http://127.0.0.1:8765/index.html');
  const before=await page.evaluate(()=>sessionStorage.getItem('tharis-demo-decks'));
- await page.locator('nav a[href="#arena"]').click();
+ await page.locator('nav a[href="#arena"]').click();await page.locator('#tdCinematicPrepare').click();
  await page.locator('#sbArenaDeck').selectOption('traits');
  await expect(page.locator('#sbArenaPrepare')).toBeEnabled();
  expect(await page.evaluate(()=>sessionStorage.getItem('tharis-demo-decks'))).toBe(before);
