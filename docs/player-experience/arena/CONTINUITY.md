@@ -272,3 +272,6 @@ Oito painéis com bandeiras oficiais e pilhas ilustrativas da galeria, seletores
 
 ### PE-ARENA-PORTAL-PLAQUE-002
 Plaquetas de facção reutilizam o arquivo original do Glossário `plaqueta-universal.webp` (blob 67ce43911be1868d13f9294d5fa22a0a71d2a606). CSS restrito aos nomes dos painéis; seleção existente preservada. CI e homologação pendentes.
+
+### PE-ARENA-B06-3-003
+B06.3.1–B06.3.5: estandartes com haste estática e tecido animado, cabeçalho do Portal, dez moedas por lado, versos locais Original/Brasa/Arcano e ressonância sintetizada no evento real de início do turno. B06.3.6: evidências integradas, capturas e publicação no registro canônico. Assets originais e plaqueta do Glossário preservados.

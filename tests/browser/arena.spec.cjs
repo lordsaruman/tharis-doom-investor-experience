@@ -390,7 +390,7 @@ test('hand glow follows supplies and the active turn', async ({page}) => {
  const supplies=dialog.locator('.td-independent-supplies.player').locator('span').first();
  const idle=()=>expect(dialog).toHaveAttribute('data-busy','false');
  await idle();
- await expect(supplies).toHaveText('1 / 1');
+ await expect(supplies).toHaveText('1');
  await expect(lit).toHaveCount(0);
  const unaffordable=hand.last();
  const hitbox=await unaffordable.boundingBox();
@@ -407,7 +407,7 @@ test('hand glow follows supplies and the active turn', async ({page}) => {
 
  await pass.click();
  await idle();
- await expect(supplies).toHaveText('2 / 2');
+ await expect(supplies).toHaveText('2');
  await expect(hand.first()).toHaveAttribute('data-affordable','false');
  const exactCost=hand.last();
  await expect(exactCost).toHaveAttribute('data-affordable','true');
@@ -416,7 +416,9 @@ test('hand glow follows supplies and the active turn', async ({page}) => {
  await exactCost.click();
  await dialog.locator('[aria-label="Seu campo"] .td-arena-slot').first().click();
  await idle();
- await expect(supplies).toHaveText('0 / 2');
+ await expect(supplies).toHaveText('0');
+ await expect(dialog.locator('.td-independent-supplies.player [data-coin="spent"]')).toHaveCount(2);
+ await expect(dialog.locator('.td-independent-supplies.player [data-coin="locked"]')).toHaveCount(8);
  await expect(lit).toHaveCount(0);
 
  await pass.click();
@@ -565,7 +567,7 @@ test('B06.2 panels and faction banners follow the Arena state',async({page})=>{
   if(id!=='moiras')await dialog.locator('#tdBattleExit').click();
  }
  await expect(dialog.locator('#tdB06TutorialProgress i')).toHaveCount(5);
- await expect(dialog.locator('.td-independent-supplies.player span').first()).toHaveText('1 / 1');
+ await expect(dialog.locator('.td-independent-supplies.player span').first()).toHaveText('1');
  await expect(dialog.locator('#tdB06Round')).toHaveText('1 / 15');
  await expect(dialog.locator('#tdB06Turn')).toHaveText('Seu turno');
  await expect(dialog.locator('#tdB06Turn')).toHaveCSS('background-image',/turno-azul/);
@@ -690,3 +692,44 @@ for(const [width,height,touch] of [[1366,768,false],[430,900,true]]){
   }finally{await context.close()}
  });
 }
+
+test('B06.3 cloth, supply coins, cosmetic back and one resonance per player turn',async({page})=>{
+ await page.addInitScript(()=>{
+  window.arenaTones=0;
+  const start=OscillatorNode.prototype.start;
+  OscillatorNode.prototype.start=function(...args){window.arenaTones++;return start.apply(this,args)};
+ });
+ await page.goto('http://127.0.0.1:8765/index.html');
+ await page.locator('nav a[href="#arena"]').click();
+ const portal=page.locator('#sbArena'),arena=page.locator('#tdBattle'),back=portal.locator('#sbArenaBack');
+ await expect(portal.locator('#sbArenaFactions img[data-cloth]')).toHaveCount(8);
+ const cloth=portal.locator('.td-b063-cloth').first();
+ await expect(cloth.locator('img')).toHaveCSS('transform','none');
+ expect(await cloth.evaluate(el=>getComputedStyle(el,'::after').animationName)).toBe('tdClothWave');
+ await back.selectOption('arcane');
+ await expect(portal.locator('#sbArenaBackPreview')).toHaveCSS('filter',/hue-rotate/);
+ await page.screenshot({path:'test-results/arena-portal/b06-3-portal-desktop.png'});
+ await portal.locator('#sbArenaPrepare').click();
+ await expect(arena).toHaveAttribute('data-busy','false');
+ await expect(arena).toHaveAttribute('data-back','arcane');
+ await expect(arena.locator('#tdDraw .td-pile-art')).toHaveCSS('filter',/hue-rotate/);
+ const player=arena.locator('.td-independent-supplies.player');
+ await expect(player.locator('[data-coin="available"]')).toHaveCount(1);
+ await expect(player.locator('[data-coin="locked"]')).toHaveCount(9);
+ await expect.poll(()=>page.evaluate(()=>window.arenaTones)).toBe(3);
+ await arena.locator('#tdPassFlag').click();
+ await expect(arena).toHaveAttribute('data-busy','false');
+ await expect.poll(()=>page.evaluate(()=>window.arenaTones)).toBe(6);
+ await expect(player.locator('[data-coin="available"]')).toHaveCount(2);
+ await page.screenshot({path:'test-results/b06-2/b06-3-arena-desktop.png'});
+ await page.emulateMedia({reducedMotion:'reduce'});
+ expect(await arena.locator('.td-b063-enemy-cloth').evaluate(el=>getComputedStyle(el,'::after').animationName)).toBe('none');
+ await arena.locator('#tdBattleExit').click();
+ await page.reload();
+ await page.locator('nav a[href="#arena"]').click();
+ await expect(back).toHaveValue('arcane');
+ await portal.locator('#sbArenaTurnSound').uncheck();
+ await portal.locator('#sbArenaPrepare').click();
+ await expect(arena).toHaveAttribute('data-busy','false');
+ expect(await page.evaluate(()=>window.arenaTones)).toBe(0);
+});
