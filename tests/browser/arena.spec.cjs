@@ -470,7 +470,7 @@ for(const touch of [false,true]){
     const box=await card.boundingBox();
     await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:box.x+box.width/2,y:box.y+box.height/2}]});
     await expect(preview).toBeVisible();
-    await expect(preview.locator('img')).toBeVisible();
+    await expect(preview.locator('#tdBattleLarge')).toBeVisible();
     await testInfo.attach('hold-preview-mobile',{body:await page.screenshot(),contentType:'image/png'});
     await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
    }else{
@@ -478,7 +478,7 @@ for(const touch of [false,true]){
     await page.mouse.move(box.x+box.width/2,box.y+box.height/2);
     await page.mouse.down();
     await expect(preview).toBeVisible();
-    await expect(preview.locator('img')).toBeVisible();
+    await expect(preview.locator('#tdBattleLarge')).toBeVisible();
     await testInfo.attach('hold-preview-desktop',{body:await page.screenshot(),contentType:'image/png'});
     await page.mouse.up();
    }
