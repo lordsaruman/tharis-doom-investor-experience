@@ -7,6 +7,18 @@
 #tdCinematicEntrance:not([open]) .td-cinematic-actions::before,#tdCinematicEntrance:not([open]) .td-cinematic-actions::after{animation-play-state:paused}
 @keyframes tdPortalFire{0%,100%{opacity:.3;transform:scaleY(.98)}35%{opacity:.85;transform:scaleY(1.02)}65%{opacity:.48}}
 @keyframes tdPortalMist{from{transform:translateX(-4%);opacity:.35}to{transform:translateX(4%);opacity:.8}}
-#tdCinematicEntrance .td-cinematic-actions{background-image:url(arena-portal-cinematic.png)}
+#tdCinematicEntrance .td-cinematic-actions{background-image:url(arena-portal-cinematic.png?v=motion2)}
 @media(prefers-reduced-motion:reduce){#tdCinematicEntrance .td-cinematic-actions::before,#tdCinematicEntrance .td-cinematic-actions::after{animation:none;opacity:.35}}
-@media(prefers-reduced-motion:no-preference){#tdCinematicEntrance .td-cinematic-actions::after{background-image:url(arena-portal-embers.svg),radial-gradient(ellipse at 20% 88%,#c5b8a020,transparent 28%),radial-gradient(ellipse at 80% 92%,#b6b2ac26,transparent 29%);background-size:100% 100%;background-repeat:no-repeat}}
+@media(prefers-reduced-motion:no-preference){#tdCinematicEntrance .td-cinematic-actions::after{background-image:url(arena-portal-embers.svg?v=motion2),radial-gradient(ellipse at 20% 88%,#c5b8a020,transparent 28%),radial-gradient(ellipse at 80% 92%,#b6b2ac26,transparent 29%);background-size:100% 100%;background-repeat:no-repeat}}
+
+
+/* Localized native-pixel motion, no external SVG image dependencies. */
+@media(prefers-reduced-motion:no-preference){
+#tdCinematicEntrance .td-cinematic-actions .td-motion-fire,
+#tdCinematicEntrance .td-cinematic-actions .td-motion-cloth{position:absolute;inset:0;pointer-events:none;z-index:1;background:url(arena-portal-cinematic.png?v=motion2) center/100% 100% no-repeat}
+#tdCinematicEntrance .td-motion-fire{clip-path:polygon(3.5% 68%,4.3% 61%,6.2% 56%,9.1% 57%,10.6% 63%,11.2% 68%,3.5% 68%,91.8% 68%,92.1% 62%,94.2% 56%,97% 57%,98.1% 63%,98.1% 68%,91.8% 68%);animation:tdFlamePixels .8s ease-in-out infinite alternate;mix-blend-mode:lighten}
+#tdCinematicEntrance .td-motion-cloth{clip-path:polygon(4.8% 42.5%,7.1% 46%,10.3% 53.8%,12.8% 46%,14.3% 41.7%,13.3% 50%,10.3% 58.4%,6.8% 50%,4.8% 42.5%,85.6% 41.7%,87.5% 46%,90.2% 53.8%,93.5% 46%,95.1% 42.5%,93.2% 50%,90.2% 58.4%,86.7% 50%,85.6% 41.7%);animation:tdClothPixels 4s ease-in-out infinite alternate}
+@keyframes tdFlamePixels{from{background-position:50% 50%;background-size:100% 100%;opacity:.4}to{background-position:50% 51%;background-size:100% 102%;opacity:.85}}
+@keyframes tdClothPixels{from{background-size:100% 100%;opacity:.65}to{background-size:100.35% 100.15%;opacity:.85}}
+#tdCinematicEntrance:not([open]) .td-motion-fire,#tdCinematicEntrance:not([open]) .td-motion-cloth{animation-play-state:paused}
+}
