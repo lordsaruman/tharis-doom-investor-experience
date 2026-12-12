@@ -12,6 +12,7 @@ jobs:
   classify:
     runs-on: ubuntu-latest
     outputs:
+      portal_reuse: ${{ steps.scope.outputs.portal_reuse }}
       camera: ${{ steps.scope.outputs.camera }}
       hand_glow: ${{ steps.scope.outputs.hand_glow }}
       trait_fix: ${{ steps.scope.outputs.trait_fix }}
@@ -26,6 +27,12 @@ jobs:
         env:
           BEFORE: ${{ github.event.before }}
         run: |
+          portal_reuse=false
+          # Exact N2-approved tree, except this publication coordinator. Run 49029436144: 3 passed.
+          if [ "$BEFORE" = '403299580ad999a6200632b6af6269a3ed8eaf22' ] && git merge-base --is-ancestor '745ed8bcbd385394fd33cf40cce349a5b07abf97' HEAD && git diff --quiet '745ed8bcbd385394fd33cf40cce349a5b07abf97' HEAD -- . ':(exclude).github/workflows/player-pages.yml'; then
+            portal_reuse=true
+          fi
+          echo "portal_reuse=$portal_reuse" >> "$GITHUB_OUTPUT"
           camera=false
           if [ "$BEFORE" = '08ee7c24055a4de839a82e3149e7b0fcc409d2b5' ]; then
             camera=true
@@ -60,10 +67,11 @@ jobs:
           echo "camera=$camera" >> "$GITHUB_OUTPUT"
   engine:
     needs: classify
-    if: needs.classify.outputs.camera != 'true' && needs.classify.outputs.hand_glow != 'true' && needs.classify.outputs.trait_fix != 'true' && needs.classify.outputs.trait_ui != 'true' && needs.classify.outputs.effects_ui != 'true' && needs.classify.outputs.forecast_ui != 'true'
+    if: needs.classify.outputs.portal_reuse != 'true' && needs.classify.outputs.camera != 'true' && needs.classify.outputs.hand_glow != 'true' && needs.classify.outputs.trait_fix != 'true' && needs.classify.outputs.trait_ui != 'true' && needs.classify.outputs.effects_ui != 'true' && needs.classify.outputs.forecast_ui != 'true'
     uses: ./.github/workflows/arena-pve-tests.yml
   browser:
     needs: classify
+    if: needs.classify.outputs.portal_reuse != 'true'
     uses: ./.github/workflows/arena-browser.yml
     with:
       grep: ${{ needs.classify.outputs.forecast_ui == 'true' && 'DEBILITAR official combat through field controls|player swap preserves instance identities|Arena inspection' || needs.classify.outputs.effects_ui == 'true' && 'DEBILITAR official combat through field controls|Arena inspection|combat|camera zoom' || needs.classify.outputs.trait_ui == 'true' && 'DEBILITAR official combat through field controls' || needs.classify.outputs.trait_fix == 'true' && 'player swap preserves instance identities|official traits and life colors' || needs.classify.outputs.hand_glow == 'true' && 'hand glow follows supplies|indicator layout|Arena inspection separates' || needs.classify.outputs.camera == 'true' && 'camera zoom, constant orbs' || '' }}
@@ -74,7 +82,7 @@ jobs:
       contents: read
       pages: write
       id-token: write
-    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/preview/arena-pve' && needs.classify.result == 'success' && needs.browser.result == 'success' && (needs.engine.result == 'success' || (needs.engine.result == 'skipped' && (needs.classify.outputs.camera == 'true' || needs.classify.outputs.hand_glow == 'true' || needs.classify.outputs.trait_fix == 'true' || needs.classify.outputs.trait_ui == 'true' || needs.classify.outputs.effects_ui == 'true' || needs.classify.outputs.forecast_ui == 'true'))) }}
+    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/preview/arena-pve' && needs.classify.result == 'success' && (needs.browser.result == 'success' || (needs.browser.result == 'skipped' && needs.classify.outputs.portal_reuse == 'true')) && (needs.engine.result == 'success' || (needs.engine.result == 'skipped' && (needs.classify.outputs.portal_reuse == 'true' || needs.classify.outputs.camera == 'true' || needs.classify.outputs.hand_glow == 'true' || needs.classify.outputs.trait_fix == 'true' || needs.classify.outputs.trait_ui == 'true' || needs.classify.outputs.effects_ui == 'true' || needs.classify.outputs.forecast_ui == 'true'))) }}
     runs-on: ubuntu-latest
     env:
       PAGES_ARTIFACT: github-pages-${{ github.run_attempt }}
