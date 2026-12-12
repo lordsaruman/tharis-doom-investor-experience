@@ -1006,7 +1006,12 @@ test('DEBILITAR official combat through field controls',async({page})=>{
  await expect(own).toHaveAttribute('data-ready','true');
  await expect(enemy).toHaveAttribute('data-life','3');
  const targetId=await enemy.getAttribute('data-instance-id');
- await own.click();await enemy.click();
+ await own.click();await enemy.hover();
+ await expect(page.locator('#tdCombatForecast')).toBeVisible();
+ await expect(page.locator('#tdCombatForecast')).toContainText('Vida 3 → 1');
+ await expect(page.locator('#tdCombatForecast')).toContainText('DEBILITAR');
+ await expect(enemy).toHaveAttribute('data-life','3');
+ await enemy.click();
  await expect(d).toHaveAttribute('data-busy','false',{timeout:30000});
  await expect(enemy).toHaveAttribute('data-instance-id',targetId);
  await expect(enemy).toHaveAttribute('data-life','1');
