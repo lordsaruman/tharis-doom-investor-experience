@@ -10,6 +10,28 @@ let live=null, generation=0, chosen=null, acting=false, opening=false;
 const enemyNodes=[...dialog.querySelectorAll('[aria-label="Campo adversário"] .td-arena-slot')];
 const board={player:slots,enemy:[...enemyNodes.slice(5),...enemyNodes.slice(0,5)]};
 const hint=t=>$('tdBattleHint').textContent=t;
+const cameraLayout=dialog.querySelector('.td-arena-layout'),cameraBoard=dialog.querySelector('.td-board');
+const cameraControls=document.createElement('div');cameraControls.className='td-camera-controls';
+const cameraRange=document.createElement('input');cameraRange.type='range';cameraRange.min='50';cameraRange.max='150';cameraRange.step='5';cameraRange.value='100';cameraRange.setAttribute('aria-label','Zoom do tabuleiro');
+const cameraLabel=document.createElement('output');const cameraReset=document.createElement('button');cameraReset.type='button';cameraReset.textContent='Centralizar';cameraControls.append(cameraRange,cameraLabel,cameraReset);cameraLayout.append(cameraControls);
+let cameraZoom=1,cameraX=0,cameraY=0,cameraDrag=null;
+function applyCamera(){
+ const w=cameraLayout.clientWidth,h=cameraLayout.clientHeight;
+ cameraX=Math.max(-w*.35,Math.min(w*.35,cameraX));cameraY=Math.max(-h*.35,Math.min(h*.35,cameraY));
+ cameraLayout.style.setProperty('--td-camera-z',cameraZoom);cameraLayout.style.setProperty('--td-camera-inverse',1/cameraZoom);
+ cameraLayout.style.setProperty('--td-camera-x',cameraX+'px');cameraLayout.style.setProperty('--td-camera-y',cameraY+'px');
+ cameraLayout.toggleAttribute('data-camera-active',cameraZoom!==1||cameraX!==0||cameraY!==0);
+ cameraRange.value=String(Math.round(cameraZoom*100));cameraLabel.textContent=cameraRange.value+'%';
+}
+function resetCamera(){cameraZoom=1;cameraX=cameraY=0;cameraDrag=null;applyCamera()}
+function zoomCamera(value){cameraZoom=Math.max(.5,Math.min(1.5,value));applyCamera()}
+cameraRange.addEventListener('input',()=>zoomCamera(Number(cameraRange.value)/100));cameraReset.addEventListener('click',resetCamera);
+cameraBoard.addEventListener('wheel',e=>{if(acting||flight||!$('tdBattlePreview').hidden)return;e.preventDefault();zoomCamera(cameraZoom+(e.deltaY<0?.05:-.05))},{passive:false});
+cameraBoard.addEventListener('pointerdown',e=>{if(e.button!==0||acting||flight||e.target.closest('button,[role=button],.td-v4-pile'))return;cameraDrag={id:e.pointerId,x:e.clientX,y:e.clientY};cameraBoard.setPointerCapture(e.pointerId)});
+cameraBoard.addEventListener('pointermove',e=>{if(cameraDrag?.id!==e.pointerId)return;cameraX+=e.clientX-cameraDrag.x;cameraY+=e.clientY-cameraDrag.y;cameraDrag.x=e.clientX;cameraDrag.y=e.clientY;applyCamera()});
+for(const event of ['pointerup','pointercancel','lostpointercapture'])cameraBoard.addEventListener(event,e=>{if(cameraDrag?.id===e.pointerId)cameraDrag=null});
+dialog.addEventListener('close',resetCamera);resetCamera();
+
 function imageFor(card){const im=document.createElement('img');im.src='assets/galeria/cartas/'+card.id;im.alt=card.name;return im}
 let inspection,suppressReleaseClick=false;
 const inspectionTray=$('tdInspectHand');
