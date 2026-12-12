@@ -11,13 +11,48 @@ const enemyNodes=[...dialog.querySelectorAll('[aria-label="Campo adversário"] .
 const board={player:slots,enemy:[...enemyNodes.slice(5),...enemyNodes.slice(0,5)]};
 const hint=t=>$('tdBattleHint').textContent=t;
 function imageFor(card){const im=document.createElement('img');im.src='assets/galeria/cartas/'+card.id;im.alt=card.name;return im}
-let inspection;
+let inspection,suppressReleaseClick=false;
+const inspectionTray=$('tdInspectHand');
+const inspectionOverlay=$('tdBattlePreview');
+function showInspectionImage(image){
+ $('tdBattleLarge').src=image.src;
+ $('tdBattleLarge').alt=image.alt;
+ for(const thumb of inspectionTray.children)thumb.toggleAttribute('data-current',thumb===image);
+}
+function populateInspectionHand(button){
+ if(button.parentElement!==$('tdBattleHand'))return;
+ const buttons=[...button.parentElement.children];
+ inspectionTray.replaceChildren(...buttons.map(source=>source.querySelector('img').cloneNode()));
+ inspectionOverlay.dataset.hand='';
+ inspectionTray.hidden=false;
+ showInspectionImage(inspectionTray.children[buttons.indexOf(button)]);
+}
+function slideInspection(event){
+ if(!inspection?.opened||inspection.pointer!==event.pointerId||inspectionTray.hidden)return;
+ for(const image of inspectionTray.children){
+  const rect=image.getBoundingClientRect();
+  if(event.clientX>=rect.left&&event.clientX<=rect.right&&event.clientY>=rect.top&&event.clientY<=rect.bottom){
+   if(!image.hasAttribute('data-current'))showInspectionImage(image);
+   break;
+  }
+ }
+}
+window.addEventListener('pointermove',slideInspection,true);
+window.addEventListener('pointerdown',()=>{suppressReleaseClick=false},true);
+window.addEventListener('click',event=>{
+ if(!suppressReleaseClick||!event.detail)return;
+ event.preventDefault();event.stopImmediatePropagation();suppressReleaseClick=false;
+},true);
 function stopInspection(){
  const hold=inspection;
  if(!hold)return;
  inspection=undefined;
  clearTimeout(hold.timer);
- if(hold.opened)$('tdBattlePreview').hidden=true;
+ if(hold.opened){
+  if(hold.pointer!==undefined)suppressReleaseClick=true;
+  inspectionOverlay.hidden=true;delete inspectionOverlay.dataset.hand;
+  inspectionTray.hidden=true;inspectionTray.replaceChildren();
+ }
 }
 function startInspection(button,input){
  stopInspection();
@@ -31,18 +66,20 @@ function startInspection(button,input){
   hold.opened=true;
   if(hold.pointer!==undefined)button.dataset.suppressClick='1';
   preview(image);
+  populateInspectionHand(button);
  },350);
 }
 window.addEventListener('pointerup',e=>{if(inspection?.pointer===e.pointerId)stopInspection()},true);
 window.addEventListener('pointercancel',e=>{if(inspection?.pointer===e.pointerId)stopInspection()},true);
 window.addEventListener('blur',stopInspection);
+dialog.addEventListener('cancel',event=>{if(inspection?.opened){event.preventDefault();stopInspection()}});
 dialog.addEventListener('close',stopInspection);
 function bindInspection(button){
  button.onpointerdown=e=>{
   if(!e.isPrimary||e.button!==0)return;
   delete button.dataset.suppressClick;
   startInspection(button,{pointer:e.pointerId,x:e.clientX,y:e.clientY});
-  if(e.pointerType==='mouse'&&button.querySelector('img'))button.setPointerCapture(e.pointerId);
+  if(button.querySelector('img'))button.setPointerCapture(e.pointerId);
  };
  button.onpointermove=e=>{
   if(inspection?.pointer!==e.pointerId||inspection.opened)return;
@@ -136,7 +173,7 @@ function resonateTurn(){
   dialog.dataset.turnPulse='';
   turnPulseTimer=setTimeout(()=>delete dialog.dataset.turnPulse,720);
  }
- if(replay?.options.turnSound===false||combatAudio?.state!=='running')return;
+ if(combatAudio?.state!=='running')return;
  const audio=combatAudio,t=audio.currentTime;
  for(const [pitch,volume,delay] of [[392,.055,0],[587.33,.04,.065],[783.99,.028,.13]]){
   const tone=audio.createOscillator(),gain=audio.createGain(),start=t+delay;
@@ -178,6 +215,6 @@ function paint(snap){
 async function visual(events,next){if(events.some(event=>event.type==='turn.started'&&event.player==='player'))resonateTurn();const reposition=events.find(x=>x.type==='creatures.swapped'||x.type==='creature.moved');if(reposition){dialog.dataset.lastReposition=reposition.type;dialog.dataset.repositionSide=reposition.player;dialog.dataset.repositionFrom=String(reposition.from);dialog.dataset.repositionTo=String(reposition.to);return;}const draw=events.find(x=>x.type==='card.drawn');if(draw&&!matchMedia('(prefers-reduced-motion: reduce)').matches){paint(next);const origin=draw.player==='player'?$('tdDraw'):dialog.querySelector('.td-v4-enemy-deck'),hand=draw.player==='player'?$('tdBattleHand'):dialog.querySelector('.td-arena-enemy'),dest=hand.lastElementChild;if(origin&&dest&&dest.animate){const a=origin.getBoundingClientRect(),b=dest.getBoundingClientRect(),ghost=document.createElement('img');ghost.src='assets/arena-verso-carta-v3.webp';ghost.dataset.backSide=draw.player;ghost.className='td-arena-flight';Object.assign(ghost.style,{left:(a.left+a.width/2-b.width/2)+'px',top:(a.top+a.height/2-b.height/2)+'px',width:b.width+'px',height:b.height+'px'});dialog.append(ghost);dest.style.visibility='hidden';const dx=b.left+b.width/2-a.left-a.width/2,dy=b.top+b.height/2-a.top-a.height/2;const animation=ghost.animate([{transform:'scale(.7)',offset:0,easing:'cubic-bezier(.42,0,.6,1)'},{transform:'translate('+dx*.55+'px,'+(dy*.55-45)+'px) scale(1.12) rotate(-12deg)',offset:.52,easing:'cubic-bezier(.15,.65,.25,1)'},{transform:'translate('+dx+'px,'+dy+'px) scale(1)',offset:1}],{duration:620,fill:'forwards'});flight={node:ghost,animation,cleanup:()=>{dest.style.visibility='';ghost.remove()}};try{await animation.finished}catch(e){}finally{dest.style.visibility='';ghost.remove();if(flight?.node===ghost)flight=null}}}const summon=events.find(x=>x.type==='creature.summoned');if(summon&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const dest=board[summon.player][summon.slot],card=next.state.players[summon.player].field[summon.slot].card,origin=summon.player==='player'?[...$('tdBattleHand').children].find(b=>b.querySelector('img')?.src.endsWith('/'+card.id)):dialog.querySelector('.td-arena-enemy .td-arena-back');if(origin&&dest.animate){const a=origin.getBoundingClientRect(),b=dest.getBoundingClientRect(),ghost=imageFor(card);ghost.className='td-arena-flight';Object.assign(ghost.style,{left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px'});dialog.append(ghost);const dx=b.left+b.width/2-a.left-a.width/2,dy=b.top+b.height/2-a.top-a.height/2,scale=Math.min(b.width/a.width,b.height/a.height);const animation=ghost.animate([{transform:'translate(0,0) scale(1)',offset:0,easing:'cubic-bezier(.42,0,.7,1)'},{transform:'translate('+dx*.5+'px,'+(dy*.5-35)+'px) scale(1.08)',offset:.43,easing:'cubic-bezier(.3,.05,.8,.8)'},{transform:'translate('+dx+'px,'+dy+'px) scale('+(scale*.97)+')',offset:.88,easing:'ease-out'},{transform:'translate('+dx+'px,'+dy+'px) scale('+scale+')',offset:1}],{duration:650,fill:'forwards'});flight={node:ghost,animation};try{await animation.finished;if(flight?.node===ghost)ambientResponse('summon',dest)}catch(e){}finally{ghost.remove();if(flight?.node===ghost)flight=null}}}const e=events.find(x=>x.type==='attack.declared');if(!e||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const owner=board[e.player][e.from],target=board[e.player==='player'?'enemy':'player'][e.to].querySelector('img'),source=owner.querySelector('img');if(source&&target&&source.animate)await new Promise(resolve=>{const timer=setTimeout(resolve,2700);combatFX(owner,source,target,()=>{clearTimeout(timer);resolve()});if(flight){const cleanup=flight.cleanup;flight.cleanup=()=>{cleanup?.();clearTimeout(timer);resolve()}}});}
 async function command(c){if(!live||acting||live.busy)return;const session=live,g=generation;acting=true;passAvailability(session.snapshot().state);dialog.dataset.busy='true';try{await session.dispatch(c);while(g===generation&&session.snapshot().state.phase==='playing'&&session.snapshot().state.active==='enemy'){await new Promise(r=>setTimeout(r,350));if(g!==generation)break;await session.dispatch({type:'enemy'});}}catch(e){if(g===generation)hint(e.message)}finally{if(g===generation){acting=false;passAvailability(session.snapshot().state);dialog.dataset.busy='false'}}}
 function clickSlot(side,i){if(!live||acting||live.busy)return;const s=live.snapshot().state,u=s.players[side].field[i];if(s.active==='player'&&s.phase==='playing'){if(side==='player'&&chosen?.handIndex!==undefined&&!u)return command({type:'summon',handIndex:chosen.handIndex,slot:i});if(side==='enemy'&&chosen?.from!==undefined&&u&&!TharisArenaState.canTargetOfficial(s,'player',chosen.from,i)){hint('Criatura protegida.');return;}if(side==='enemy'&&chosen?.from!==undefined&&u)return command({type:'attack',from:chosen.from,to:i});if(side==='player'&&chosen?.from!==undefined){if(chosen.from===i){chosen=null;slots.forEach(x=>x.classList.remove('td-attack-selected','td-placement-ready'));board.enemy.forEach(x=>x.classList.remove('td-attack-ready'));hint('Seleção cancelada.');return;}if(u&&!u.ready){hint('Troca indisponível: a criatura já agiu ou acabou de ser invocada.');return;}return command({type:u?'swap':'move',from:chosen.from,to:i});}if(side==='player'&&u?.ready){chosen={from:i};for(const x of $('tdBattleHand').children)x.setAttribute('aria-pressed','false');$('tdBattlePlace').disabled=true;slots.forEach(x=>x.classList.remove('td-attack-selected'));board.player[i].classList.add('td-attack-selected');board.enemy.forEach((el,j)=>el.classList.toggle('td-attack-ready',TharisArenaState.canTargetOfficial(s,'player',i,j)));slots.forEach((x,j)=>x.classList.toggle('td-placement-ready',j!==i&&(!s.players.player.field[j]||s.players.player.field[j].ready)));hint('Escolha um alvo, posição livre ou aliado disponível para troca. Clique novamente na criatura para cancelar.');return;}}}
-window.tharisEnterArena=async(d,p,options={})=>{const g=++generation;supplyCap.player=supplyCap.enemy=0;clearTimeout(turnPulseTimer);delete dialog.dataset.turnPulse;dialog.dataset.back=['ember','arcane'].includes(options.back)?options.back:'original';if(options.turnSound!==false&&navigator.userActivation?.isActive)unlockTurnSound();opening=true;dialog.dataset.busy='true';matchId=globalThis.crypto?.randomUUID?.()??Date.now()+'-'+Math.random().toString(36).slice(2);recorded=false;delete dialog.dataset.history;delete dialog.dataset.lastReposition;delete dialog.dataset.repositionSide;delete dialog.dataset.repositionFrom;delete dialog.dataset.repositionTo;replay={deck:{...d,cards:[...d.cards]},profile:{...p},options:{mode:options.mode??'tutorial',aiProfile:options.aiProfile??'balanced',back:dialog.dataset.back,turnSound:options.turnSound!==false}};results.reset();live?.close();cancelFlight();live=null;acting=false;try{const res=await fetch('assets/arena-creature-catalog.snapshot.json');if(!res.ok)throw Error('Catálogo indisponível');const data=await res.json();if(g!==generation)return;const ids=new Set(data.records.map(r=>r.image)),deck=d.cards.filter(id=>ids.has(id));if(!deck.length)throw Error('Baralho sem criaturas verificadas');const playerDeck=TharisArenaCatalog.resolveDeck(deck,window.tharisPublicCards,data.records);const enemyDeck=d.opponent?TharisArenaCatalog.resolveDeck(d.opponent.cards,window.tharisPublicCards,data.records):playerDeck.map(c=>({...c}));for(const list of [playerDeck,enemyDeck])for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}legacyEnter(d,p);setBanners(p,enemyDeck,d.factionId,d.opponent?.factionId);opening=false;live=TharisArenaSession.createSession({playerDeck,enemyDeck,firstPlayer:'player',maxRounds:15,mode:options.mode??'tutorial',aiProfile:options.aiProfile??'balanced'},{render:renderSnapshot,animate:visual});$('tdPassFlag').onclick=()=>command({type:'pass'});$('tdBattlePlace').onclick=()=>{hint('Escolha uma posição livre.');slots.find(x=>x.classList.contains('td-placement-ready'))?.focus()};await command({type:'start'});}catch(e){if(g===generation){dialog.dataset.busy='false';alert(e.message)}}finally{if(g===generation)opening=false}};
+window.tharisEnterArena=async(d,p,options={})=>{const g=++generation;supplyCap.player=supplyCap.enemy=0;clearTimeout(turnPulseTimer);delete dialog.dataset.turnPulse;dialog.dataset.back=['ember','arcane'].includes(options.back)?options.back:'original';if(navigator.userActivation?.isActive)unlockTurnSound();opening=true;dialog.dataset.busy='true';matchId=globalThis.crypto?.randomUUID?.()??Date.now()+'-'+Math.random().toString(36).slice(2);recorded=false;delete dialog.dataset.history;delete dialog.dataset.lastReposition;delete dialog.dataset.repositionSide;delete dialog.dataset.repositionFrom;delete dialog.dataset.repositionTo;replay={deck:{...d,cards:[...d.cards]},profile:{...p},options:{mode:options.mode??'tutorial',aiProfile:options.aiProfile??'balanced',back:dialog.dataset.back}};results.reset();live?.close();cancelFlight();live=null;acting=false;try{const res=await fetch('assets/arena-creature-catalog.snapshot.json');if(!res.ok)throw Error('Catálogo indisponível');const data=await res.json();if(g!==generation)return;const ids=new Set(data.records.map(r=>r.image)),deck=d.cards.filter(id=>ids.has(id));if(!deck.length)throw Error('Baralho sem criaturas verificadas');const playerDeck=TharisArenaCatalog.resolveDeck(deck,window.tharisPublicCards,data.records);const enemyDeck=d.opponent?TharisArenaCatalog.resolveDeck(d.opponent.cards,window.tharisPublicCards,data.records):playerDeck.map(c=>({...c}));for(const list of [playerDeck,enemyDeck])for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}legacyEnter(d,p);setBanners(p,enemyDeck,d.factionId,d.opponent?.factionId);opening=false;live=TharisArenaSession.createSession({playerDeck,enemyDeck,firstPlayer:'player',maxRounds:15,mode:options.mode??'tutorial',aiProfile:options.aiProfile??'balanced'},{render:renderSnapshot,animate:visual});$('tdPassFlag').onclick=()=>command({type:'pass'});$('tdBattlePlace').onclick=()=>{hint('Escolha uma posição livre.');slots.find(x=>x.classList.contains('td-placement-ready'))?.focus()};await command({type:'start'});}catch(e){if(g===generation){dialog.dataset.busy='false';alert(e.message)}}finally{if(g===generation)opening=false}};
 dialog.addEventListener('close',()=>{if(dialog.open||opening)return;generation++;replay=null;results.reset();live?.close();live=null;acting=false;dialog.dataset.busy='false'});
 })();

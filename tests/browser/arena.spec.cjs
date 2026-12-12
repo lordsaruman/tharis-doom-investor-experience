@@ -728,8 +728,73 @@ test('B06.3 cloth, supply coins, cosmetic back and one resonance per player turn
  await page.reload();
  await page.locator('nav a[href="#arena"]').click();
  await expect(back).toHaveValue('arcane');
- await portal.locator('#sbArenaTurnSound').uncheck();
+ await expect(portal.locator('#sbArenaTurnSound')).toHaveCount(0);
+ await page.evaluate(()=>localStorage.setItem('tharis-arena-cosmetics',JSON.stringify({back:'arcane',turnSound:false})));
  await portal.locator('#sbArenaPrepare').click();
  await expect(arena).toHaveAttribute('data-busy','false');
- expect(await page.evaluate(()=>window.arenaTones)).toBe(0);
+ await expect.poll(()=>page.evaluate(()=>window.arenaTones)).toBe(3);
+});
+
+for(const touch of [false,true]){
+ test('B06.3 hand inspection slides while held ('+(touch?'touch':'mouse')+')',async({browser})=>{
+  const context=await browser.newContext(touch?{hasTouch:true,isMobile:true,viewport:{width:430,height:900},reducedMotion:'reduce'}:{viewport:{width:1366,height:768},reducedMotion:'reduce'});
+  try{
+   const page=await context.newPage();
+   await page.goto('http://127.0.0.1:8765/index.html');
+   await page.evaluate(async()=>{
+    const {records}=await fetch('assets/arena-creature-catalog.snapshot.json').then(r=>r.json());
+    await window.tharisEnterArena({name:'Inspection',cards:records.slice(0,10).map(c=>c.image)},{name:'Tester'},{mode:'free'});
+   });
+   const arena=page.locator('#tdBattle'),hand=arena.locator('#tdBattleHand button'),preview=arena.locator('#tdBattlePreview');
+   const tray=preview.locator('#tdInspectHand img'),main=preview.locator('#tdBattleLarge');
+   await expect(arena).toHaveAttribute('data-busy','false');
+   const point=async locator=>{const b=await locator.boundingBox();return{x:b.x+b.width/2,y:b.y+b.height/2}};
+   const from=await point(hand.last());
+   const initial=await hand.last().locator('img').getAttribute('alt');
+   const cdp=touch?await context.newCDPSession(page):null;
+   if(touch)await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[from]});
+   else{await page.mouse.move(from.x,from.y);await page.mouse.down()}
+   await expect(preview).toBeVisible();
+   await expect(tray).toHaveCount(await hand.count());
+   await expect(main).toHaveAttribute('alt',initial);
+   const dest=await point(tray.first()),alt=await tray.first().getAttribute('alt');
+   expect(alt).not.toBe(initial);
+   if(touch)await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[dest]});
+   else await page.mouse.move(dest.x,dest.y);
+   await expect(main).toHaveAttribute('alt',alt);
+   await page.screenshot({path:'test-results/b06-2/b06-3-004-inspect-'+(touch?'mobile':'desktop')+'.png'});
+   if(touch)await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+   else await page.mouse.up();
+   await expect(preview).toBeHidden();
+   await expect(arena.locator('#tdBattleHand button[aria-pressed="true"]')).toHaveCount(0);
+   await expect(arena.locator('[aria-label="Seu campo"] [data-filled="true"]')).toHaveCount(0);
+  } finally{await context.close()}
+ });
+}
+
+test('B06.3 supply indicators clear full hands',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.goto('http://127.0.0.1:8765/index.html');
+ await page.evaluate(async()=>{
+  const original=window.TharisArenaSession;
+  window.TharisArenaSession={...original,createSession(config,view){
+   return original.createSession({...config,enemyDeck:config.enemyDeck.map(c=>({...c,cost:10}))},view);
+  }};
+  const {records}=await fetch('assets/arena-creature-catalog.snapshot.json').then(r=>r.json());
+  await window.tharisEnterArena({name:'Full hands',cards:Array(20).fill(records[0].image)},{name:'Tester'},{mode:'free'});
+ });
+ const arena=page.locator('#tdBattle'),pass=arena.locator('#tdPassFlag');
+ await expect(arena).toHaveAttribute('data-busy','false');
+ for(let turn=0;turn<5;turn++){await pass.click();await expect(arena).toHaveAttribute('data-busy','false')}
+ await expect(arena.locator('#tdBattleHand img')).toHaveCount(10);
+ await expect(arena.locator('.td-arena-enemy .td-arena-back')).toHaveCount(10);
+ const overlap=await arena.evaluate(el=>['player','enemy'].some(side=>{
+  const box=el.querySelector('.td-independent-supplies.'+side).getBoundingClientRect();
+  return [...el.querySelectorAll(side==='player'?'#tdBattleHand img':'.td-arena-enemy .td-arena-back')].some(card=>{
+   const r=card.getBoundingClientRect();
+   return box.left<r.right&&box.right>r.left&&box.top<r.bottom&&box.bottom>r.top;
+  })
+ }));
+ expect(overlap).toBe(false);
+ await page.screenshot({path:'test-results/b06-2/b06-3-004-full-hands.png'});
 });

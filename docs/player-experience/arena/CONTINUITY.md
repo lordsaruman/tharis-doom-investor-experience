@@ -275,3 +275,6 @@ Plaquetas de facção reutilizam o arquivo original do Glossário `plaqueta-univ
 
 ### PE-ARENA-B06-3-003
 B06.3.1–B06.3.5: estandartes com haste estática e tecido animado, cabeçalho do Portal, dez moedas por lado, versos locais Original/Brasa/Arcano e ressonância sintetizada no evento real de início do turno. B06.3.6: evidências integradas, capturas e publicação no registro canônico. Assets originais e plaqueta do Glossário preservados.
+
+### PE-ARENA-B06-3-004
+Suprimentos nas extremidades, máscara de pedra escurecida atrás dos estandartes, som de turno padrão e inspeção contínua com faixa de mão. O gesto usa o mesmo ponteiro até soltar; miniaturas apenas alternam a imagem ampliada. Ver fila canônica para testes, capturas e publicação.
