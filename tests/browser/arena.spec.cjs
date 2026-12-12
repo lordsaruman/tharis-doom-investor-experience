@@ -1016,6 +1016,8 @@ test('DEBILITAR official combat through field controls',async({page})=>{
  await enemy.focus();await page.keyboard.down('Enter');
  await expect(page.locator('#tdInspectStats')).toBeVisible();
  await expect(page.locator('#tdInspectStats')).toContainText('ATQ 1 · DEF 2');
+ await expect(page.locator('#tdInspectEffects')).toContainText('DEBILITAR');
+ await expect(page.locator('#tdInspectEffects')).toContainText('Permanente');
  await page.keyboard.up('Enter');
  await page.locator('#tdBattleExit').click();
 });
