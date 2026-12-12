@@ -8,7 +8,7 @@ function resolveDeck(ids,publicCards,records){
  const image=images.get(id),r=byId.get(id);
  if(!image||!r||r.type!=="creature")throw new Error("Missing verified creature: "+id);
  for(const key of ["cost","attack","defense","life"])if(!Number.isSafeInteger(r[key])||r[key]<(key==="life"?1:0)||r[key]>10)throw new Error("Invalid "+key+": "+id);
- return {id,name:image[0],cost:r.cost,attack:r.attack,defense:r.defense,life:r.life};
+ return {id,name:image[0],cost:r.cost,attack:r.attack,defense:r.defense,life:r.life,...(Array.isArray(r.traits)?{traits:r.traits.slice()}:{})};
  });
 }
 const api=Object.freeze({resolveDeck});if(typeof module==="object"&&module.exports)module.exports=api;else root.TharisArenaCatalog=api;
