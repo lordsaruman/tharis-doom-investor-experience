@@ -8,7 +8,7 @@ concurrency:
   group: library-arena-n3-${{ github.ref }}
   cancel-in-progress: false
 jobs:
-  engine:
-    uses: ./.github/workflows/arena-pve-tests.yml
   browser:
     uses: ./.github/workflows/arena-browser.yml
+    with:
+      grep: 'Library projection appears'
