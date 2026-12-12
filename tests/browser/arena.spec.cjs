@@ -430,7 +430,7 @@ test('hand glow follows supplies and the active turn', async ({page}) => {
  await page.mouse.move(1,1);
  for(const card of [hand.first(),hand.last()]){
   expect(await card.evaluate(el=>el.matches(':hover'))).toBe(false);
-  await expect(card.locator('.td-card-visual')).toHaveCSS('outline-color','rgb(164, 255, 101)');
+  await expect(card.locator('img')).toHaveCSS('outline-color','rgb(164, 255, 101)');
   await expect(card.locator('img')).toHaveCSS('outline-width','2px');
   await expect(card.locator('img')).toHaveCSS('box-shadow',/rgb\(140, 255, 69\)/);
  }
