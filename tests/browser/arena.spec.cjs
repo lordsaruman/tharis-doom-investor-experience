@@ -42,6 +42,9 @@ test('combat animation, persistent damage and clean reopen',async({page})=>{
  await target.click();
  await expect(dialog.locator('.td-combat-fx.td-card-visual [data-stat=life]')).toHaveCount(1,{timeout:5000});
  await expect(dialog.locator('.td-b01-response[data-kind="impact"]')).toBeAttached();await expect(dialog.locator('.td-b01-response')).toHaveCSS('pointer-events','none');
+ await expect(dialog.locator('.td-combat-text').first()).toBeVisible();
+ expect(await fixed.getAttribute('data-life')).not.toBe(String(before));
+ await expect(dialog.locator('.td-combat-fx.td-card-visual')).toBeAttached();
  await idle();await expect(dialog.locator('.td-arena-flight')).toHaveCount(0);await expect(dialog.locator('.td-b01-response')).toHaveCount(0);
  const after=await fixed.getAttribute('data-life');expect(after===''||Number(after)<before).toBeTruthy();
  await page.locator('#tdBattleExit').click();await expect(dialog).not.toBeVisible();
