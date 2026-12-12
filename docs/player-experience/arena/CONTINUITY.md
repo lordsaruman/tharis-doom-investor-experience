@@ -284,3 +284,6 @@ Extensões laterais independentes com textura existente. Núcleo, proporções e
 
 ### PE-ARENA-EXPANSION-002
 PNG panorâmico original, 1780×883, SHA-256 952e8a478e9863b3a58ef46892ca6624e63377d98cfbf21a17b83e036484ecb8. Cena v5 preservada no repositório. Layout recomposto nas coordenadas proporcionais da nova arte. Sem extensões provisórias ou máscaras de estandarte. Animações reutilizam as coordenadas de DOM recalibradas. Evidências, capturas e Beta na fila canônica.
+
+### PE-ARENA-EXPANSION-002 — revisão técnica (2026-12-12)
+Correção direta ChatGPT 95f3137bb6bd68d84aeab26b080eb496242b72b2: CSS legado de profundidade substituía o panorama pelo cenário v5; corrigida a URL. Run 48978215965: motor 61/61 (job 150644545679), Chromium 41/41 (150644546033), Pages success (150645725663), deploy do SHA corrigido. Capturas: 16618665624 e 16618680673. Beta https://lordsaruman.github.io/tharis-doom-investor-experience/. Hash do PNG consta no checkpoint anterior; não recalculado independentemente nesta revisão. Capturas disponíveis, homologação visual humana pendente. Próxima etapa: atributos dinâmicos, após avaliação visual; sem alteração de regras ou Effekseer. Testes referem-se ao SHA funcional, não a este commit documental.
