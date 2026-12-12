@@ -7,6 +7,6 @@
 #tdCinematicEntrance:not([open]) .td-cinematic-actions::before,#tdCinematicEntrance:not([open]) .td-cinematic-actions::after{animation-play-state:paused}
 @keyframes tdPortalFire{0%,100%{opacity:.3;transform:scaleY(.98)}35%{opacity:.85;transform:scaleY(1.02)}65%{opacity:.48}}
 @keyframes tdPortalMist{from{transform:translateX(-4%);opacity:.35}to{transform:translateX(4%);opacity:.8}}
-#tdCinematicEntrance .td-cinematic-actions{background-image:url(assets/arena-portal-cinematic.png)}
+#tdCinematicEntrance .td-cinematic-actions{background-image:url(arena-portal-cinematic.png)}
 @media(prefers-reduced-motion:reduce){#tdCinematicEntrance .td-cinematic-actions::before,#tdCinematicEntrance .td-cinematic-actions::after{animation:none;opacity:.35}}
-@media(prefers-reduced-motion:no-preference){#tdCinematicEntrance .td-cinematic-actions::after{background-image:url(assets/arena-portal-embers.svg),radial-gradient(ellipse at 20% 88%,#c5b8a020,transparent 28%),radial-gradient(ellipse at 80% 92%,#b6b2ac26,transparent 29%);background-size:100% 100%;background-repeat:no-repeat}}
+@media(prefers-reduced-motion:no-preference){#tdCinematicEntrance .td-cinematic-actions::after{background-image:url(arena-portal-embers.svg),radial-gradient(ellipse at 20% 88%,#c5b8a020,transparent 28%),radial-gradient(ellipse at 80% 92%,#b6b2ac26,transparent 29%);background-size:100% 100%;background-repeat:no-repeat}}
