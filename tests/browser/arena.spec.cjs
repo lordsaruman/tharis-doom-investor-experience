@@ -31,6 +31,7 @@ test('combat animation, persistent damage and clean reopen',async({page})=>{
  // Enemy first summons in round 2; shadows expire at its round 3 turn.
  await page.locator('#tdPassFlag').click();await idle();
  await expect(own.first()).toHaveAttribute('data-ready','true');
+ await dialog.getByRole('slider',{name:'Zoom do tabuleiro'}).evaluate(el=>{el.value='110';el.dispatchEvent(new Event('input',{bubbles:true}))});
  await own.first().click();
  const target=dialog.locator('[aria-label="Campo adversário"] .td-arena-slot[data-targetable="true"]').first();
  await expect(target).toBeVisible();
@@ -876,4 +877,29 @@ test('panorama uses approved bytes and aligns card piles to the painted frames',
  await arena.locator('#tdPassFlag').click();
  await expect(arena).toHaveAttribute('data-busy','false');
  await expect(arena.locator('#tdB06Round')).toHaveText('2 / 15');
+});
+
+test('camera zoom, constant orbs, pan, pinch, banner and reset',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('http://127.0.0.1:8765/index.html');
+ await page.waitForFunction(()=>window.tharisEnterArena&&window.tharisPublicCards);
+ await page.evaluate(async()=>{const data=await fetch('assets/arena-creature-catalog.snapshot.json').then(r=>r.json());const cheap=data.records.reduce((a,b)=>a.cost<b.cost?a:b);await window.tharisEnterArena({name:'Camera',cards:Array(40).fill(cheap.image)},{name:'Tester'});});
+ const d=page.locator('#tdBattle'),idle=()=>expect(d).toHaveAttribute('data-busy','false',{timeout:30000});
+ await idle();await page.locator('#tdPassFlag').click();await idle();
+ await page.locator('#tdBattleHand button').first().click();const own=d.locator('[aria-label="Seu campo"] button').first();await own.click();await idle();
+ const orb=own.locator('[data-stat="life"]'),range=d.getByRole('slider',{name:'Zoom do tabuleiro'}),board=d.locator('.td-board'),banner=d.locator('.td-b063-enemy-cloth').first();
+ await expect(orb).toHaveText(await own.getAttribute('data-life'));
+ const size=async el=>(await el.boundingBox()).width;
+ const baseline=await size(orb),cardWidth=await size(own),bannerWidth=await size(banner);
+ const setZoom=async v=>range.evaluate((el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}))},v);
+ for(const v of [50,150,100]){await setZoom(v);expect(Math.abs(await size(orb)-baseline)).toBeLessThan(1);expect(Math.abs(await size(own)-cardWidth*v/100)).toBeLessThan(2);expect(Math.abs(await size(banner)-bannerWidth*v/100)).toBeLessThan(2)}
+ const box=await board.boundingBox();const point=await board.evaluate(el=>{const r=el.getBoundingClientRect();for(let y=.4;y<.6;y+=.025)for(let x=.3;x<.7;x+=.025){const a=r.left+r.width*x,b=r.top+r.height*y,t=document.elementFromPoint(a,b);if(t&&el.contains(t)&&!t.closest('button,[role=button],.td-v4-pile'))return {x:a,y:b}}return null});expect(point).not.toBeNull();
+ await page.mouse.move(point.x,point.y);await page.mouse.down();await page.mouse.move(point.x+25,point.y+15,{steps:4});await page.mouse.up();expect((await board.boundingBox()).x).toBeGreaterThan(box.x+10);
+ await d.getByRole('button',{name:'Centralizar'}).click();
+ const session=await page.context().newCDPSession(page);
+ await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:point.x-10,y:point.y,id:1},{x:point.x+10,y:point.y,id:2}]});
+ await session.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:point.x-15,y:point.y,id:1},{x:point.x+15,y:point.y,id:2}]});
+ await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+ await expect(range).toHaveValue('150');await d.getByRole('button',{name:'Centralizar'}).click();await expect(range).toHaveValue('100');expect(errors).toEqual([]);
 });
