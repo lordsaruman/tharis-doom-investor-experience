@@ -59,6 +59,13 @@ function effectiveStats(s,side,slot){
  const sum=k=>mods.reduce((n,m)=>n+(m[k]||0),0);
  return {...u.card,attack:Math.max(0,u.card.attack+sum("attack")+aura),defense:Math.max(0,u.card.defense+sum("defense")+aura),life:Math.max(0,u.card.life+sum("life"))};
 }
+function lifeStatus(s,side,slot){
+ const u=s.players[side].field[slot],e=effectiveStats(s,side,slot);
+ const keys=["attack","defense","life","cost"];
+ if(u.life<e.life||keys.some(k=>e[k]<u.card[k])||(u.modifiers||[]).some(m=>keys.some(k=>m[k]<0)))return "negative";
+ if(keys.some(k=>e[k]>u.card[k])||(u.modifiers||[]).some(m=>keys.some(k=>m[k]>0)))return "positive";
+ return "normal";
+}
 function heal(s,side,slot,amount,events){
  const u=s.players[side].field[slot];if(!u||u.life<=0)return;
  const before=u.life;u.life=Math.min(effectiveStats(s,side,slot).life,u.life+amount);
@@ -166,7 +173,7 @@ function attack(s,actor,from,to,canTarget=canTargetOfficial){
  }
  events.push({type:"attack.resolved",player:actor,from,to});checkElimination(s,events);return events;
 }
-const api=Object.freeze({createState,createEventBus,startMatch,endTurn,summon,move,swap,attack,canTargetOfficial,effectiveStats,effectiveCost,addCostModifier,modify});
+const api=Object.freeze({createState,createEventBus,startMatch,endTurn,summon,move,swap,attack,canTargetOfficial,effectiveStats,effectiveCost,addCostModifier,modify,lifeStatus});
 if(typeof module==="object"&&module.exports)module.exports=api;
 else root.TharisArenaState=api;
 })(typeof globalThis!=="undefined"?globalThis:this);
