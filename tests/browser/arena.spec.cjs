@@ -893,9 +893,13 @@ test('camera zoom, constant orbs, pan, pinch, banner and reset',async({page})=>{
  const size=async el=>(await el.boundingBox()).width;
  const baseline=await size(orb),cardWidth=await size(own),bannerWidth=await size(banner);
  const setZoom=async v=>range.evaluate((el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}))},v);
- for(const v of [50,150,100]){await setZoom(v);expect(Math.abs(await size(orb)-baseline)).toBeLessThan(1);expect(Math.abs(await size(own)-cardWidth*v/100)).toBeLessThan(2);expect(Math.abs(await size(banner)-bannerWidth*v/100)).toBeLessThan(2)}
- const box=await board.boundingBox();const point=await board.evaluate(el=>{const r=el.getBoundingClientRect();for(let y=.4;y<.6;y+=.025)for(let x=.3;x<.7;x+=.025){const a=r.left+r.width*x,b=r.top+r.height*y,t=document.elementFromPoint(a,b);if(t&&el.contains(t)&&!t.closest('button,[role=button],.td-v4-pile'))return {x:a,y:b}}return null});expect(point).not.toBeNull();
- await page.mouse.move(point.x,point.y);await page.mouse.down();await page.mouse.move(point.x+25,point.y+15,{steps:4});await page.mouse.up();expect((await board.boundingBox()).x).toBeGreaterThan(box.x+10);
+ await expect(range).toHaveAttribute('min','100');await setZoom(50);await expect(range).toHaveValue('100');
+ const effects=d.locator('.td-v6-effects'),pass=d.locator('#tdPassFlag'),effectWidth=await size(effects),passWidth=await size(pass);
+ await expect(d.locator('.td-flag-motion').first()).toBeHidden();
+ for(const v of [100,150,100]){await setZoom(v);expect(Math.abs(await size(orb)-baseline)).toBeLessThan(1);expect(Math.abs(await size(own)-cardWidth*v/100)).toBeLessThan(2);expect(Math.abs(await size(banner)-bannerWidth*v/100)).toBeLessThan(2);expect(Math.abs(await size(effects)-effectWidth*v/100)).toBeLessThan(2);expect(Math.abs(await size(pass)-passWidth*v/100)).toBeLessThan(2)}
+ await setZoom(125);
+ const box=await board.boundingBox(),fxBox=await effects.boundingBox();const point=await board.evaluate(el=>{const r=el.getBoundingClientRect();for(let y=.4;y<.6;y+=.025)for(let x=.3;x<.7;x+=.025){const a=r.left+r.width*x,b=r.top+r.height*y,t=document.elementFromPoint(a,b);if(t&&el.contains(t)&&!t.closest('button,[role=button],.td-v4-pile'))return {x:a,y:b}}return null});expect(point).not.toBeNull();
+ await page.mouse.move(point.x,point.y);await page.mouse.down();await page.mouse.move(point.x+25,point.y+15,{steps:4});await page.mouse.up();expect((await board.boundingBox()).x).toBeGreaterThan(box.x+10);expect(Math.abs(((await effects.boundingBox()).x-fxBox.x)-((await board.boundingBox()).x-box.x))).toBeLessThan(2);
  await d.getByRole('button',{name:'Centralizar'}).click();
  const session=await page.context().newCDPSession(page);
  await session.send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:2});

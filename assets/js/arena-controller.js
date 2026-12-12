@@ -12,23 +12,24 @@ const board={player:slots,enemy:[...enemyNodes.slice(5),...enemyNodes.slice(0,5)
 const hint=t=>$('tdBattleHint').textContent=t;
 const cameraLayout=dialog.querySelector('.td-arena-layout'),cameraBoard=dialog.querySelector('.td-board');
 const cameraControls=document.createElement('div');cameraControls.className='td-camera-controls';
-const cameraRange=document.createElement('input');cameraRange.type='range';cameraRange.min='50';cameraRange.max='150';cameraRange.step='5';cameraRange.value='100';cameraRange.setAttribute('aria-label','Zoom do tabuleiro');
+const cameraRange=document.createElement('input');cameraRange.type='range';cameraRange.min='100';cameraRange.max='150';cameraRange.step='5';cameraRange.value='100';cameraRange.setAttribute('aria-label','Zoom do tabuleiro');
 const cameraLabel=document.createElement('output');const cameraReset=document.createElement('button');cameraReset.type='button';cameraReset.textContent='Centralizar';cameraControls.append(cameraRange,cameraLabel,cameraReset);cameraLayout.append(cameraControls);
 let cameraZoom=1,cameraX=0,cameraY=0,cameraDrag=null;
 function applyCamera(){
  const w=cameraLayout.clientWidth,h=cameraLayout.clientHeight;
- cameraX=Math.max(-w*.35,Math.min(w*.35,cameraX));cameraY=Math.max(-h*.35,Math.min(h*.35,cameraY));
+ const maxX=w*(cameraZoom-1)/2,maxY=h*(cameraZoom-1)/2;
+ cameraX=Math.max(-maxX,Math.min(maxX,cameraX));cameraY=Math.max(-maxY,Math.min(maxY,cameraY));
  cameraLayout.style.setProperty('--td-camera-z',cameraZoom);cameraLayout.style.setProperty('--td-camera-inverse',1/cameraZoom);
  cameraLayout.style.setProperty('--td-camera-x',cameraX+'px');cameraLayout.style.setProperty('--td-camera-y',cameraY+'px');
  cameraLayout.toggleAttribute('data-camera-active',cameraZoom!==1||cameraX!==0||cameraY!==0);
- for(const banner of cameraLayout.querySelectorAll(':scope > .td-b063-enemy-cloth')){
+ for(const banner of cameraLayout.querySelectorAll(':scope > :is(.td-b063-enemy-cloth,#tdPassFlag)')){
  const x=banner.offsetLeft+banner.offsetWidth/2-w/2,y=banner.offsetTop+banner.offsetHeight/2-h/2;
  banner.style.setProperty('--td-banner-x',cameraX+x*(cameraZoom-1)+'px');banner.style.setProperty('--td-banner-y',cameraY+y*(cameraZoom-1)+'px');
  }
  cameraRange.value=String(Math.round(cameraZoom*100));cameraLabel.textContent=cameraRange.value+'%';
 }
 function resetCamera(){cameraZoom=1;cameraX=cameraY=0;cameraDrag=null;applyCamera()}
-function zoomCamera(value){cameraZoom=Math.max(.5,Math.min(1.5,value));applyCamera()}
+function zoomCamera(value){cameraZoom=Math.max(1,Math.min(1.5,value));applyCamera()}
 cameraRange.addEventListener('input',()=>zoomCamera(Number(cameraRange.value)/100));cameraReset.addEventListener('click',resetCamera);
 cameraBoard.addEventListener('wheel',e=>{if(acting||flight||!$('tdBattlePreview').hidden)return;e.preventDefault();zoomCamera(cameraZoom+(e.deltaY<0?.05:-.05))},{passive:false});
 const cameraPointers=new Map();let pinch=null;
