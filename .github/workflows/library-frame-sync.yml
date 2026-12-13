@@ -28,7 +28,7 @@ jobs:
               data=urllib.request.urlopen(base+'tharis-doom-manager/7d9ddcb7fd33380e9baa97786302b5bc00cd000b/frame-export/'+id+'.png').read()
               im=Image.open(io.BytesIO(data)).convert('RGBA')
               assert im.size==(408,771)
-              im.save(target,format='WEBP',lossless=True)
+              im.save(target,format='WEBP',lossless=True,exact=True)
               assert Image.open(target).convert('RGBA').tobytes()==im.tobytes()
           print('21 approved images transferred, pixel-exact WebP')
           PY
