@@ -1,0 +1,44 @@
+/* Arena logo metallic layers — isolated staging, no gameplay changes.
+ * Active only after an explicit .td-metal-logo element is integrated.
+ * All four source PNGs share a 1918x623 transparent canvas.
+ */
+#tdCinematicEntrance .td-metal-logo{
+ position:absolute;left:50%;top:3%;transform:translateX(-50%);
+ width:54%;aspect-ratio:1918/623;pointer-events:none;isolation:isolate;z-index:2
+}
+#tdCinematicEntrance .td-metal-logo img{
+ position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+ pointer-events:none
+}
+#tdCinematicEntrance[open] .td-metal-logo .td-metal-crown{
+ animation:tdMetalCrown 6s ease-in-out infinite
+}
+#tdCinematicEntrance[open] .td-metal-logo .td-metal-letters{
+ animation:tdMetalLetters 6s ease-in-out infinite
+}
+#tdCinematicEntrance[open] .td-metal-logo .td-metal-bottom{
+ animation:tdMetalBottom 6s ease-in-out infinite
+}
+#tdCinematicEntrance .td-metal-logo .td-metal-reflex{
+ opacity:0;mix-blend-mode:screen
+}
+#tdCinematicEntrance[open] .td-metal-logo .td-metal-reflex{
+ animation:tdMetalReflection 7s ease-in-out infinite
+}
+@keyframes tdMetalCrown{
+ 0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}
+}
+@keyframes tdMetalLetters{
+ 0%,100%{filter:brightness(1)}50%{filter:brightness(1.065)}
+}
+@keyframes tdMetalBottom{
+ 0%,100%{filter:brightness(1)}50%{filter:brightness(1.055)}
+}
+@keyframes tdMetalReflection{
+ 0%,17%,82%,100%{opacity:0;transform:translateX(-10%)}
+ 38%{opacity:.25}62%{opacity:.32;transform:translateX(10%)}
+}
+@media(prefers-reduced-motion:reduce){
+ #tdCinematicEntrance .td-metal-logo img{animation:none!important;filter:none!important;transform:none!important}
+ #tdCinematicEntrance .td-metal-logo .td-metal-reflex{opacity:0!important}
+}
