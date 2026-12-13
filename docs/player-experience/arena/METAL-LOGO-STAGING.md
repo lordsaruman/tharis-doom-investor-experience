@@ -1,21 +1,25 @@
-# Arena — logotipo metálico, integração isolada
-Branch: `preview/arena-metal-logo-staging`
-Baseline: `a1d89bd9dc964f01c5c63236067387a18a2866b5`
-Status: **staging, NÃO publicado na Beta**
+# Arena — logotipo metálico aprovado (N1)
 
-## Escopo aprovado
-Adicionar logotipo metálico (quatro camadas RGBA 1918x623), animar de forma sutil, preservar toda a Arena e aplicar N1. Nenhum motor de jogo, main, Effekseer ou outras interfaces será alterado.
+## Identidade e escopo
+- Arte aprovada pelo usuário; cinco PNGs originais com fundo transparente.
+- Base da Beta: `a1d89bd9dc964f01c5c63236067387a18a2866b5`.
+- Branch de preparação: `preview/arena-metal-logo-staging`.
+- Objetivo: substituir visualmente, na entrada cinematográfica, o logotipo dourado incorporado ao bitmap, preservando a imagem original, os botões, a lógica, a Arena, main e Effekseer.
 
-## Arquivos binários pendentes
-Enviar os seguintes PNGs previamente aprovados a `assets/arena/logo-metalico/`:
-- `01_coroa_e_rubi.png`
-- `02_tharis_doom.png`
-- `03_tcg_e_ornamentos.png`
-- `04_reflexo_movel.png`
+## Integração
+- PNGs em `assets/arena/logo-metalico/`, composição `02_tharis_doom.png` + `03_tcg_e_ornamentos.png` + `01_coroa_e_rubi.png`, reflexo separado `04_reflexo_movel.png`.
+- `00_logo_completo.png` é somente referência, não sobreposto às camadas.
+- `index.html` adiciona somente o CSS e o contêiner visual sob `#tdCinematicEntrance`.
+- `assets/arena-logo-metalico.css` adiciona máscara suave opaca da área do logo antigo, brilho e micromovimento de coroa; `prefers-reduced-motion` desativa animações. O bitmap `assets/arena-portal-cinematic.png` permanece inalterado.
 
-O pacote contém também `00_logo_completo.png` para conferência e fallback; **não deve ser desenhado simultaneamente às três camadas**, para não duplicar o logotipo.
+## Evidências N1
+- Cinco blobs Git conferidos com SHA-1 Git dos arquivos no pacote aprovado; tamanho, 1918×623 e RGBA verificados localmente.
+- Verificação estrutural da branch: CSS vinculado uma vez, contêiner e máscara únicos, cada um dos quatro PNGs referenciado uma vez, chaves CSS balanceadas e seletor de redução de movimento presente: aprovado.
+- Comparação Git `a1d89bd..631ace0`: somente `index.html` (duas linhas modificadas), um CSS novo, PNGs e documentação; sem alterações de motor, eventos ou regras.
+- **Não executado:** regressão Chromium completa e testes do motor (N1 visual, sem mudança comportamental).
+- **Ainda pendente:** inspeção visual manual no navegador em resolução desktop e móvel; CSS de ocultação do logo embutido é uma aproximação por preenchimento suave, não uma restauração do cenário.
+- Publicação Beta deve ser confirmada por workflow GitHub Pages depois de promoção CAS. Não confundir CI com homologação humana.
 
-## Integração posterior à transferência
-O CSS isolado está em `assets/arena-logo-metalico.css`. Criar um contêiner absoluto `.td-metal-logo` na entrada cinematográfica com as quatro imagens e classes `.td-metal-crown`, `.td-metal-letters`, `.td-metal-bottom` e `.td-metal-reflex`. Conferir se o background está livre de logotipo antigo antes de sobrepor, e se necessário substituir somente a região de marca, sem reconstruir o panorama. Ajustar posicionamento exclusivamente com captura visual; o CSS de staging tem valores iniciais não homologados.
-
-Antes de promover à branch Beta, verificar transparência RGBA, integridade visual e mobile, ausência de logotipo duplicado e comportamento de `prefers-reduced-motion`. Não repetir motor/Chromium completo para alteração N1. Promover por CAS com HEAD revisitado e registrar workflow de publicação; homologação visual permanece humana.
+## Controle de alterações
+- Não modificar branch `main`, recursos do Effekseer, regras, biblioteca ou trabalho de Codex.
+- Antes da promoção Beta, comparar HEAD e promover por atualização condicionada, somente se fast-forward; se divergente, reconciliar sem force push.
