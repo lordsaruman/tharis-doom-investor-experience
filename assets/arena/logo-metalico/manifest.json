@@ -1,0 +1,35 @@
+{
+  "status": "camadas_png_reais",
+  "fonte": "a_high_detail_game_logo_asset_set_on_transparent_b.png",
+  "canvas": {
+    "width": 1918,
+    "height": 623
+  },
+  "composicao_estatica": "identica_ao_logo_completo",
+  "layers": [
+    {
+      "file": "01_coroa_e_rubi.png",
+      "zIndex": 1
+    },
+    {
+      "file": "02_tharis_doom.png",
+      "zIndex": 2
+    },
+    {
+      "file": "03_tcg_e_ornamentos.png",
+      "zIndex": 3
+    },
+    {
+      "file": "04_reflexo_movel.png",
+      "zIndex": 4,
+      "blendMode": "screen",
+      "role": "opcional, reflexo estilizado"
+    }
+  ],
+  "notes": [
+    "As camadas compartilham o mesmo canvas e usam transparência RGBA.",
+    "A recomposição estática das camadas 01–03 reproduz exatamente o logo recortado da arte gerada.",
+    "A separação é espacial e pode apresentar recortes aparentes em deslocamentos grandes; usar movimentos discretos.",
+    "Nenhum arquivo do jogo ou GitHub foi alterado."
+  ]
+}
