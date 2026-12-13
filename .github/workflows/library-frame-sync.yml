@@ -1,0 +1,40 @@
+name: Sync approved creature images
+on:
+  push:
+    branches: [preview/library-frame-sync]
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python -m pip install Pillow
+          python <<'PY'
+          import json, urllib.request, io, pathlib
+          from PIL import Image
+          base='https://raw.githubusercontent.com/lordsaruman/'
+          rev='159e542f6bf54d07e0c69db7e97371a148777deb'
+          diff=json.load(urllib.request.urlopen('https://api.github.com/repos/lordsaruman/tharis-doom-library/compare/d679cfe30c199bb90cb89082d7c87904c557fa77...'+rev))
+          ids={pathlib.Path(f['filename']).name.split('.')[0] for f in diff['files']}
+          assert len(ids)==21
+          root=pathlib.Path('assets/galeria/cartas')
+          catalog=json.loads((root/'catalogo-publico.json').read_text())
+          paths={r[1][:-5]:root/r[4] for r in catalog}
+          for id in sorted(ids):
+              target=paths[id]
+              assert target.is_file() and target.suffix=='.webp'
+              data=urllib.request.urlopen(base+'tharis-doom-manager/7d9ddcb7fd33380e9baa97786302b5bc00cd000b/frame-export/'+id+'.png').read()
+              im=Image.open(io.BytesIO(data)).convert('RGBA')
+              assert im.size==(408,771)
+              im.save(target,format='WEBP',lossless=True)
+              assert Image.open(target).convert('RGBA').tobytes()==im.tobytes()
+          print('21 approved images transferred, pixel-exact WebP')
+          PY
+          test "$(git diff --name-only | wc -l)" = 21
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/galeria/cartas
+          git commit -m 'Sync 21 approved creature images from library 159e542'
+          git push origin HEAD:refs/heads/preview/library-frame-sync
