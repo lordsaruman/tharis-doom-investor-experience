@@ -1,0 +1,51 @@
+import pathlib, zipfile, hashlib, re
+root=pathlib.Path('_site')
+archive=pathlib.Path('assets/arena-entrada-homologada.zip')
+dest=root/'assets/arena-approved'
+dest.mkdir(parents=True,exist_ok=True)
+names=['matrix.webp']+[f'{b}-{s}.png' for b in ['entrar','preparar'] for s in ['normal','hover','pressionado']]+['preview.html']
+with zipfile.ZipFile(archive) as z:
+    assert z.testzip() is None
+    assert set(z.namelist())==set(names+['SHA256SUMS.txt'])
+    sums=dict((n,h) for h,n in (l.split() for l in z.read('SHA256SUMS.txt').decode().splitlines()))
+    assert set(sums)==set(names)
+    for n in names:
+        data=z.read(n)
+        assert hashlib.sha256(data).hexdigest()==sums[n]
+        if n!='preview.html': (dest/n).write_bytes(data)
+    preview=z.read('preview.html').decode()
+css=re.search(r'<style>(.*?)</style>',preview,re.S).group(1)
+js=re.search(r'<script>(.*?)</script>',preview,re.S).group(1)
+# Preserve the approved animation algorithm and artwork, not preview click handlers.
+urls=re.findall(r'url\((data:image/[^)]+)\)',css)
+assert len(urls)==7
+for u,n in zip(urls,names[:7]):
+    import base64
+    assert base64.b64decode(u.split(',',1)[1])==(dest/n).read_bytes()
+    css=css.replace(u,n)
+css=css[css.index('main{'):]
+css=css.replace('main{','.td-cinematic-actions{',1)
+css=re.sub(r'(?<![\w.-])button(?=[:{,])','.td-cinematic-actions button',css)
+css=css.replace('.entrar','#tdCinematicEnter').replace('.preparar','#tdCinematicPrepare')
+css=css.replace('canvas{','.td-cinematic-actions canvas{').replace('output{','#tdCinematicStatus{').replace(',output',',#tdCinematicStatus')
+css += '\n#tdCinematicEntrance .td-cinematic-actions button{left:50%;height:auto;color:transparent;background-color:transparent;box-shadow:none}#tdCinematicEntrance #tdCinematicEnter{width:51%;top:37%;aspect-ratio:735/374}#tdCinematicEntrance #tdCinematicPrepare{width:30%;top:78%;aspect-ratio:621/235}#tdCinematicEntrance .td-cinematic-actions{background-image:url(matrix.webp)}'
+js=js.replace("document.querySelector('#c')","document.querySelector('#tdApprovedCanvas')")
+js=re.sub(r"im.src='data:image/[^']+';", "im.src='assets/arena-approved/matrix.webp';",js)
+js=js.replace('if(!paused)time+=','if(!paused&&c.closest(\'dialog\').open)time+=').replace('let k=paused?0:1;','if(!c.closest(\'dialog\').open){requestAnimationFrame(draw);return}let k=paused?0:1;')
+assert 'data:image/' not in js
+(dest/'portal.css').write_text(css)
+(dest/'portal.js').write_text(js)
+html=(root/'index.html').read_text()
+old='<span aria-hidden="true" class="td-motion-fire"></span><span aria-hidden="true" class="td-motion-cloth"></span>'
+link='<link rel="stylesheet" href="assets/arena-portal-ambient.css?v=motion2">'
+assert html.count(old)==html.count(link)==1
+html=html.replace(old,'<canvas id="tdApprovedCanvas" width="1648" height="928" aria-hidden="true"></canvas>',1).replace(link,'<link rel="stylesheet" href="assets/arena-approved/portal.css">',1)
+# Inline legacy style is appended dynamically; approved CSS must override it.
+(dest/'portal.css').write_text(css+'\n#tdCinematicEntrance .td-cinematic-actions button:hover{background-color:transparent}#tdCinematicEntrance .td-cinematic-actions button{background-size:contain;background-repeat:no-repeat;background-position:center}#tdCinematicEntrance .td-cinematic-actions{container-type:inline-size}#tdCinematicEntrance #tdCinematicEnter{background-image:url(entrar-normal.png)}#tdCinematicEntrance #tdCinematicEnter:hover{background-image:url(entrar-hover.png)}#tdCinematicEntrance #tdCinematicEnter:active{background-image:url(entrar-pressionado.png)}#tdCinematicEntrance #tdCinematicPrepare{background-image:url(preparar-normal.png)}#tdCinematicEntrance #tdCinematicPrepare:hover{background-image:url(preparar-hover.png)}#tdCinematicEntrance #tdCinematicPrepare:active{background-image:url(preparar-pressionado.png)}')
+assert '</body>' in html
+html=html.replace('</body>','<script src="assets/arena-approved/portal.js" defer></script></body>',1)
+(root/'index.html').write_text(html)
+(root/'assets/arena-entrada-homologada.zip').unlink()
+oldzip=root/'assets/arena_integracao_v3 (1).zip'
+if oldzip.exists(): oldzip.unlink()
+print('Approved package: eight SHA256 checks passed; existing navigation retained')
