@@ -58,6 +58,14 @@ jobs:
             node --check _site/assets/arena-approved/portal.js
             portal_reuse=true
           fi
+          if [ "$BEFORE" = '26fb448b26dd180aa4f7ad24f5734b74cca7507a' ] && git diff --quiet "$BEFORE" HEAD -- . ':(exclude)scripts/prepare-arena-approved.py' ':(exclude).github/workflows/player-pages.yml'; then
+            mkdir -p _site
+            cp index.html _site/
+            cp -a assets _site/
+            python3 scripts/prepare-arena-approved.py
+            node --check _site/assets/arena-approved/portal.js
+            portal_reuse=true
+          fi
           echo "portal_reuse=$portal_reuse" >> "$GITHUB_OUTPUT"
           camera=false
           if [ "$BEFORE" = '08ee7c24055a4de839a82e3149e7b0fcc409d2b5' ]; then
