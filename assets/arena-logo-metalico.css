@@ -1,10 +1,22 @@
+
+/* Opaque, feathered sky restoration over the old bitmap wordmark.
+ * No pixel of the approved source PNG is modified. Do not render both logos.
+ */
+#tdCinematicEntrance .td-metal-logo-backdrop{
+ position:absolute;left:26%;top:-2%;width:48%;height:29%;
+ pointer-events:none;z-index:1;
+ background:linear-gradient(180deg,#16171d 0%,#27242a 38%,#3b3538 70%,#5b504b 100%);
+ -webkit-mask-image:radial-gradient(ellipse 67% 78% at 50% 53%,#000 66%,transparent 100%);
+ mask-image:radial-gradient(ellipse 67% 78% at 50% 53%,#000 66%,transparent 100%);
+}
+
 /* Arena logo metallic layers — isolated staging, no gameplay changes.
  * Active only after an explicit .td-metal-logo element is integrated.
  * All four source PNGs share a 1918x623 transparent canvas.
  */
 #tdCinematicEntrance .td-metal-logo{
- position:absolute;left:50%;top:3%;transform:translateX(-50%);
- width:54%;aspect-ratio:1918/623;pointer-events:none;isolation:isolate;z-index:2
+ position:absolute;left:50%;top:1.4%;transform:translateX(-50%);
+ width:38%;aspect-ratio:1918/623;pointer-events:none;isolation:isolate;z-index:2
 }
 #tdCinematicEntrance .td-metal-logo img{
  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
