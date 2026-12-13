@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "status": "asset-transfer-pending",
+  "canvas": {
+    "width": 1918,
+    "height": 623,
+    "format": "PNG RGBA"
+  },
+  "approvedLayerOrder": [
+    "02_tharis_doom.png",
+    "03_tcg_e_ornamentos.png",
+    "01_coroa_e_rubi.png"
+  ],
+  "files": [
+    {
+      "name": "00_logo_completo.png",
+      "bytes": 1442857,
+      "sha256": "547be612bb39168b26bc72b017c723cb096d99fef83be13caf29a678d2afa7e1"
+    },
+    {
+      "name": "01_coroa_e_rubi.png",
+      "bytes": 233626,
+      "sha256": "7d8d414529d552bfd4e65d6128aa472514d7fc3bc251c1a001d91e833fde8e51"
+    },
+    {
+      "name": "02_tharis_doom.png",
+      "bytes": 871023,
+      "sha256": "c84df03cd5bc54fe78e0ab0950e3227f526d6a4f090e39d27f9dd968d4130ee9"
+    },
+    {
+      "name": "03_tcg_e_ornamentos.png",
+      "bytes": 356351,
+      "sha256": "6a1112ef3b0c2440bfbb6b3bfd65be57fb90fd2aabbf688e27c019f91567b945"
+    },
+    {
+      "name": "04_reflexo_movel.png",
+      "bytes": 19114,
+      "sha256": "70b4b03decbf15536d184b2c0016a61714d62e5059ee96ac49aa24c0d02e008a"
+    }
+  ],
+  "qa": {
+    "local_rgba": true,
+    "alpha_transparency": true,
+    "composite_pixel_max_diff": 4,
+    "composite_changed_channel_values": 389,
+    "composite_total_channel_values": 4779656
+  },
+  "publication": {
+    "beta": "not_deployed",
+    "branch": "preview/arena-metal-logo-staging",
+    "requires": [
+      "binary_upload",
+      "no_duplicate_logo_visual_check",
+      "N1",
+      "CAS_promotion"
+    ]
+  }
+}
