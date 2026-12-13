@@ -47,7 +47,7 @@ with (dest/'portal.css').open('a') as f: f.write("\n#tdCinematicEntrance .td-cin
 logo=root/'assets/arena-wordmark.png'
 import struct
 raw=logo.read_bytes()
-assert raw[:8]==b'\x89PNG\r\n\x1a\n' and raw[12:16]==b'IHDR'
+assert raw[:8]==bytes.fromhex('89504e470d0a1a0a') and raw[12:16]==b'IHDR'
 w,h,depth,kind=struct.unpack('>IIBB',raw[16:26])
 assert (w,h)==(2048,768) and kind==6
 canvas='<canvas id="tdApprovedCanvas" width="1648" height="928" aria-hidden="true"></canvas>'

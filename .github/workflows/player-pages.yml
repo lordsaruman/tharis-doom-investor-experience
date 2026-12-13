@@ -74,7 +74,7 @@ jobs:
             grep -A3 '#tdCinematicEntrance #tdCinematicPrepare:hover {' _site/assets/arena-approved/portal.css | grep 'mask-image:none'
             portal_reuse=true
           fi
-          if [ "$BEFORE" = '5e420f2facc88f42a4b49ba31101d3425aa8cf3b' ] && git diff --quiet "$BEFORE" HEAD -- . ':(exclude)scripts/prepare-arena-approved.py' ':(exclude)assets/arena-wordmark.png' ':(exclude).github/workflows/player-pages.yml'; then
+          if git diff --quiet '5e420f2facc88f42a4b49ba31101d3425aa8cf3b' HEAD -- . ':(exclude)scripts/prepare-arena-approved.py' ':(exclude)assets/arena-wordmark.png' ':(exclude).github/workflows/player-pages.yml'; then
             mkdir -p _site
             cp index.html _site/
             cp -a assets _site/
