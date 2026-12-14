@@ -85,3 +85,8 @@
 #tdBattle .td-independent-supplies .td-b063-coins i{width:90%;height:100%;min-width:0;aspect-ratio:auto;background-size:contain;background-position:center;background-repeat:no-repeat}
 @media(min-width:701px){#tdBattle .td-independent-supplies.player{width:21%;bottom:12%;left:1.463%}}
 @media(max-width:700px){#tdBattle .td-independent-supplies{height:7.2cqh}}
+
+/* N2: enemy supply frame clears round panel; center counters on visible medal artwork. */
+#tdBattle .td-independent-supplies.player{--medal-x:12%}
+#tdBattle .td-independent-supplies.enemy{--medal-x:14%}
+@media(min-width:701px){#tdBattle .td-independent-supplies.enemy{height:8.6%}}
