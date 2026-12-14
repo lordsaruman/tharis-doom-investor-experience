@@ -300,3 +300,10 @@ A mão exibe custo no topo direito. Campo: vida no topo esquerdo, custo no direi
 Campo usa a arte fieldImage do registro verificado e sobrepõe a moldura homologada, blob 220cecb94791827711470c81e34afc235cbe021b. Os números continuam dinâmicos e a Vida mantém a coloração da partida. A inspeção e a mão conservam o Completo; cartas sem Campo ou com imagem inválida usam a representação anterior. As regras, a câmera e o contêiner de animação permanecem os existentes. O catálogo ainda não recebe cartas da Forja por sincronização automática; quando o feed aprovado fornecer fieldImage, o consumidor já está preparado.
 
 Validação local: 12 testes relacionados ao catálogo, estado, sessão e modificadores; fixture Chromium de centros, cor da Vida e tamanho constante em zoom 150%. Preparado em branch isolada a partir de 64ef691; promoção Beta condicionada à reconciliação da reserva de preview/arena-pve.
+
+### PE-ARENA-SETTINGS-AUDIO-001 — revisão técnica pendente
+
+Base 053c7f4bbd7d4bd89e4ef31570cd4b078cc36903. Menu abaixo de Sair, seletor original, player oficial visível enquanto ativo. Primeiro acesso desligado, volume 35%, repetição ligada. Preferências locais tharis-arena-music-v1. Ao sair o iframe é destruído. O navegador pode exigir Play após restauração.
+
+N2 local em Chrome 158.0.8127.108, com Playwright disponível e CHROME_PATH apontando para o Chrome. Executar na raiz com node tests/browser/arena-music.cjs. PASS com API simulada para ativação sob demanda, id, volume 61, fim com e sem repetição, Escape, saída, restauração após recarga, qualidade baixa e desligamento. Com LIVE=1 o embed oficial jIxas0a-KgM informou getPlayerState() = 1 após 9 s. Duas mensagens de pageerror "A network error occurred." sem atribuição no ensaio com rede filtrada. Sem aferição sonora, ciclo real completo, homologação visual ou suíte integral. node --check assets/js/arena-settings.js e git diff --check passaram.
+ERR-003 B local FETCH_HEAD permission denied e clone local sem branch de governança, recuperados com fetch autorizado e clone canônico C. Reserva 262dc99. Beta exige aprovação técnica independente, reconciliação de reserva e CAS.
