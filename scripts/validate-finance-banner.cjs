@@ -18,7 +18,7 @@ const fs=require('node:fs');
  const svg=scene.querySelector('svg'), warp=svg.querySelector('feDisplacementMap');
  const samples=[];
  for(let i=0;i<5;i++){
-  samples.push({time:svg.getCurrentTime(),cloth:warp.scale.animVal,water:getComputedStyle(svg.querySelector('.fn-water')).strokeDashoffset,sun:getComputedStyle(svg.querySelector('.fn-sunlight')).opacity,lamp:getComputedStyle(svg.querySelector('.fn-lantern')).opacity,gold:[...svg.querySelectorAll('.fn-spark')].map(x=>getComputedStyle(x).opacity)});
+  samples.push({time:svg.getCurrentTime(),cloth:Number(warp.getAttribute("scale")),water:getComputedStyle(svg.querySelector('.fn-water')).strokeDashoffset,sun:getComputedStyle(svg.querySelector('.fn-sunlight')).opacity,lamp:getComputedStyle(svg.querySelector('.fn-lantern')).opacity,gold:[...svg.querySelectorAll('.fn-spark')].map(x=>getComputedStyle(x).opacity)});
   await new Promise(r=>setTimeout(r,350));
  }
  return {border:cs.borderTopWidth,panelBorder:ps.borderTopWidth,ornament:fs.borderTopWidth,panelOrnament:pp.borderTopWidth,backgroundInset:[bg.top,bg.right,bg.bottom,bg.left],backgroundAnimation:bg.animationName,backgroundTransform:bg.transform,sceneDisplay:getComputedStyle(scene).display,clip:svg.querySelector('#fn-cloth-clip path').getAttribute('d'),samples};
