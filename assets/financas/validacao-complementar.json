@@ -1,0 +1,123 @@
+{
+  "10-moedas": {
+    "dimensoes": [
+      1536,
+      1024
+    ],
+    "alpha_zero_pct": 57.83,
+    "alpha_max": 254,
+    "sha256": "0327bc0ddce0424996ffb8304f717bedb39f629fa5b9e57b9ff297ef6bd129d5"
+  },
+  "11-jogadores": {
+    "dimensoes": [
+      1536,
+      1024
+    ],
+    "alpha_zero_pct": 49.64,
+    "alpha_max": 254,
+    "sha256": "2c145c3ec08cd4a1ba74f6f1c08f199578653ff1dce6b8b2b5ac5ecf3f49a2f6"
+  },
+  "12-controle": {
+    "dimensoes": [
+      1536,
+      1024
+    ],
+    "alpha_zero_pct": 49.72,
+    "alpha_max": 254,
+    "sha256": "303f94a1c57d307651c69c20867671436139ac74b13e0160f21441adec046881"
+  },
+  "13-relogio": {
+    "dimensoes": [
+      1536,
+      1024
+    ],
+    "alpha_zero_pct": 55.95,
+    "alpha_max": 254,
+    "sha256": "fcb1261d987d33f3d54af5d15e5d0698876e49c7575db15498ee6d3084c1eba2"
+  },
+  "14-globo": {
+    "dimensoes": [
+      1536,
+      1024
+    ],
+    "alpha_zero_pct": 66.49,
+    "alpha_max": 254,
+    "sha256": "c4bedf73dd8ac2cb02469d293d90f0d270ba5cdd6c75c301f8ce0a8e664b8713"
+  },
+  "15-icones-receita": {
+    "dimensoes": [
+      1536,
+      1024
+    ],
+    "alpha_zero_pct": 52.73,
+    "alpha_max": 254,
+    "sha256": "77a54cc29b4750019d6e660d975a81a276e7f3f01335fafca109fbd90f84392c"
+  },
+  "16-emblema-solar": {
+    "dimensoes": [
+      1536,
+      1024
+    ],
+    "alpha_zero_pct": 77.36,
+    "alpha_max": 254,
+    "sha256": "28fa53296351201fcf813d09fd4b5e904dd79fdcfbb055eef3a041265b054eea"
+  },
+  "17-moldura": {
+    "dimensoes": [
+      1672,
+      941
+    ],
+    "alpha_zero_pct": 85.61,
+    "alpha_max": 255,
+    "sha256": "e7d3746d4162bcb622fbd83bce57ae31d8be4f829ad2a64a54e069cdccb04d4c",
+    "centro_alpha": 0,
+    "border_image_slice_sugerido_px": 220
+  },
+  "18-pedra": {
+    "dimensoes": [
+      1536,
+      1024
+    ],
+    "alpha_zero_pct": 0.0,
+    "alpha_max": 255,
+    "sha256": "49fa506d6dbb4a80eafd85ef35895824b9e73bda0575b333ac8cdea0ed8851fa",
+    "diferenca_media_bordas_horizontal": 5.380533854166667,
+    "diferenca_media_bordas_vertical": 6.821397569444445
+  },
+  "originais/01-banner-financas.png": {
+    "alpha_zero_pct": 0.0,
+    "alpha_max": 255
+  },
+  "originais/02-cartas-colecoes.png": {
+    "alpha_zero_pct": 46.1,
+    "alpha_max": 254
+  },
+  "originais/03-conteudo-premium.png": {
+    "alpha_zero_pct": 47.31,
+    "alpha_max": 254
+  },
+  "originais/04-campanhas-expansoes.png": {
+    "alpha_zero_pct": 56.62,
+    "alpha_max": 254
+  },
+  "originais/05-temporadas-competitivas.png": {
+    "alpha_zero_pct": 54.23,
+    "alpha_max": 254
+  },
+  "originais/06-physical.png": {
+    "alpha_zero_pct": 0.0,
+    "alpha_max": 255
+  },
+  "originais/07-chronicles.png": {
+    "alpha_zero_pct": 0.0,
+    "alpha_max": 255
+  },
+  "originais/08-championship.png": {
+    "alpha_zero_pct": 0.0,
+    "alpha_max": 255
+  },
+  "originais/09-universe.png": {
+    "alpha_zero_pct": 0.0,
+    "alpha_max": 255
+  }
+}
