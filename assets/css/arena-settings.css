@@ -7,3 +7,6 @@
 #arenaOptions input{accent-color:#bc995d;cursor:pointer}
 #tdBattle #arenaOptions #tdBattleQuality{position:static;height:auto;padding:4px;font:inherit;cursor:pointer}
 #arenaSettings{max-height:89%;overflow:auto}
+
+/* Keep the gear clear of the enemy supply panel at desktop sizes. */
+@media (min-width:601px){#tdBattle #arenaSettings{right:13%;top:1.4%}}
