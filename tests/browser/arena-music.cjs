@@ -43,12 +43,12 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  await enter();
  const gear=page.locator('#arenaGear'),options=page.locator('#arenaOptions'),toggle=options.locator('input').first();
  await gear.click();
- assert.equal(loads,0);
+ assert.equal(await toggle.isChecked(),true);
  await page.selectOption('#tdBattleQuality','low');
  assert.equal(await page.getAttribute('#tdBattle','data-quality'),'low');
- await toggle.check();
  const playing=()=>page.waitForFunction(()=>window.music instanceof HTMLAudioElement&&!music.paused&&music.currentTime>0);
  await playing();
+ assert.equal(await page.evaluate(()=>music.volume),0.35);
  assert.equal(await page.locator('#arenaSettings iframe,#arenaSettings audio').count(),0);
  assert(await page.evaluate(()=>!music.isConnected&&!music.controls&&music.loop));
  await options.locator('[type=range]').fill('61');
@@ -79,6 +79,11 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  assert.equal(await page.getAttribute('#tdBattle','data-quality'),'low');
  await toggle.uncheck();
  await stopped();
+ const before=loads;
+ await enter();
+ await gear.click();
+ assert.equal(await toggle.isChecked(),false);
+ assert.equal(loads,before);
  assert(!external.some(host=>/youtube|ytimg|googlevideo/.test(host)));
  console.log('PASS Chromium',browser.version(),loads,'MP3 requests',process.env.ARENA_TEST_MP3?'fixture':'asset');
  }finally{await browser.close()}

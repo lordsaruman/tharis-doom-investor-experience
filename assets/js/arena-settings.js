@@ -23,7 +23,7 @@
  const key='tharis-arena-music-v1';
  let saved={},track;
  try{saved=JSON.parse(localStorage.getItem(key))||{}}catch{}
- enabled.checked=saved.enabled===true;
+ enabled.checked=saved.enabled!==false;
  volume.value=Number.isFinite(saved.volume)?saved.volume:35;
  loop.checked=saved.loop!==false;
  function expand(open){
