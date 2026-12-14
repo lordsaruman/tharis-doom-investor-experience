@@ -13,6 +13,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: pip install pillow opencv-python-headless numpy
+      - run: python scripts/build-finance-layers.py
       - run: npm install --no-save --package-lock=false @playwright/test@1.51.1
       - run: npx playwright install chromium
       - run: |
@@ -23,4 +25,7 @@ jobs:
         if: always()
         with:
           name: finance-natural-motion
-          path: finance-recording/
+          path: |
+            finance-recording/
+            assets/financas/motion-*.png
+            assets/financas/motion-background.webp
