@@ -1,0 +1,27 @@
+name: Finance banner isolated visual validation
+on:
+  push:
+    branches: [preview/financas-banner-motion]
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false @playwright/test@1.51.1
+      - run: npx playwright install chromium
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/finance-http.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/index.html >/dev/null && break; sleep 1; done
+          node scripts/validate-finance-banner.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: finance-banner-visual
+          path: finance-visual/
+          if-no-files-found: error
