@@ -10,8 +10,12 @@ concurrency:
   cancel-in-progress: false
 jobs:
   classify:
+    permissions:
+      actions: read
+      contents: read
     runs-on: ubuntu-latest
     outputs:
+      module: ${{ steps.scope.outputs.module }}
       level: ${{ steps.scope.outputs.level }}
       portal_reuse: ${{ steps.scope.outputs.portal_reuse }}
       camera: ${{ steps.scope.outputs.camera }}
@@ -26,10 +30,21 @@ jobs:
           fetch-depth: 0
       - id: scope
         env:
+          GH_TOKEN: ${{ github.token }}
           BEFORE: ${{ github.event.before }}
         run: |
           python3 scripts/test_ci_scope.py
-          level=$(python3 scripts/ci_scope.py "$BEFORE")
+          # Resolve the newest successful actual Pages deployment, not merely a successful run.
+          base=""
+          if runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/player-pages.yml/runs?branch=preview%2Farena-pve&status=success&per_page=20"); then
+            while read -r id sha; do
+              if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/jobs" --jq '.jobs[] | select(.name=="publish" and .conclusion=="success") | .steps[] | select(.name=="Run actions/deploy-pages@v4" and .conclusion=="success") | .name' | grep -q deploy-pages; then
+                base="$sha"; echo "Verified deployment $id $sha"; break
+              fi
+            done < <(jq -r '.workflow_runs[] | [.id,.head_sha] | @tsv' <<< "$runs")
+          fi
+          read -r level module < <(python3 scripts/ci_scope.py "$base")
+          echo "module=$module" >> "$GITHUB_OUTPUT"
           # Isolated workflow changes and manual dispatch retain full regression.
           echo "level=$level" >> "$GITHUB_OUTPUT"
           portal_reuse=false
@@ -123,7 +138,7 @@ jobs:
           echo "camera=$camera" >> "$GITHUB_OUTPUT"
   finance-static:
     needs: classify
-    if: needs.classify.outputs.level == 'N1' || needs.classify.outputs.level == 'N2'
+    if: needs.classify.outputs.module == 'finance'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -138,7 +153,7 @@ jobs:
     if: needs.classify.outputs.level != 'N1' && needs.classify.outputs.portal_reuse != 'true'
     uses: ./.github/workflows/arena-browser.yml
     with:
-      suite: ${{ needs.classify.outputs.level == 'N2' && 'finance' || 'arena' }}
+      suite: ${{ needs.classify.outputs.module == 'finance' && 'finance' || 'arena' }}
       grep: ${{ needs.classify.outputs.forecast_ui == 'true' && 'DEBILITAR official combat through field controls|player swap preserves instance identities|Arena inspection' || needs.classify.outputs.effects_ui == 'true' && 'DEBILITAR official combat through field controls|Arena inspection|combat|camera zoom' || needs.classify.outputs.trait_ui == 'true' && 'DEBILITAR official combat through field controls' || needs.classify.outputs.trait_fix == 'true' && 'player swap preserves instance identities|official traits and life colors' || needs.classify.outputs.hand_glow == 'true' && 'hand glow follows supplies|indicator layout|Arena inspection separates' || needs.classify.outputs.camera == 'true' && 'camera zoom, constant orbs' || '' }}
   publish:
     needs: [classify, engine, browser, finance-static]
@@ -147,7 +162,7 @@ jobs:
       contents: read
       pages: write
       id-token: write
-    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/preview/arena-pve' && needs.classify.result == 'success' && (needs.finance-static.result == 'success' || (needs.finance-static.result == 'skipped' && needs.classify.outputs.level == 'N3')) && (needs.browser.result == 'success' || (needs.browser.result == 'skipped' && (needs.classify.outputs.portal_reuse == 'true' || needs.classify.outputs.level == 'N1'))) && (needs.engine.result == 'success' || (needs.engine.result == 'skipped' && (needs.classify.outputs.level != 'N3' || needs.classify.outputs.portal_reuse == 'true' || needs.classify.outputs.camera == 'true' || needs.classify.outputs.hand_glow == 'true' || needs.classify.outputs.trait_fix == 'true' || needs.classify.outputs.trait_ui == 'true' || needs.classify.outputs.effects_ui == 'true' || needs.classify.outputs.forecast_ui == 'true'))) }}
+    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/preview/arena-pve' && needs.classify.result == 'success' && (needs.finance-static.result == 'success' || (needs.finance-static.result == 'skipped' && needs.classify.outputs.module != 'finance')) && (needs.browser.result == 'success' || (needs.browser.result == 'skipped' && (needs.classify.outputs.portal_reuse == 'true' || needs.classify.outputs.level == 'N1'))) && (needs.engine.result == 'success' || (needs.engine.result == 'skipped' && (needs.classify.outputs.level != 'N3' || needs.classify.outputs.portal_reuse == 'true' || needs.classify.outputs.camera == 'true' || needs.classify.outputs.hand_glow == 'true' || needs.classify.outputs.trait_fix == 'true' || needs.classify.outputs.trait_ui == 'true' || needs.classify.outputs.effects_ui == 'true' || needs.classify.outputs.forecast_ui == 'true'))) }}
     runs-on: ubuntu-latest
     env:
       PAGES_ARTIFACT: github-pages-${{ github.run_attempt }}
