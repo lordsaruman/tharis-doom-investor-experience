@@ -72,3 +72,6 @@
 #tdBattle .td-camera-controls{right:2.138%;bottom:4.327%;width:16.264%;height:7.812%;box-sizing:border-box;justify-content:space-around}
 #tdBattle .td-camera-controls input{width:40%}
 }
+
+/* N2 screenshot: lower supply frame overlaps the fanned hand. Move only the frame. */
+@media(min-width:701px){#tdBattle .td-independent-supplies.player{bottom:11.5%;width:23.86%}}

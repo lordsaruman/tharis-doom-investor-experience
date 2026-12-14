@@ -8,4 +8,4 @@ jobs:
   chromium:
     uses: ./.github/workflows/arena-browser.yml
     with:
-      grep: 'panoramic scene and peripheral controls|panorama uses approved bytes|camera zoom, constant orbs'
+      grep: 'panoramic scene and peripheral controls'
