@@ -836,6 +836,12 @@ test('panoramic scene and peripheral controls preserve full hands at supported s
   expect(metrics.core.height).toBeCloseTo(Math.min(height,883*width/1780),0);
   expect(metrics.core.left+metrics.core.width/2).toBeCloseTo(width/2,0);
   expect(metrics.core.top+metrics.core.height/2).toBeCloseTo(height/2,0);
+  const supplyGeometry=await arena.evaluate(el=>[...el.querySelectorAll('.td-independent-supplies')].map(bar=>{
+   const b=bar.getBoundingClientRect(),n=bar.querySelector('span').getBoundingClientRect(),track=bar.querySelector('.td-b063-coins').getBoundingClientRect();
+   const coins=[...bar.querySelectorAll('.td-b063-coins i')].map(x=>x.getBoundingClientRect());
+   return {count:coins.length,medal:(n.x+n.width/2-b.x)/b.width,vertical:Math.abs(n.y+n.height/2-track.y-track.height/2),inside:coins.every(c=>c.left>=track.left-1&&c.right<=track.right+1&&c.top>=track.top-1&&c.bottom<=track.bottom+1),separated:n.right<=track.left+1};
+  }));
+  for(const g of supplyGeometry){expect(g.count).toBe(10);expect(g.medal).toBeCloseTo(.10,2);expect(g.vertical).toBeLessThan(1);expect(g.inside).toBe(true);expect(g.separated).toBe(true);}
   expect(metrics.overlap,width+'x'+height+' controls vs hands').toBe(false);
   expect(metrics.overlapsControls,width+'x'+height+' controls vs controls; boxes in order player supplies, enemy supplies, exit, gear, round, turn: '+JSON.stringify(metrics.panels)).toBe(false);
   for(const panel of metrics.panels){

@@ -75,3 +75,13 @@
 
 /* N2 screenshot: lower supply frame overlaps the fanned hand. Move only the frame. */
 @media(min-width:701px){#tdBattle .td-independent-supplies.player{bottom:11.5%;width:23.86%}}
+
+/* V1 supply artwork: independently anchor medal and ten-orb track. */
+#tdBattle .td-independent-supplies{padding:0;gap:0;box-sizing:border-box;grid-template-columns:none;min-height:0;--medal-x:10%;--track-left:21%;--track-right:8%;--track-y:53%;--track-height:35%}
+#tdBattle .td-independent-supplies.player{--medal-x:10%;--track-left:20%;--track-right:8%}
+#tdBattle .td-independent-supplies.enemy{--medal-x:10%;--track-left:23%;--track-right:8%}
+#tdBattle .td-independent-supplies>span:not(.td-b063-coins){position:absolute;left:var(--medal-x);top:var(--track-y);transform:translate(-50%,-50%);line-height:1;text-align:center}
+#tdBattle .td-independent-supplies>.td-b063-coins{position:absolute;left:var(--track-left);right:var(--track-right);top:var(--track-y);height:var(--track-height);transform:translateY(-50%);display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:0;align-items:center;justify-items:center}
+#tdBattle .td-independent-supplies .td-b063-coins i{width:90%;height:100%;min-width:0;aspect-ratio:auto;background-size:contain;background-position:center;background-repeat:no-repeat}
+@media(min-width:701px){#tdBattle .td-independent-supplies.player{width:21%;bottom:12%;left:1.463%}}
+@media(max-width:700px){#tdBattle .td-independent-supplies{height:7.2cqh}}
