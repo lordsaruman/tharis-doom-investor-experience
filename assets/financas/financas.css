@@ -45,3 +45,22 @@
 @keyframes fn-art-glow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.16) drop-shadow(0 0 7px #dca94b55)}}
 @keyframes fn-banner-motion{from{transform:scale(1);filter:brightness(1)}to{transform:scale(1.045);filter:brightness(1.12)}}
 @media(prefers-reduced-motion:reduce){#finanças .fn-donut:after,#finanças .fn-pillars img,#finanças .fn-banner:after{animation:none}}
+
+/* Equal action controls and localized ambient motion; no banner zoom. */
+#finanças .fn-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start;margin-top:10px}
+#finanças .fn-actions #fn-reset,#finanças .fn-actions .fn-basis summary{width:100%;min-height:48px;margin:0;padding:8px 4px;font:inherit;font-weight:bold;text-align:center;border:2px solid #a58043;border-image:url('17-moldura.webp') 220 / 6px stretch;background:linear-gradient(145deg,#302719,#16130e 65%);box-shadow:inset 0 0 0 1px #51391e,inset 0 1px 2px #f0ce803b,0 2px 4px #0008;color:#f4dfb0;cursor:pointer}
+#finanças .fn-actions .fn-basis{margin:0;min-width:0}
+#finanças .fn-actions:has(.fn-basis[open]) .fn-basis{display:contents}
+#finanças .fn-actions .fn-basis>div{grid-column:1/-1}
+#finanças .fn-banner:after{animation:none;transform:none;filter:none;background-position:center center}
+#finanças .fn-scene{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+#finanças .fn-scene svg{display:block;width:100%;height:100%}
+#finanças .fn-water{animation:fn-waterflow 2s linear infinite}
+#finanças .fn-sunlight{animation:fn-sunpulse 8s ease-in-out infinite}
+#finanças .fn-lantern{animation:fn-lamp 3s ease-in-out infinite}
+#finanças .fn-spark{animation:fn-twinkle 4s ease-in-out infinite}
+@keyframes fn-waterflow{to{stroke-dashoffset:-36}}
+@keyframes fn-sunpulse{0%,100%{opacity:.12}50%{opacity:.45}}
+@keyframes fn-lamp{0%,100%{opacity:.25}23%{opacity:.5}39%{opacity:.3}65%{opacity:.6}80%{opacity:.4}}
+@keyframes fn-twinkle{0%,65%,100%{opacity:0;transform:scale(.3)}80%{opacity:.9;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){#finanças .fn-scene{display:none}}
