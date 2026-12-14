@@ -1,0 +1,11 @@
+name: Arena interface N2
+on:
+  push:
+    branches: [preview/arena-interface-homologada]
+permissions:
+  contents: read
+jobs:
+  chromium:
+    uses: ./.github/workflows/arena-browser.yml
+    with:
+      grep: 'panoramic scene and peripheral controls|panorama uses approved bytes|camera zoom, constant orbs'

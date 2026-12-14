@@ -318,3 +318,6 @@ N2 local com Playwright e CHROME_PATH, sem ARENA_TEST_MP3, node tests/browser/ar
 
 ### Música ativada por padrão
 N2 aprovado no workflow 49295140518, commit c598517. Reconciliação com cea5d34 preserva CSS concorrente; JS e teste idênticos aos aprovados. Novo N2 para interação com CSS atualizado antes de CAS.
+
+### Interface periférica homologada — 2026-12-14
+Base 2ccff24; branch preview/arena-interface-homologada. CSS de controles periféricos, sem alterar cenário, mãos, motor ou áudio. Mantido slider original e bandeira funcional; rótulo de passar turno visível no desktop. N2 quatro resoluções e câmera pendentes. Reservas existentes preservadas.
