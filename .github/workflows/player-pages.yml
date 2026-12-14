@@ -1,7 +1,7 @@
 name: Player Experience Pages
 on:
   push:
-    branches: [preview/arena-pve]
+    branches: [preview/arena-pve, preview/ci-optimization]
   workflow_dispatch:
 permissions:
   contents: read
@@ -12,6 +12,7 @@ jobs:
   classify:
     runs-on: ubuntu-latest
     outputs:
+      level: ${{ steps.scope.outputs.level }}
       portal_reuse: ${{ steps.scope.outputs.portal_reuse }}
       camera: ${{ steps.scope.outputs.camera }}
       hand_glow: ${{ steps.scope.outputs.hand_glow }}
@@ -27,6 +28,10 @@ jobs:
         env:
           BEFORE: ${{ github.event.before }}
         run: |
+          python3 scripts/test_ci_scope.py
+          level=$(python3 scripts/ci_scope.py "$BEFORE")
+          # Isolated workflow changes and manual dispatch retain full regression.
+          echo "level=$level" >> "$GITHUB_OUTPUT"
           portal_reuse=false
           # Exact integrated revision: N3 engine 49033044673, browser 49035421436/49037433750/49037511328, assembled build 49037812247.
           if [ "$BEFORE" = '86e9845d9e570ecffb70395c0f3afc0d45cc04a0' ] && git merge-base --is-ancestor '7d314fda6c966eff54db05897e2b4beb13d788e2' HEAD && git diff --quiet '7d314fda6c966eff54db05897e2b4beb13d788e2' HEAD -- . ':(exclude).github/workflows/player-pages.yml'; then
@@ -116,24 +121,33 @@ jobs:
           echo "trait_fix=$trait_fix" >> "$GITHUB_OUTPUT"
           echo "hand_glow=$hand_glow" >> "$GITHUB_OUTPUT"
           echo "camera=$camera" >> "$GITHUB_OUTPUT"
+  finance-static:
+    needs: classify
+    if: needs.classify.outputs.level == 'N1' || needs.classify.outputs.level == 'N2'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check assets/financas/financas.js
+      - run: python3 scripts/validate_finance_assets.py
   engine:
     needs: classify
-    if: needs.classify.outputs.portal_reuse != 'true' && needs.classify.outputs.camera != 'true' && needs.classify.outputs.hand_glow != 'true' && needs.classify.outputs.trait_fix != 'true' && needs.classify.outputs.trait_ui != 'true' && needs.classify.outputs.effects_ui != 'true' && needs.classify.outputs.forecast_ui != 'true'
+    if: needs.classify.outputs.level == 'N3' && needs.classify.outputs.portal_reuse != 'true' && needs.classify.outputs.camera != 'true' && needs.classify.outputs.hand_glow != 'true' && needs.classify.outputs.trait_fix != 'true' && needs.classify.outputs.trait_ui != 'true' && needs.classify.outputs.effects_ui != 'true' && needs.classify.outputs.forecast_ui != 'true'
     uses: ./.github/workflows/arena-pve-tests.yml
   browser:
     needs: classify
-    if: needs.classify.outputs.portal_reuse != 'true'
+    if: needs.classify.outputs.level != 'N1' && needs.classify.outputs.portal_reuse != 'true'
     uses: ./.github/workflows/arena-browser.yml
     with:
+      suite: ${{ needs.classify.outputs.level == 'N2' && 'finance' || 'arena' }}
       grep: ${{ needs.classify.outputs.forecast_ui == 'true' && 'DEBILITAR official combat through field controls|player swap preserves instance identities|Arena inspection' || needs.classify.outputs.effects_ui == 'true' && 'DEBILITAR official combat through field controls|Arena inspection|combat|camera zoom' || needs.classify.outputs.trait_ui == 'true' && 'DEBILITAR official combat through field controls' || needs.classify.outputs.trait_fix == 'true' && 'player swap preserves instance identities|official traits and life colors' || needs.classify.outputs.hand_glow == 'true' && 'hand glow follows supplies|indicator layout|Arena inspection separates' || needs.classify.outputs.camera == 'true' && 'camera zoom, constant orbs' || '' }}
   publish:
-    needs: [classify, engine, browser]
+    needs: [classify, engine, browser, finance-static]
     permissions:
       actions: read
       contents: read
       pages: write
       id-token: write
-    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/preview/arena-pve' && needs.classify.result == 'success' && (needs.browser.result == 'success' || (needs.browser.result == 'skipped' && needs.classify.outputs.portal_reuse == 'true')) && (needs.engine.result == 'success' || (needs.engine.result == 'skipped' && (needs.classify.outputs.portal_reuse == 'true' || needs.classify.outputs.camera == 'true' || needs.classify.outputs.hand_glow == 'true' || needs.classify.outputs.trait_fix == 'true' || needs.classify.outputs.trait_ui == 'true' || needs.classify.outputs.effects_ui == 'true' || needs.classify.outputs.forecast_ui == 'true'))) }}
+    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/preview/arena-pve' && needs.classify.result == 'success' && (needs.finance-static.result == 'success' || (needs.finance-static.result == 'skipped' && needs.classify.outputs.level == 'N3')) && (needs.browser.result == 'success' || (needs.browser.result == 'skipped' && (needs.classify.outputs.portal_reuse == 'true' || needs.classify.outputs.level == 'N1'))) && (needs.engine.result == 'success' || (needs.engine.result == 'skipped' && (needs.classify.outputs.level != 'N3' || needs.classify.outputs.portal_reuse == 'true' || needs.classify.outputs.camera == 'true' || needs.classify.outputs.hand_glow == 'true' || needs.classify.outputs.trait_fix == 'true' || needs.classify.outputs.trait_ui == 'true' || needs.classify.outputs.effects_ui == 'true' || needs.classify.outputs.forecast_ui == 'true'))) }}
     runs-on: ubuntu-latest
     env:
       PAGES_ARTIFACT: github-pages-${{ github.run_attempt }}

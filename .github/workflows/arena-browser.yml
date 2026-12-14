@@ -8,6 +8,9 @@ on:
         default: ''
   workflow_call:
     inputs:
+      suite:
+        type: string
+        default: arena
       grep:
         type: string
         default: ''
@@ -23,6 +26,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.npm
+            ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ runner.arch }}-ubuntu22-node22-1.51.1
       - run: npm install --no-save --package-lock=false @playwright/test@1.51.1
       - run: npx playwright install chromium
       - name: Start HTTP server and verify readiness
@@ -38,9 +47,12 @@ jobs:
       - name: Run grouped Chromium regressions
         timeout-minutes: 20
         env:
+          SUITE: ${{ inputs.suite }}
           TEST_GREP: ${{ inputs.grep }}
         run: |
-          if [ -n "$TEST_GREP" ]; then
+          if [ "$SUITE" = finance ]; then
+            npx playwright test tests/browser/finance.spec.cjs --timeout=30000 --reporter=line
+          elif [ -n "$TEST_GREP" ]; then
             npx playwright test tests/browser/arena.spec.cjs --grep "$TEST_GREP" --timeout=90000 --reporter=line
           else
             npx playwright test tests/browser/arena.spec.cjs --timeout=90000 --reporter=line
