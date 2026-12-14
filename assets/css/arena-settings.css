@@ -34,3 +34,10 @@
  #tdBattle #tdPassFlag:disabled span{opacity:.55}
  #tdBattle .td-camera-controls{right:1%;bottom:2%;font-size:clamp(10px,.85cqw,15px)}
 }
+
+/* Mobile only: separate exit, gear, supplies and camera controls. */
+@media(max-width:600px){
+ #tdBattle #arenaSettings{right:25%;top:.8%}
+ #tdBattle .td-camera-controls{top:auto;bottom:2%;right:1%;font-size:9px}
+ #tdBattle .td-camera-controls input{width:42px}
+}
