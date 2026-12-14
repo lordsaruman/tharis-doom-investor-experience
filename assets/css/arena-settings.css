@@ -10,3 +10,6 @@
 
 /* Keep the gear clear of the enemy supply panel at desktop sizes. */
 @media (min-width:601px){#tdBattle #arenaSettings{right:13%;top:1.4%}}
+
+/* Compact viewport: keep the gear beside, rather than below, Exit. */
+@media (max-width:600px){#tdBattle #arenaSettings{right:15%;top:.8%}}
