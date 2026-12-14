@@ -24,7 +24,13 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
    }
    if(url.pathname===src){
      loads++;
-     return route.fulfill({path,contentType:'audio/mpeg'});
+     const bytes=fs.readFileSync(path);
+     const range=/^bytes=(\d+)-(\d*)$/.exec(route.request().headers().range||'');
+     const headers={'Accept-Ranges':'bytes'};
+     if(!range)return route.fulfill({path,headers,contentType:'audio/mpeg'});
+     const start=Number(range[1]),end=Math.min(Number(range[2]||bytes.length-1),bytes.length-1);
+     headers['Content-Range']='bytes '+start+'-'+end+'/'+bytes.length;
+     return route.fulfill({status:206,headers,body:bytes.subarray(start,end+1),contentType:'audio/mpeg'});
    }
    const file='.'+url.pathname;
    return fs.existsSync(file)&&fs.statSync(file).isFile()?route.fulfill({path:file}):route.abort();
@@ -47,7 +53,12 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  assert(await page.evaluate(()=>!music.isConnected&&!music.controls&&music.loop));
  await options.locator('[type=range]').fill('61');
  assert.equal(await page.evaluate(()=>music.volume),0.61);
- const nearEnd=()=>page.evaluate(()=>{music.currentTime=music.duration-.2});
+ console.log('duration',await page.evaluate(()=>music.duration));
+ const nearEnd=async()=>{
+   await page.waitForFunction(()=>Number.isFinite(music.duration)&&music.seekable.length>0);
+   await page.evaluate(()=>{music.currentTime=music.duration-.6});
+   await page.waitForFunction(()=>!music.seeking&&music.currentTime>music.duration-1);
+ };
  await nearEnd();
  await page.waitForFunction(()=>music.currentTime<1&&!music.paused);
  await options.locator('input').last().uncheck();
