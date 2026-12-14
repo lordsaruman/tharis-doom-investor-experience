@@ -1,0 +1,18 @@
+name: Arena music default N2
+on:
+  push:
+    branches: [preview/arena-music-default-on]
+permissions:
+  contents: read
+jobs:
+  music:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false @playwright/test@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/browser/arena-music.cjs
