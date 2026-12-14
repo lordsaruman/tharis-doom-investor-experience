@@ -1,0 +1,27 @@
+name: Financas N2
+on:
+  push:
+    branches: [preview/financas]
+permissions:
+  contents: write
+jobs:
+  prepare:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Extract approved assets
+        run: |
+          git fetch origin ebf0836c57188d6a9b4b2fc9d58bd4d91f5eb490
+          git show ebf0836c57188d6a9b4b2fc9d58bd4d91f5eb490:financas-upload-01.zip > /tmp/f1.zip
+          git show ebf0836c57188d6a9b4b2fc9d58bd4d91f5eb490:financas-upload-02.zip > /tmp/f2.zip
+          python3 scripts/prepare-financas.py
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add assets/financas
+          if ! git diff --cached --quiet; then
+            git commit -m "Integrate approved Financas assets"
+            git push origin HEAD:refs/heads/preview/financas
+          fi
