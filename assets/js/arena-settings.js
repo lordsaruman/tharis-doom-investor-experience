@@ -15,13 +15,13 @@
  <label>Música <input type="checkbox"></label>
  <label>Volume <input type="range" min="0" max="100"></label>
  <label>Repetir <input type="checkbox"></label>
- </div><div id="arenaVideo"></div>`;
+ </div>`;
  battle.querySelector('.td-arena-layout').append(root);
  root.querySelector('label').append(document.querySelector('#tdBattleQuality'));
  const [enabled,volume,loop]=root.querySelectorAll('input');
- const [gear,options,video]=root.children;
- const key='tharis-arena-music-v1',id='jIxas0a-KgM';
- let saved={},player,api,revision=0;
+ const [gear,options]=root.children;
+ const key='tharis-arena-music-v1';
+ let saved={},track;
  try{saved=JSON.parse(localStorage.getItem(key))||{}}catch{}
  enabled.checked=saved.enabled===true;
  volume.value=Number.isFinite(saved.volume)?saved.volume:35;
@@ -36,59 +36,50 @@
  battle.addEventListener('cancel',e=>{
    if(!options.hidden){e.preventDefault();expand(false);gear.focus()}
  });
- function loadAPI(){
-   if(window.YT?.Player)return Promise.resolve();
-   return api??=new Promise((resolve,reject)=>{
-     const script=document.createElement('script');
-     const timer=setTimeout(reject,15000);
-     window.onYouTubeIframeAPIReady=()=>{clearTimeout(timer);resolve()};
-     script.onerror=()=>{clearTimeout(timer);reject()};
-     script.src='https://www.youtube.com/iframe_api';
-     document.head.append(script);
-   });
- }
  function stop(){
-   revision++;
-   player?.destroy();
-   player=null;
-   video.replaceChildren();
+   battle.removeEventListener('click',retry);
+   if(!track)return;
+   track.pause();
+   track.removeAttribute('src');
+   track.load();
+   track=null;
  }
- async function sync(){
+ function retry(){
+   if(track&&enabled.checked&&battle.open)play(track);
+ }
+ async function play(audio){
+   try{
+     await audio.play();
+   }catch(error){
+     if(track!==audio)return;
+     if(error.name==='NotAllowedError'){
+       battle.addEventListener('click',retry,{once:true});
+       return;
+     }
+     stop();
+     enabled.checked=false;
+     save();
+     console.warn('Música da Arena indisponível',error.name);
+   }
+ }
+ function sync(){
    stop();
    if(!battle.open||!enabled.checked)return;
-   const current=revision;
-   video.textContent='Carregando YouTube…';
-   function failed(){
-     if(current!==revision)return;
-     stop();
-     video.textContent='YouTube indisponível. Desative e reative a música para tentar novamente.';
-   }
-   try{
-     await loadAPI();
-     if(current!==revision)return;
-     const mount=document.createElement('div');
-     video.replaceChildren(mount);
-     player=new YT.Player(mount,{videoId:id,playerVars:{playsinline:1,origin:location.origin},events:{
-       onReady({target}){
-         if(current!==revision)return;
-         target.setVolume(+volume.value);
-         target.playVideo();
-       },
-       onStateChange({data,target}){
-         if(current===revision&&data===0&&loop.checked){target.seekTo(0,true);target.playVideo()}
-       },
-       onError:failed,
-       onAutoplayBlocked(){
-         if(current===revision)video.prepend('Pressione ▶ no player para ouvir.');
-       }
-     }});
-   }catch{api=null;failed()}
+   track=new Audio();
+   track.volume=volume.valueAsNumber/100;
+   track.loop=loop.checked;
+   track.src='assets/arena/strength-of-a-thousand-men.mp3';
+   play(track);
+ }
+ function save(){
+   try{localStorage.setItem(key,JSON.stringify({enabled:enabled.checked,volume:+volume.value,loop:loop.checked}))}catch{}
  }
  options.addEventListener('input',e=>{
    if(e.target.tagName!=='INPUT')return;
-   try{localStorage.setItem(key,JSON.stringify({enabled:enabled.checked,volume:+volume.value,loop:loop.checked}))}catch{}
+   save();
    if(e.target===enabled)sync();
-   if(e.target===volume)player?.setVolume?.(+volume.value);
+   if(track&&e.target===volume)track.volume=volume.valueAsNumber/100;
+   if(track&&e.target===loop)track.loop=loop.checked;
  });
  new MutationObserver(()=>{expand(false);sync()}).observe(battle,{attributes:true,attributeFilter:['open']});
  if(battle.open)sync();
