@@ -831,6 +831,7 @@ test('panoramic scene and peripheral controls preserve full hands at supported s
     overlap:panels.some(panel=>hands.some(card=>intersects(panel,card))),
     overlapsControls:panels.some((panel,i)=>panels.slice(i+1).some(other=>intersects(panel,other)))};
   });
+  await page.screenshot({path:'test-results/b06-2/expansion-'+width+'x'+height+'.png'});
   expect(metrics.core.width).toBeCloseTo(Math.min(width,1780*height/883),0);
   expect(metrics.core.height).toBeCloseTo(Math.min(height,883*width/1780),0);
   expect(metrics.core.left+metrics.core.width/2).toBeCloseTo(width/2,0);
@@ -841,7 +842,7 @@ test('panoramic scene and peripheral controls preserve full hands at supported s
    expect(panel.left).toBeGreaterThanOrEqual(0);expect(panel.right).toBeLessThanOrEqual(width);
    expect(panel.top).toBeGreaterThanOrEqual(0);expect(panel.bottom).toBeLessThanOrEqual(height);
   }
-  await page.screenshot({path:'test-results/b06-2/expansion-'+width+'x'+height+'.png'});
+
  }
 });
 

@@ -28,7 +28,7 @@
  #tdBattle .td-b06-round strong{font-size:1.85cqw}
  #tdBattle .td-b06-turn{top:35%;right:.8%;width:13.6%}
  #tdBattle .td-arena-tutorial{top:33%!important;width:14%;aspect-ratio:1/1.05;padding:1.8cqw!important}
- #tdBattle .td-independent-supplies.player{bottom:4%;width:19%}
+ #tdBattle .td-independent-supplies.player{bottom:11.5%;width:19%}
  #tdBattle .td-independent-supplies.enemy{width:19%}
  #tdBattle #tdPassFlag span{opacity:1;bottom:calc(100% + 1.2cqh);width:135%;box-sizing:border-box;text-align:center;white-space:normal;padding:.7cqh .4cqw;font:bold 1.05cqw Georgia,serif;background:linear-gradient(#503415,#21150b);border:1px solid #e1af55;border-radius:5px;box-shadow:inset 0 0 0 2px #56381b,0 2px 5px #000;pointer-events:auto}
  #tdBattle #tdPassFlag:disabled span{opacity:.55}
