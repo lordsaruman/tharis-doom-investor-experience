@@ -20,3 +20,28 @@
 #finanças article:before,#finanças .fn-kpis>div:before,#finanças .fn-pillars>div:before{content:'';position:absolute;inset:-3px;pointer-events:none;border:14px solid transparent;border-image:url('17-moldura.webp') 220 stretch;z-index:1}
 #finanças .fn-banner{background-clip:border-box;box-shadow:inset 0 0 0 2px #9a743d,0 3px 9px #0009}
 #finanças .fn-result{background:linear-gradient(145deg,#211c15,#14120f);box-shadow:inset 0 1px 0 #a47c3533}
+
+/* Finance ornament pass: +50% metal width, scoped decorative motion. */
+#finanças article,#finanças .fn-kpis>div,#finanças .fn-pillars>div{border-width:4.5px}
+#finanças article:before,#finanças .fn-kpis>div:before,#finanças .fn-pillars>div:before{inset:-4.5px;border-width:21px}
+#finanças .fn-banner{border-width:18px}
+#finanças input[type=number],#finanças .fn-platforms>div>span,#finanças #fn-results>.fn-result,#finanças .fn-basis summary,#finanças #fn-reset{border:2px solid #a58043;border-radius:3px;background:linear-gradient(145deg,#302719,#16130e 65%);box-shadow:inset 0 0 0 1px #51391e,inset 0 1px 2px #f0ce803b,0 2px 4px #0008;color:#f4dfb0}
+#finanças #fn-results>.fn-result,#finanças .fn-basis summary{border-image:url('17-moldura.webp') 220 / 6px stretch;background-clip:border-box}
+#finanças .fn-expansion img{border:3px solid #a58043;border-radius:3px;box-shadow:0 0 0 1px #392711,0 2px 6px #000b;object-fit:cover}
+#finanças .fn-basis{margin-top:10px}
+#finanças .fn-basis summary{padding:9px;cursor:pointer;text-align:center;font-weight:bold}
+#finanças .fn-basis summary:focus-visible{outline:2px solid #f0cc80;outline-offset:3px}
+#finanças .fn-basis>div{padding:10px;background:#15120e;border:1px solid #76562e;overflow-wrap:anywhere;font-size:.9rem}
+#finanças .fn-basis dt{font-weight:bold;color:#e2c17b;margin-top:8px}
+#finanças .fn-basis dd{margin:3px 0 8px}
+#finanças .fn-donut:after{animation:fn-solar 18s linear infinite}
+#finanças .fn-pillars img{animation:fn-art-glow 5s ease-in-out infinite}
+#finanças .fn-pillars>div:nth-child(2) img{animation-delay:-1.25s}
+#finanças .fn-pillars>div:nth-child(3) img{animation-delay:-2.5s}
+#finanças .fn-pillars>div:nth-child(4) img{animation-delay:-3.75s}
+#finanças .fn-banner{position:relative;isolation:isolate;overflow:hidden;background-image:none;background-color:#17130e}
+#finanças .fn-banner:after{content:'';position:absolute;inset:0;z-index:-1;background:url('01-banner-financas.webp') center 35%/cover no-repeat;animation:fn-banner-motion 18s ease-in-out infinite alternate;pointer-events:none}
+@keyframes fn-solar{0%{transform:rotate(0);filter:brightness(1)}50%{filter:brightness(1.4) drop-shadow(0 0 4px #d9a64a66)}100%{transform:rotate(360deg);filter:brightness(1)}}
+@keyframes fn-art-glow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.16) drop-shadow(0 0 7px #dca94b55)}}
+@keyframes fn-banner-motion{from{transform:scale(1);filter:brightness(1)}to{transform:scale(1.045);filter:brightness(1.12)}}
+@media(prefers-reduced-motion:reduce){#finanças .fn-donut:after,#finanças .fn-pillars img,#finanças .fn-banner:after{animation:none}}
