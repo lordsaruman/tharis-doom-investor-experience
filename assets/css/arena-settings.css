@@ -41,3 +41,34 @@
  #tdBattle .td-camera-controls{top:auto;bottom:2%;right:1%;font-size:9px}
  #tdBattle .td-camera-controls input{width:42px}
 }
+
+/* Approved raster interface V1. Existing state and event targets retained. */
+#tdBattle #arenaGear{background:transparent url('../arena/interface-v1/engrenagem.png') center/contain no-repeat;border:0;box-shadow:none;border-radius:0}
+#tdBattle #arenaGear svg{visibility:hidden}
+#tdBattle #tdBattleExit{background:transparent url('../arena/interface-v1/sair.png') center/100% 100% no-repeat;border:0;box-shadow:none}
+#tdBattle .td-independent-supplies{border:0;border-image:none;background:transparent center/100% 100% no-repeat}
+#tdBattle .td-independent-supplies.player{background-image:url('../arena/interface-v1/suprimentos_jogador.png')}
+#tdBattle .td-independent-supplies.enemy{background-image:url('../arena/interface-v1/suprimentos_adversario.png')}
+#tdBattle .td-b063-coins i{background-image:url('../arena/interface-v1/orbe_inativo.png')}
+#tdBattle .td-b063-coins [data-coin="available"]{background-image:url('../arena/interface-v1/orbe_ativo.png')}
+#tdBattle .td-b06-round{background-image:url('../arena/interface-v1/rodada.png')}
+#tdBattle[data-active="player"] .td-b06-turn{background-image:url('../arena/interface-v1/turno_azul.png')}
+#tdBattle[data-active="enemy"] .td-b06-turn{background-image:url('../arena/interface-v1/turno_vermelho.png')}
+#tdBattle .td-arena-tutorial{background:transparent url('../arena/interface-v1/tutorial.png') center/100% 100% no-repeat!important}
+#tdBattle .td-camera-controls{background:transparent url('../arena/interface-v1/zoom.png') left center/80% 100% no-repeat;border:0;box-shadow:none}
+#tdBattle .td-camera-controls button:last-child{background:transparent url('../arena/interface-v1/centralizar.png') center/contain no-repeat;border:0;color:transparent;min-width:2.8cqw;min-height:4cqh}
+#tdBattle #tdPassFlag span{background:transparent url('../arena/interface-v1/encerrar_turno.png') center/100% 100% no-repeat;border:0;box-shadow:none}
+@media(min-width:701px){
+#tdBattle #arenaSettings{right:12.775%;top:1.202%;overflow:visible}
+#tdBattle #arenaGear{width:3.151cqw;height:6.851cqh}
+#tdBattle #arenaOptions{position:absolute;right:0}
+#tdBattle #tdBattleExit{left:88.52%;right:auto;top:1.442%;width:10.073%;height:6.611%;box-sizing:border-box}
+#tdBattle .td-independent-supplies.enemy{right:1.069%;top:9.856%;width:16.995%;height:9.375%;box-sizing:border-box}
+#tdBattle .td-independent-supplies.player{left:1.463%;bottom:3.366%;width:23.86%;height:9.615%;box-sizing:border-box}
+#tdBattle .td-b06-round{right:1.576%;top:19.111%;width:14.519%;height:15.144%}
+#tdBattle .td-b06-turn{right:1.52%;top:34.615%;width:14.631%;height:6.37%;aspect-ratio:auto;background-size:100% 100%}
+#tdBattle .td-arena-tutorial{left:1.351%;top:31.731%!important;width:14.969%;height:35.697%!important;aspect-ratio:auto;padding:3cqh 1.8cqw!important}
+#tdBattle #tdPassFlag span{width:152.4%;height:34.46%;bottom:131.5%;left:45.4%;display:grid;place-items:center;padding:0 18%;box-sizing:border-box}
+#tdBattle .td-camera-controls{right:2.138%;bottom:4.327%;width:16.264%;height:7.812%;box-sizing:border-box;justify-content:space-around}
+#tdBattle .td-camera-controls input{width:40%}
+}
