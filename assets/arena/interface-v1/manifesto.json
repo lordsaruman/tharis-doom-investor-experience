@@ -1,0 +1,311 @@
+{
+  "versao": "1.0-proposta",
+  "fonte": "a_clean_composition_of_high_detail_fantasy_game_ui.png",
+  "referencia_layout": {
+    "largura": 1777,
+    "altura": 832,
+    "coordenadas": "aproximadas, relativas ao palco panoramico; nao ao viewport inteiro"
+  },
+  "componentes_autorizados": 10,
+  "arquivos": {
+    "engrenagem": {
+      "arquivo": "engrenagem.png",
+      "dimensoes_px": [
+        175,
+        166
+      ],
+      "alpha_zero": 9616,
+      "sha256": "c89b2bc2fe148a28be9641c831b398db6de39aa7c09978aafbd79525474dff54"
+    },
+    "sair": {
+      "arquivo": "sair.png",
+      "dimensoes_px": [
+        495,
+        178
+      ],
+      "alpha_zero": 16904,
+      "sha256": "5d4c71b4f38237ad95ef0fe87e5fd6178f85dabb5062d1fdd01fa3edc87d9a89"
+    },
+    "encerrar_turno": {
+      "arquivo": "encerrar_turno.png",
+      "dimensoes_px": [
+        720,
+        183
+      ],
+      "alpha_zero": 26695,
+      "sha256": "5cd868612f07b7a5a62ed947fea299c5cb4f951165a747f8c49bab3c3049e931"
+    },
+    "suprimentos_adversario": {
+      "arquivo": "suprimentos_adversario.png",
+      "dimensoes_px": [
+        721,
+        173
+      ],
+      "alpha_zero": 31701,
+      "sha256": "e636b2e829f91da5eb21975f36f73a79d2345a6243a98014d57a54f2c043caba"
+    },
+    "suprimentos_jogador": {
+      "arquivo": "suprimentos_jogador.png",
+      "dimensoes_px": [
+        790,
+        173
+      ],
+      "alpha_zero": 36143,
+      "sha256": "75707dd5532c8356836c1d0ebf3f64ab66a3c9cbf76d8aba5202707f5622cc3e"
+    },
+    "tutorial": {
+      "arquivo": "tutorial.png",
+      "dimensoes_px": [
+        432,
+        385
+      ],
+      "alpha_zero": 21676,
+      "sha256": "a0c8087d859405e580253207ff1991976602d98788971574fc424bf34abc750a"
+    },
+    "rodada": {
+      "arquivo": "rodada.png",
+      "dimensoes_px": [
+        516,
+        242
+      ],
+      "alpha_zero": 21080,
+      "sha256": "ec87ef3fb2d84078733a09c4e7c9873d7434f5b044030d0f0977ab75ea7fabea"
+    },
+    "turno_azul": {
+      "arquivo": "turno_azul.png",
+      "dimensoes_px": [
+        510,
+        112
+      ],
+      "alpha_zero": 6299,
+      "sha256": "173fce7d6b1fa3ecc91ecc2252fd10434687e5cbe096c55852f97f4388404ff3"
+    },
+    "turno_vermelho": {
+      "arquivo": "turno_vermelho.png",
+      "dimensoes_px": [
+        510,
+        102
+      ],
+      "alpha_zero": 5823,
+      "sha256": "b3fc0b8ae4c78cb9cbf1494fb056a6d32d76a5e6e0f7490364c4c32c5314e550"
+    },
+    "zoom": {
+      "arquivo": "zoom.png",
+      "dimensoes_px": [
+        597,
+        136
+      ],
+      "alpha_zero": 12333,
+      "sha256": "2c97a452488c8725e97eb3dd124ee6ce832f9feb8f603a28e35b96d03dfa1394"
+    },
+    "centralizar": {
+      "arquivo": "centralizar.png",
+      "dimensoes_px": [
+        142,
+        132
+      ],
+      "alpha_zero": 2120,
+      "sha256": "b0968877120607b158e30abf8cff3354d5f8a3913e1d8ad4d561262a863eb3a5"
+    },
+    "orbe_inativo": {
+      "arquivo": "orbe_inativo.png",
+      "dimensoes_px": [
+        53,
+        54
+      ],
+      "alpha_zero": 608,
+      "sha256": "62657f903ee51d4c131461ec4eb183d4577141766ed94c76b4a82aa93646878f"
+    },
+    "orbe_ativo": {
+      "arquivo": "orbe_ativo.png",
+      "dimensoes_px": [
+        57,
+        57
+      ],
+      "alpha_zero": 688,
+      "sha256": "fa18d7d0398082b165c99f44ba3b2c3cabe7be44a08a0bcc67fefc8aa661201b"
+    }
+  },
+  "layout": {
+    "engrenagem": {
+      "px_xywh": [
+        1494,
+        10,
+        56,
+        57
+      ],
+      "percentual_xywh": [
+        84.074,
+        1.202,
+        3.151,
+        6.851
+      ]
+    },
+    "sair": {
+      "px_xywh": [
+        1573,
+        12,
+        179,
+        55
+      ],
+      "percentual_xywh": [
+        88.52,
+        1.442,
+        10.073,
+        6.611
+      ]
+    },
+    "suprimentos_adversario": {
+      "px_xywh": [
+        1456,
+        82,
+        302,
+        78
+      ],
+      "percentual_xywh": [
+        81.936,
+        9.856,
+        16.995,
+        9.375
+      ]
+    },
+    "rodada": {
+      "px_xywh": [
+        1491,
+        159,
+        258,
+        126
+      ],
+      "percentual_xywh": [
+        83.905,
+        19.111,
+        14.519,
+        15.144
+      ]
+    },
+    "turno_azul": {
+      "px_xywh": [
+        1490,
+        288,
+        260,
+        53
+      ],
+      "percentual_xywh": [
+        83.849,
+        34.615,
+        14.631,
+        6.37
+      ]
+    },
+    "turno_vermelho": {
+      "px_xywh": [
+        1490,
+        288,
+        260,
+        53
+      ],
+      "percentual_xywh": [
+        83.849,
+        34.615,
+        14.631,
+        6.37
+      ]
+    },
+    "encerrar_turno": {
+      "px_xywh": [
+        1490,
+        347,
+        260,
+        86
+      ],
+      "percentual_xywh": [
+        83.849,
+        41.707,
+        14.631,
+        10.337
+      ]
+    },
+    "tutorial": {
+      "px_xywh": [
+        24,
+        264,
+        266,
+        297
+      ],
+      "percentual_xywh": [
+        1.351,
+        31.731,
+        14.969,
+        35.697
+      ]
+    },
+    "suprimentos_jogador": {
+      "px_xywh": [
+        26,
+        724,
+        424,
+        80
+      ],
+      "percentual_xywh": [
+        1.463,
+        87.019,
+        23.86,
+        9.615
+      ]
+    },
+    "zoom": {
+      "px_xywh": [
+        1450,
+        731,
+        218,
+        65
+      ],
+      "percentual_xywh": [
+        81.598,
+        87.861,
+        12.268,
+        7.812
+      ]
+    },
+    "centralizar": {
+      "px_xywh": [
+        1678,
+        735,
+        61,
+        57
+      ],
+      "percentual_xywh": [
+        94.429,
+        88.341,
+        3.433,
+        6.851
+      ]
+    }
+  },
+  "dinamica": {
+    "suprimentos": "molduras sem orbes fixos; renderizar contadores e orbes a partir do estado real; quantidade definida pelo jogo, nao pela arte",
+    "rodada": "texto e numeros HTML",
+    "turno": "alternar azul/vermelho pelo estado real",
+    "tutorial": "texto e progresso HTML; preservar fluxo existente",
+    "zoom": "simbolos menos e mais presentes na arte; controles HTML acessiveis sobre as areas correspondentes; percentual dinamico",
+    "centralizar": "preservar acao existente; simbolo incorporado",
+    "sair": "texto e icone de saida HTML",
+    "encerrar_turno": "espadas incorporadas; texto HTML; preservar acao da bandeira sem duplicar evento",
+    "mobile": "nao extrapolar coordenadas desktop diretamente; validar 430x900 e tres resolucoes desktop",
+    "preservar": [
+      "cenario",
+      "deck",
+      "cemiterio",
+      "bandeiras",
+      "cartas",
+      "musica",
+      "mecanicas"
+    ]
+  },
+  "observacoes": [
+    "As duas barras tiveram a faixa de orbes recomposta com textura escura extraida da propria prancha.",
+    "A prancha nao possui icone de saida; usar o existente.",
+    "Os recortes preservam o alfa original, com RGB zerado onde alfa=0.",
+    "Nao houve integracao nem teste funcional."
+  ]
+}
