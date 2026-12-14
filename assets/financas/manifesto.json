@@ -1,0 +1,140 @@
+[
+  {
+    "nome": "01-banner-financas",
+    "dimensoes": [
+      2172,
+      724
+    ],
+    "modo": "RGB",
+    "pixels_transparentes": null,
+    "alpha_min_max": null,
+    "original_bytes": 2859614,
+    "webp_bytes": 2533644,
+    "sha256_original": "f02657daf3f11828ab82ebbd6eacac9a32ec02da869c423fbe440eb47244c433",
+    "sha256_webp": "a553fd958ef288af1f8da7500fa7c672a0edffbfd62389476decb8bcd02df007"
+  },
+  {
+    "nome": "02-cartas-colecoes",
+    "dimensoes": [
+      1536,
+      1024
+    ],
+    "modo": "RGBA",
+    "pixels_transparentes": 725135,
+    "alpha_min_max": [
+      0,
+      254
+    ],
+    "original_bytes": 2600117,
+    "webp_bytes": 2328620,
+    "sha256_original": "8e290a636b1dc59af9bc76de4ae885f0ee4e10c9ebcf22bd29a6babfb6f6f456",
+    "sha256_webp": "be1883135c9120e41d9dd86f243c8c7d49aae41bab0de7f6b9d9cb6396b2b73e"
+  },
+  {
+    "nome": "03-conteudo-premium",
+    "dimensoes": [
+      1536,
+      1024
+    ],
+    "modo": "RGBA",
+    "pixels_transparentes": 744150,
+    "alpha_min_max": [
+      0,
+      254
+    ],
+    "original_bytes": 2664499,
+    "webp_bytes": 2416438,
+    "sha256_original": "a3608f14de57dd87696679b4f36903010e75685bd07ce1cab845acdaf9b8b952",
+    "sha256_webp": "46805ec847985e8caf8a71f4a1a162f9be2db2e3a701015548e37e786a1e145e"
+  },
+  {
+    "nome": "04-campanhas-expansoes",
+    "dimensoes": [
+      1536,
+      1024
+    ],
+    "modo": "RGBA",
+    "pixels_transparentes": 890625,
+    "alpha_min_max": [
+      0,
+      254
+    ],
+    "original_bytes": 2357693,
+    "webp_bytes": 2066674,
+    "sha256_original": "348d2e63dd45324bab89e7269741754f52e1a60d7e76426e2ebdfa23a42d2db0",
+    "sha256_webp": "68037a3aebf34533f6b80ab59da02f81d5c3ff408b85436b26ad84a0e1b34f0d"
+  },
+  {
+    "nome": "05-temporadas-competitivas",
+    "dimensoes": [
+      1536,
+      1024
+    ],
+    "modo": "RGBA",
+    "pixels_transparentes": 853037,
+    "alpha_min_max": [
+      0,
+      254
+    ],
+    "original_bytes": 2493822,
+    "webp_bytes": 2399342,
+    "sha256_original": "63cbea245203474f1b3a2b7b1edd6fea16d22749217b1787349bb9e4f2836b28",
+    "sha256_webp": "b4d5944acb9174a4106f5bedf7663091bdeb7264a6dad99d3e0aec525c809b39"
+  },
+  {
+    "nome": "06-physical",
+    "dimensoes": [
+      1672,
+      941
+    ],
+    "modo": "RGB",
+    "pixels_transparentes": null,
+    "alpha_min_max": null,
+    "original_bytes": 2851190,
+    "webp_bytes": 2681520,
+    "sha256_original": "bb16a795ed5b0d448b22676641e734f93b440ac8ed6192f3ba583e930c36a72c",
+    "sha256_webp": "ab2f3e74b4eebdc02eafa8066d6e86fbe4e404165aa65d7f668b83994c5335cf"
+  },
+  {
+    "nome": "07-chronicles",
+    "dimensoes": [
+      1774,
+      887
+    ],
+    "modo": "RGB",
+    "pixels_transparentes": null,
+    "alpha_min_max": null,
+    "original_bytes": 2430284,
+    "webp_bytes": 2181026,
+    "sha256_original": "f002ca50b8f37b16f611ab29df5f6a6f4a991b48ca88937bf727c807778fda32",
+    "sha256_webp": "bd92b324c581232f1914c042b7e5ab22ad28942c10bb3c249068903ba909a283"
+  },
+  {
+    "nome": "08-championship",
+    "dimensoes": [
+      1774,
+      887
+    ],
+    "modo": "RGB",
+    "pixels_transparentes": null,
+    "alpha_min_max": null,
+    "original_bytes": 2253873,
+    "webp_bytes": 2215896,
+    "sha256_original": "9539616dec44b2fad8dbd482012836f1ec24bad9dd3ff205392d1b85337cddc5",
+    "sha256_webp": "db4368189dea7c3b35334ffac6e689d649875b21b772bd8a9f39c509c696ef25"
+  },
+  {
+    "nome": "09-universe",
+    "dimensoes": [
+      1774,
+      887
+    ],
+    "modo": "RGB",
+    "pixels_transparentes": null,
+    "alpha_min_max": null,
+    "original_bytes": 2767203,
+    "webp_bytes": 2597092,
+    "sha256_original": "dcc115d87599d85ec2e0e435c81404eda37ec0635d422bc9bd14e1b6a4d4ab21",
+    "sha256_webp": "a0d0a806ad59baae5327ce684117c3cbec48ae1c6faf525695a686b8af49d25e"
+  }
+]
