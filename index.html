@@ -793,7 +793,7 @@ async function syncGallery(){
  if(loading||Date.now()-lastSync<30000||location.hostname!=='lordsaruman.github.io')return
  loading=true
  try{
-  const {gallery}=await import('./central-library.mjs')
+  const {gallery}=await import('./assets/js/central-library.mjs')
   window.tharisPublicCards=await gallery(original)
   lastSync=Date.now()
   refresh()

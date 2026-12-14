@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {gallery} from '../central-library.mjs'
+import {gallery} from '../assets/js/central-library.mjs'
 const sha='a'.repeat(40),asset='artes/'+'b'.repeat(64)+'.webp'
 const ids=['old','new','ready']
 const cards=ids.map(id=>({id,path:'cartas/'+id+'.tharis.json',status:'approved'}))
