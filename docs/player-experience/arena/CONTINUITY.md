@@ -315,3 +315,6 @@ N2 Chromium 158.0.8127.108 com Playwright, CHROME_PATH e ARENA_TEST_MP3 apontand
 ### PE-ARENA-SETTINGS-AUDIO-001 — faixa original integrada
 Retomada de 7cec849, reserva 4aee22f. Two Steps From Hell — Strength of a Thousand Men (Archangel), 2.370.018 bytes, SHA-256 2a9694e7f4a9913c0e002fccc01bc0a5655106b39253598762dd51374dd7b49d idêntico ao arquivo recebido. Sem conversão.
 N2 local com Playwright e CHROME_PATH, sem ARENA_TEST_MP3, node tests/browser/arena-music.cjs. Primeiro ensaio excedeu 6 s ao aguardar ended. O teste agora serve intervalos HTTP 206 e confirma a posição antes de avaliar o loop. Resultado PASS Chromium 158.0.8127.108, 139.95102 s, 3 requisições MP3. Ativação sob demanda, áudio fora do DOM, volume 61%, loop e fim natural após avanço, Escape, saída com descarte da fonte, persistência após recarga, qualidade baixa e desligamento. Sem requisições YouTube detectadas. Teste local com avanço, sem escuta integral. ERR-003 C para conferência remota e reserva. Aprovação independente e CAS Beta pendentes.
+
+### Música ativada por padrão
+N2 aprovado no workflow 49295140518, commit c598517. Reconciliação com cea5d34 preserva CSS concorrente; JS e teste idênticos aos aprovados. Novo N2 para interação com CSS atualizado antes de CAS.
