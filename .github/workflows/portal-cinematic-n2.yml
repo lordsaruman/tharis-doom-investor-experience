@@ -1,7 +1,7 @@
 name: Cinematic portal N2
 on:
   push:
-    branches: [preview/portal-cinematic-assets]
+    branches: [preview/portal-cinematic-assets, preview/arena-portal-v2]
 permissions:
   contents: read
 jobs:
