@@ -1,0 +1,21 @@
+name: Vercel Arena static N2
+on:
+  push:
+    branches: [fix/vercel-arena-static]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/build-vercel-static.py
+      - run: |
+          python3 -m http.server 8765 --directory _site > /tmp/server.log 2>&1 &
+          sleep 2
+          curl -fsS http://localhost:8765/ -o /tmp/index.html
+          curl -fsS http://localhost:8765/arena-portal-v2.html -o /tmp/portal.html
+          curl -fsS http://localhost:8765/Tharis_Doom_PE_Arena_Portal_V2_Matriz_PvE_PvP_Homologada.webp -o /tmp/matrix.webp
+          cmp /tmp/index.html index.html
+          cmp /tmp/portal.html arena-portal-v2.html
+          cmp /tmp/matrix.webp Tharis_Doom_PE_Arena_Portal_V2_Matriz_PvE_PvP_Homologada.webp

@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "buildCommand": "python3 scripts/build-vercel-static.py",
+  "outputDirectory": "_site",
+  "installCommand": "true"
+}
