@@ -25,12 +25,16 @@ jobs:
           (async()=>{
             const browser=await chromium.launch();
             try {
-              for(const [width,height] of [[1920,1080],[1366,768],[768,1024],[430,900]]){
+              for(const [width,height] of [[430,900],[900,430]]){
                 const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1});
                 await page.goto('http://127.0.0.1:8765/index.html');
                 await page.locator('nav a[href="#arena"]').click();
                 const frame=page.frameLocator('#tdCinematicEntrance iframe');
                 await frame.locator('.art').evaluate(img=>img.decode());
+                const portrait=width<height;
+                if(await frame.locator('.rotate-notice').isVisible()!==portrait)throw Error('Incorrect orientation notice');
+                if(await frame.locator('.scene').isVisible()===portrait)throw Error('Incorrect scene visibility');
+                if(!portrait){const box=await frame.locator('.scene').boundingBox();if(!box||box.width>width+1||box.height>height+1||Math.abs(box.width/box.height-1672/941)>.01)throw Error('Scene proportions');}
                 await page.waitForTimeout(1200);
                 await page.screenshot({path:'captures/arena-v2-'+width+'x'+height+'.png'});
                 await page.close();
@@ -40,6 +44,6 @@ jobs:
           JS
       - uses: actions/upload-artifact@v4
         with:
-          name: arena-v2-four-resolutions
+          name: arena-v2-mobile-orientation
           path: captures/*.png
           if-no-files-found: error
