@@ -1,0 +1,86 @@
+{
+  "status": "Cenário e logo oficiais enviados pelo usuário; homologação e Chromium pendentes",
+  "files": {
+    "logo_oficial.webp": "821b765fe9dc0910ef06853a7c428952efeff8b96f70da725c9bafd617d7e132",
+    "Tutorial_hover.png": "0ef01c4fd41207fbe3fa1759d9a7802cc5f506a498a272f077d7677dc06cfac1",
+    "Tutorial_inativo.png": "2813bf06e36fbf1910187c69a09a334c96a9b0b3103279915a0c298ff27851bb",
+    "placa_arena_original.png": "fa25ea60a0eb405e17887c407feaec0876afa6392ac0553c79c3a97b62d27ba2",
+    "Sair_hover.png": "5f30f4e8b9a8a4fee459f0674aea8f1791ae2112f479db738bb6e8f8862e71d7",
+    "Preparar_inativo.png": "358c618cf1e1dcf71cdd4d3027e006ce3cc02738c6f872ce6a2e7889235591e9",
+    "previa.html": "80a734f677d9fc240395231523d6ba62a74571f527ed8cbeb56623cbbdbc92d9",
+    "logo_original.png": "b03810bce51b580f47b56d9c3197773dd0e6b31b837ce802133e8a8bb15567d8",
+    "Sair_inativo.png": "9c926412833a3ff45ca3c9aed223a67f63f36e26d538c8158ca137a8e62ed8a8",
+    "PvE_hover.png": "0ae065ac8dbaf243fb4359c004dba24dbf62fa77c5098861df5487d70bced933",
+    "mascara_avatar.png": "3e7978297e167ee2bd1d1dda1fb5f6b7515a9d039b372050db834d507e6df7a6",
+    "Configuracoes_ativo.png": "8be1065976021116c9df526dd7d84237a77c2d88605c5df5a60d85ca05377358",
+    "Configuracoes_inativo.png": "8281cd2de9c82562602639adb03d131c29694fc42aa39d08717b085f6e1cb20b",
+    "Configuracoes_hover.png": "9a26e0753f95898afc34a621c3a19c35bc020f539ae8e864c776f37c6a0aead4",
+    "moldura_placa.png": "be5dc1875080d03d4ce2d8be16423f0a6e5fcd134dee9eb1a1ae85a92b380e00",
+    "Tutorial_ativo.png": "a10a865aa180253023dabfe39e7f029f8cc4b37548bfd651183e926bf6f9a110",
+    "PvE_ativo.png": "727f49d0d7ca01dde5be017ccd4271d2a24842de292108bda644b58baf3fdad6",
+    "cenario_oficial.webp": "333f17db7390328030ec2467a1017421e520fe30462adf263c9af61a2e9b59ee",
+    "PvP_inativo.png": "fa5f37e2434c3e6f06c744c3cc49766cdd19860e401ea79b5b1040693bf266f5",
+    "PvE_inativo.png": "44f617e019540877350059271eda9af9b645129b4f955ddc750c4230ea580e02",
+    "PvP_ativo.png": "213f3dd74436b53a010caa47c253797a77c967618bc6707f12ed4bf88f6bca44",
+    "Preparar_hover.png": "9cdbad86defb645b7a7cd2fed446e95d48c0410ae8f07d7ad5893d127e23cd05",
+    "Perfil_ativo.png": "1ad5d4d06bc1a7d583dd7ae6441f3d4f82368f7a3402474bba70fcfd2f01d12e",
+    "matriz_original.png": "3ca48934cf8dcc92781a748fb49938b354d4aef4f9edc03200268b35489da621",
+    "Perfil_hover.png": "636cb94ffd1f71c852a6ab9a408bf0778c50b96676cc7c6a1f427fc622c81d73",
+    "avatar_leao.png": "1c35ec28bd318242d435b042d15c12065f35a38f2464a0f021ae08c706c10d66",
+    "PvP_hover.png": "c45f26416e6f80222485aea2804e4a9ea2ca21325167a17c881661e49c4ec60d",
+    "Preparar_ativo.png": "1823774e43bf48bb2dd2999f554e1335eca6d0d89f7d9b3d87567929c7a2ba70",
+    "Perfil_inativo.png": "652919b7d23b18b3aa66d40ea5e800ded3a1d28e089797420fb8ad13efb022c5",
+    "Sair_ativo.png": "a2a78733d4ed90d3ee4a6ed997da9e74fd1708deee23f5343960559ad1423cd8"
+  },
+  "buttons": {
+    "PvE": {
+      "size": [
+        1536,
+        1024
+      ],
+      "alpha_equal": true
+    },
+    "PvP": {
+      "size": [
+        1536,
+        1024
+      ],
+      "alpha_equal": true
+    },
+    "Preparar": {
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_equal": true
+    },
+    "Tutorial": {
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_equal": true
+    },
+    "Configuracoes": {
+      "size": [
+        724,
+        724
+      ],
+      "alpha_equal": true
+    },
+    "Sair": {
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha_equal": true
+    },
+    "Perfil": {
+      "size": [
+        2172,
+        724
+      ],
+      "alpha_equal": true
+    }
+  }
+}
