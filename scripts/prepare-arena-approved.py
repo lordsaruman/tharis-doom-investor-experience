@@ -1,5 +1,13 @@
 import pathlib, zipfile, hashlib, re
 root=pathlib.Path('_site')
+# V2 uses its own intact matrix and iframe, not the legacy overlay.
+if "portalFrame.src='arena-portal-v2.html'" in (root/'index.html').read_text():
+    import shutil
+    for name in ['arena-portal-v2.html','Tharis_Doom_PE_Arena_Portal_V2_Matriz_PvE_PvP_Homologada.webp']:
+        shutil.copyfile(name,root/name)
+        assert hashlib.sha256(pathlib.Path(name).read_bytes()).digest()==hashlib.sha256((root/name).read_bytes()).digest()
+    print('Arena V2 static resources verified; legacy overlay not applied')
+    raise SystemExit(0)
 archive=pathlib.Path('assets/arena-entrada-homologada.zip')
 dest=root/'assets/arena-approved'
 dest.mkdir(parents=True,exist_ok=True)
