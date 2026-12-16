@@ -2,7 +2,7 @@ name: Cinematic portal N2
 on:
   push:
     branches: [preview/portal-cinematic-assets, preview/arena-portal-v2]
-    paths-ignore: ['arena-portal-v2.html', '.github/workflows/arena-v2-visual.yml']
+    paths-ignore: ['.github/workflows/arena-v2-visual.yml', '.github/workflows/portal-cinematic-n2.yml']
 permissions:
   contents: read
 jobs:
