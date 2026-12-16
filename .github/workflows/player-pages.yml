@@ -30,7 +30,7 @@ jobs:
         run: |
           v2_repair=false
           # Reuse 40 passing Chromium cases and engine from run 49682240643.
-          if [ "$BEFORE" = 'a3b33fb9c84daf09af5514692fba78c84dd134b2' ] && git diff --quiet "$BEFORE" HEAD -- . ':(exclude)tests/browser/arena.spec.cjs' ':(exclude)scripts/prepare-arena-approved.py' ':(exclude).github/workflows/player-pages.yml'; then
+          if git merge-base --is-ancestor 'a3b33fb9c84daf09af5514692fba78c84dd134b2' HEAD && git diff --quiet 'a3b33fb9c84daf09af5514692fba78c84dd134b2' HEAD -- . ':(exclude)tests/browser/arena.spec.cjs' ':(exclude)scripts/prepare-arena-approved.py' ':(exclude).github/workflows/player-pages.yml'; then
             v2_repair=true
           fi
           echo "v2_repair=$v2_repair" >> "$GITHUB_OUTPUT"
@@ -132,7 +132,7 @@ jobs:
     if: needs.classify.outputs.portal_reuse != 'true'
     uses: ./.github/workflows/arena-browser.yml
     with:
-      grep: ${{ needs.classify.outputs.v2_repair == 'true' && 'portal validates deck|portal profile selection|Portal faction|B06.3 cloth|B06.3' || needs.classify.outputs.forecast_ui == 'true' && 'DEBILITAR official combat through field controls|player swap preserves instance identities|Arena inspection' || needs.classify.outputs.effects_ui == 'true' && 'DEBILITAR official combat through field controls|Arena inspection|combat|camera zoom' || needs.classify.outputs.trait_ui == 'true' && 'DEBILITAR official combat through field controls' || needs.classify.outputs.trait_fix == 'true' && 'player swap preserves instance identities|official traits and life colors' || needs.classify.outputs.hand_glow == 'true' && 'hand glow follows supplies|indicator layout|Arena inspection separates' || needs.classify.outputs.camera == 'true' && 'camera zoom, constant orbs' || '' }}
+      grep: ${{ needs.classify.outputs.v2_repair == 'true' && 'portal validates deck|portal profile selection|Portal faction|B06.3 cloth|trait test deck available' || needs.classify.outputs.forecast_ui == 'true' && 'DEBILITAR official combat through field controls|player swap preserves instance identities|Arena inspection' || needs.classify.outputs.effects_ui == 'true' && 'DEBILITAR official combat through field controls|Arena inspection|combat|camera zoom' || needs.classify.outputs.trait_ui == 'true' && 'DEBILITAR official combat through field controls' || needs.classify.outputs.trait_fix == 'true' && 'player swap preserves instance identities|official traits and life colors' || needs.classify.outputs.hand_glow == 'true' && 'hand glow follows supplies|indicator layout|Arena inspection separates' || needs.classify.outputs.camera == 'true' && 'camera zoom, constant orbs' || '' }}
   publish:
     needs: [classify, engine, browser]
     permissions:
