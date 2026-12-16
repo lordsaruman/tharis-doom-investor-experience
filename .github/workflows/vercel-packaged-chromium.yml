@@ -1,0 +1,22 @@
+name: Vercel packaged Chromium N2
+on:
+  push:
+    branches: [fix/vercel-arena-static]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python3 scripts/build-vercel-static.py
+      - run: npm install --no-save --package-lock=false @playwright/test@1.51.1
+      - run: npx playwright install chromium
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory _site >/tmp/portal-http.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/index.html >/dev/null && break; sleep 1; done
+          npx playwright test tests/browser/portal-cinematic.spec.cjs --reporter=line
