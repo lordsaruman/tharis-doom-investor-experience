@@ -30,3 +30,21 @@ test('cinematic portal valid deck starts battle',async({page})=>{
 });
 
 test('V2 PvP availability and close',async({page})=>{await page.goto(url);await page.locator('nav a[href="#arena"]').click();const f=page.frameLocator('#tdCinematicEntrance iframe');await f.locator('#pvp').click();await expect(f.locator('#notice')).toBeVisible();await f.locator('#notice button').click();await f.locator('#close').click();await expect(page.locator('#tdCinematicEntrance')).not.toBeVisible();});
+
+test('FX temporal capture and motion controls',async({page})=>{
+ await page.setViewportSize({width:1920,height:1080});
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(url);await page.locator('nav a[href="#arena"]').click();
+ const f=page.frameLocator('#tdCinematicEntrance iframe');
+ await expect(f.locator('#flags')).toBeVisible();
+ await f.locator('#flags').evaluate(c=>new Promise((resolve,reject)=>{const start=performance.now();function check(){if(c.width&&c.height&&c.getContext('2d').getImageData(Math.round(c.width*.17),Math.round(c.height*.2),1,1).data[3])resolve();else if(performance.now()-start>10000)reject(Error('Flag canvas did not paint'));else requestAnimationFrame(check)}check()}));
+ const fs=require('node:fs');fs.mkdirSync('captures/fx-temporal',{recursive:true});
+ const samples=[];
+ for(let i=0;i<12;i++){samples.push(await f.locator('#flags').evaluate(c=>c.toDataURL()));await page.screenshot({path:'captures/fx-temporal/frame-'+String(i).padStart(2,'0')+'.png'});await page.waitForTimeout(180);}
+ expect(new Set(samples).size).toBeGreaterThan(1);
+ await f.locator('#settings').click();await f.locator('[data-fx="flags"]').uncheck();await expect(f.locator('#flags')).toBeHidden();await f.locator('[data-fx="flags"]').check();await f.locator('#prefs button').click();
+ await page.emulateMedia({reducedMotion:'reduce'});await page.waitForTimeout(200);
+ expect(await f.locator('#flags').evaluate(c=>c.getContext('2d').getImageData(Math.round(c.width*.17),Math.round(c.height*.2),1,1).data[3])).toBe(0);
+ expect(errors).toEqual([]);
+});
