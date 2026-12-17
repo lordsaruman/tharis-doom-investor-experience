@@ -1,0 +1,23 @@
+name: Arena modular N2
+on:
+  push:
+    branches: [fix/arena-v2-modular]
+jobs:
+  chromium:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: python3 scripts/verify-arena-modular.py
+      - run: python3 scripts/build-vercel-static.py
+      - run: npm install --no-save @playwright/test@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: python3 -m http.server 8765 --directory _site > /tmp/arena-http.log 2>&1 &
+      - run: npx playwright test tests/browser/arena-modular.spec.cjs tests/browser/portal-cinematic.spec.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arena-modular-captures
+          path: captures/
