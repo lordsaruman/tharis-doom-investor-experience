@@ -1,7 +1,7 @@
 name: Arena modular N2
 on:
   push:
-    branches: [fix/arena-v2-composition-adjusted]
+    branches: [fix/arena-v2-fx-002]
 jobs:
   chromium:
     runs-on: ubuntu-22.04
