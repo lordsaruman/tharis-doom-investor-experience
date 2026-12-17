@@ -20,9 +20,13 @@ test('cinematic portal invalid catalog redirects to preparation',async({page})=>
  await expect(page.locator('#tdBattle')).not.toBeVisible();
 });
 test('cinematic portal valid deck starts battle',async({page})=>{
+ page.on('pageerror',e=>console.log('[PvE pageerror]',e.stack||e.message));
+ page.on('dialog',async d=>{console.log('[PvE dialog]',d.type(),d.message());await d.dismiss()});
+ page.on('response',r=>{if(r.url().includes('arena-creature-catalog'))console.log('[PvE catalog]',r.status(),r.url())});
  await page.goto(url);await page.waitForFunction(()=>window.tharisEnterArena&&window.tharisPublicCards);
+ await page.evaluate(()=>{const original=window.tharisEnterArena;window.__pveTrace=[];window.addEventListener('message',e=>{if(e.data?.arenaV2)window.__pveTrace.push({action:e.data.arenaV2,origin:e.origin})});window.tharisEnterArena=function(...args){window.__pveTrace.push({enter:true,deck:args[0]?.cards,options:args[2]});return original.apply(this,args)}});
  await page.locator('nav a[href="#arena"]').click();await page.frameLocator('#tdCinematicEntrance iframe').locator('#tdCinematicEnter').click();
- await expect(page.locator('#tdBattle')).toBeVisible({timeout:30000});
+ try{await expect(page.locator('#tdBattle')).toBeVisible({timeout:30000});}finally{console.log('[PvE runtime]',JSON.stringify(await page.evaluate(()=>({trace:window.__pveTrace,portal:document.getElementById('tdCinematicEntrance').open,preparation:document.getElementById('sbArena').open,disabled:document.getElementById('sbArenaPrepare').disabled,status:document.getElementById('sbArenaStatus').textContent,mode:document.getElementById('sbArenaMode').value,battle:document.getElementById('tdBattle').open,busy:document.getElementById('tdBattle').dataset.busy,cards:window.tharisPublicCards.length}))))}
 });
 
 test('V2 PvP availability and close',async({page})=>{await page.goto(url);await page.locator('nav a[href="#arena"]').click();const f=page.frameLocator('#tdCinematicEntrance iframe');await f.locator('#pvp').click();await expect(f.locator('#notice')).toBeVisible();await f.locator('#notice button').click();await f.locator('#close').click();await expect(page.locator('#tdCinematicEntrance')).not.toBeVisible();});
