@@ -1,7 +1,7 @@
 name: Arena modular N2
 on:
   push:
-    branches: [fix/arena-v2-modular]
+    branches: [fix/arena-v2-composition-adjusted]
 jobs:
   chromium:
     runs-on: ubuntu-22.04
@@ -10,7 +10,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: python3 scripts/verify-arena-modular.py
+      - run: python3 scripts/verify-arena-modular.py && sha256sum assets/arena/portal-v2/placa_arena_transparente.png
       - run: python3 scripts/build-vercel-static.py
       - run: npm install --no-save @playwright/test@1.51.1
       - run: npx playwright install --with-deps chromium
