@@ -1,0 +1,39 @@
+#notice {
+  width: min(650px,94vw);
+  max-height: 94dvh;
+  padding: clamp(14px,4vh,40px) clamp(14px,4vw,44px);
+  text-align: center;
+  background: linear-gradient(#0c0907de,#0e0906f5),url(../arena/portal-v2/cenario_oficial.webp) center/cover;
+  border: 4px double #bc955a;
+  box-shadow: inset 0 0 35px #000,0 16px 70px #000;
+  font: 16px Georgia,serif;
+  color: #f3deb4;
+}
+#notice::backdrop { background:#060403ad }
+#notice header {font: 11px system-ui;letter-spacing:.22em;color:#d3ad6e}
+#notice h1 {font:normal clamp(24px,5vh,42px) Georgia;margin:10px auto 18px;outline:none}
+#notice h1:after {content:"";display:block;margin:10px auto;width:70%;height:1px;background:linear-gradient(90deg,transparent,#e1ba71,transparent)}
+#notice p,#notice small {font:14px/1.45 system-ui;color:#deceb6}
+#notice strong {letter-spacing:.2em;font: bold 19px monospace;color:#ffdb8e}
+#notice button,#notice input {
+  font: 17px Georgia; color:#f4daaa; margin:3px;
+  padding:11px 18px; background:#211911;
+  border:1px solid #93744d; cursor:pointer;
+}
+#notice input {display:block;margin:18px auto;width:9em;text-align:center;text-transform:uppercase;letter-spacing:.22em;cursor:text}
+#notice .modes {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#notice .modes>* {padding:18px 4px;font-size:clamp(16px,3vw,22px);background:linear-gradient(#362919,#140f0b);box-shadow:inset 0 0 0 3px #120d09,inset 0 0 0 4px #735637}
+#notice small,#notice i {display:block;margin:5px auto}
+#notice i {font:44px Georgia;color:#dbaf64}
+#notice button:disabled {opacity:.58;filter:grayscale(1);cursor:default}
+#notice button.minor {border-color:transparent;background:none;font-size:15px;text-decoration:underline}
+#notice button[aria-pressed=true],#notice button:hover:enabled {border-color:#ffd484;background:#503419;box-shadow:inset 0 0 14px #ac68165c}
+#notice button:active:enabled {background:#744b20}
+#notice :focus-visible {outline:2px solid ivory;outline-offset:2px}
+#notice [role=alert] {color:#ffb798}
+@media(max-height:550px){
+  #notice .modes>* {padding:6px}
+  #notice p,#notice h1 {margin:5px auto}
+  #notice button {padding:7px 12px}
+  #notice h1:after,#notice header {display:none}
+}

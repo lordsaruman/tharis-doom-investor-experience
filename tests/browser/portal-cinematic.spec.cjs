@@ -29,7 +29,32 @@ test('cinematic portal valid deck starts battle',async({page})=>{
  try{await expect(page.locator('#tdBattle')).toBeVisible({timeout:30000});}finally{console.log('[PvE runtime]',JSON.stringify(await page.evaluate(()=>({trace:window.__pveTrace,portal:document.getElementById('tdCinematicEntrance').open,preparation:document.getElementById('sbArena').open,disabled:document.getElementById('sbArenaPrepare').disabled,status:document.getElementById('sbArenaStatus').textContent,mode:document.getElementById('sbArenaMode').value,battle:document.getElementById('tdBattle').open,busy:document.getElementById('tdBattle').dataset.busy,cards:window.tharisPublicCards.length}))))}
 });
 
-test('V2 PvP availability and close',async({page})=>{await page.goto(url);await page.locator('nav a[href="#arena"]').click();const f=page.frameLocator('#tdCinematicEntrance iframe');await f.locator('#pvp').click();await expect(f.locator('#notice')).toBeVisible();await f.locator('#notice button').click();await f.locator('#close').click();await expect(page.locator('#tdCinematicEntrance')).not.toBeVisible();});
+test('V2 private local duel and return', async ({page}) => {
+  await page.goto(url);
+  await page.locator('nav a[href="#arena"]').click();
+  const f = page.frameLocator('#tdCinematicEntrance iframe');
+  const click = action => f.locator('[data-action="'+action+'"]').first().click();
+  await f.locator('#pvp').click();
+  await click('create');
+  await click('sol');
+  const code = await f.locator('#notice strong').textContent();
+  await click('seat1');
+  const invite = f.locator('#invite');
+  await invite.fill('wrong');
+  await invite.press('Enter');
+  await expect(f.locator('[role=alert]')).toContainText('inválido');
+  await invite.fill(code);
+  await invite.press('Enter');
+  await click('lua');
+  await click('ready');
+  await click('ready');
+  await expect(f.locator('#duel-title')).toHaveText('Duelo iniciado');
+  await click('end');
+  await click('discard');
+  await click('back');
+  await f.locator('#close').click();
+  await expect(page.locator('#tdCinematicEntrance')).not.toBeVisible();
+});
 
 test('FX temporal capture and motion controls',async({page})=>{
  await page.setViewportSize({width:1920,height:1080});
