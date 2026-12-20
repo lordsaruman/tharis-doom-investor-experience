@@ -49,7 +49,22 @@ test('V2 private local duel and return', async ({page}) => {
   await click('ready');
   await click('ready');
   await expect(f.locator('#duel-title')).toHaveText('Duelo iniciado');
-  await click('end');
+  const slot = (action,index) => f.locator(`[data-action="${action}"][data-index="${index}"]`).click();
+  for (let turn=0; turn<30; turn++) {
+    await expect(f.locator('#notice .hand')).toHaveCount(0);
+    await click('reveal');
+    await expect(f.locator('#notice .hand')).not.toContainText(turn%2 ? 'Sol' : 'Lua');
+    if (turn<2) {
+      await slot('hand',0);
+      await slot('self',0);
+    }
+    if (turn===2 || turn===4) {
+      await slot('self',0);
+      await slot('enemy',0);
+    }
+    await click('pass');
+  }
+  await expect(f.locator('#duel-title')).toHaveText('Vitória do Anfitrião');
   await click('discard');
   await click('back');
   await f.locator('#close').click();
