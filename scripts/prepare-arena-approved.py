@@ -4,7 +4,7 @@ root=pathlib.Path('_site')
 if "portalFrame.src='arena-portal-v2.html'" in (root/'index.html').read_text():
     import shutil
     (root/'lobby').mkdir(exist_ok=True)
-    for file in ('index.html','app.js','shared.js','service.js'):
+    for file in ('index.html','app.js'):
         shutil.copyfile(pathlib.Path('lobby')/file,root/'lobby'/file)
     for name in ['arena-portal-v2.html','Tharis_Doom_PE_Arena_Portal_V2_Matriz_PvE_PvP_Homologada.webp']:
         shutil.copyfile(name,root/name)

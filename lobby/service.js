@@ -1,8 +1,21 @@
 const randomUUID=()=>globalThis.crypto.randomUUID();
 
-function lobby(clock = Date.now) {
+function lobby(clock = Date.now, snapshot) {
   const users = new Map(), rooms = new Map();
-  let sequence = 0;
+  let sequence = snapshot?.sequence ?? 0;
+  // Restore the shared room references without storing cycles or client tokens.
+  for (const [key,user] of snapshot?.users ?? []) users.set(key,{...user,room:null});
+  for (const data of snapshot?.groups ?? []) {
+    const room={...data,members:data.members.map(key=>users.get(key))};
+    if(room.code) rooms.set(room.code,room);
+    for(const member of room.members) member.room=room;
+  }
+  function save(){
+    const ids=new Map([...users].map(([key,u])=>[u,key]));
+    const groups=new Set([...users.values()].map(u=>u.room).filter(Boolean));
+    return {sequence,users:[...users].map(([key,{room,...u}])=>[key,u]),
+      groups:[...groups].map(r=>({...r,members:r.members.map(u=>ids.get(u))}))};
+  }
   const reset = u => Object.assign(u, {phase:'idle', room:null, ready:false, order:0});
   function leave(u, expired=false) {
     const r = u.room;
@@ -39,14 +52,15 @@ function lobby(clock = Date.now) {
   }
   function request(key,{action='sync',name,code,id}={}) {
     tick();
-    if(!/^[a-f0-9]{32}$/.test(key)) throw Error('Sessão inválida.');
+    if(typeof key!=='string'||!/^[a-f0-9]{32}$/.test(key)) throw Error('Sessão inválida.');
     let u=users.get(key);
     if (!u) {
+      if(action==='sync')return {phase:'idle',name:'',note:'',seconds:null};
       if(users.size>=200) throw Error('Servidor de teste lotado.');
       u={name:'',note:''};
       reset(u); users.set(key,u);
     }
-    u.seen=clock();
+    if(action!=='sync'||clock()-u.seen>=18000)u.seen=clock();
     if(action==='leave'){
       if (id !== (u.room?.id ?? u.order)) throw Error('O estado mudou. Confira o encontro.');
       leave(u); u.note='';
@@ -83,6 +97,6 @@ function lobby(clock = Date.now) {
       code:r?.code,ready:u.ready,peer:peer?.name,peerReady:peer?.ready,
       seconds:u.phase==='offer'&&r.until?Math.ceil((r.until-clock())/1000):null};
   }
-  return {request,tick};
+  return {request,tick,save};
 }
 if(typeof module!=='undefined')module.exports={lobby};

@@ -3,19 +3,11 @@ const button=a=>document.querySelector('[data-act="'+a+'"]');
 const key=sessionStorage.player ||= Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
 let state, busy=false, offline=false;
 const beta=location.pathname.startsWith('/lobby');
-let worker;
-function localRequest(body){
-  if(!window.SharedWorker)throw Error('unsupported');
-  worker ||= new SharedWorker('/lobby/shared.js','tharis-beta');
-  return new Promise((resolve,reject)=>{
-    const timer=setTimeout(()=>{worker=null;reject(Error('timeout'))},6000);
-    worker.port.onmessage=e=>{clearTimeout(timer);resolve(e.data)};
-    worker.port.postMessage({key,body});
-  });
-}
+let timer;
 if(beta){
   document.body.style.backgroundImage='linear-gradient(#120a0555,#0c0703aa),url(/assets/arena/portal-v2/cenario_oficial.webp)';
-  el('scope').textContent='Beta local · Use duas abas no mesmo perfil do navegador. A sala desaparece ao fechar todas as abas.';
+  el('scope').textContent='Beta online · Use um apelido de teste. Os dois jogadores devem acessar o mesmo Beta e manter a sala aberta.';
+  document.querySelector('footer a').hidden=true;
 }
 function render(s){
   const home=s.phase==='idle', offer=s.phase==='offer', done=s.phase==='confirmed';
@@ -41,19 +33,26 @@ async function send(action='sync'){
   if(busy)return;
   busy=true;
   try{
-    const body={action,id:state?.id,name:el('name').value,code:el('invite').value};
-    const s=beta ? await localRequest(body) : await (await fetch('/session',{
+    const body={action,id:state?.id};
+    if(['create','join','queue'].includes(action))body.name=el('name').value;
+    if(action==='join')body.code=el('invite').value;
+    const response=await fetch(beta?'/api/session':'/session',{
       method:'POST',headers:{'Content-Type':'application/json','X-Player':key},
-      body:JSON.stringify(body),signal:AbortSignal.timeout(6000)})).json();
+      body:JSON.stringify(body),signal:AbortSignal.timeout(12000)});
+    if(response.status>=500||response.status===429)throw Error('offline');
+    const s=await response.json();
     if(offline||action!=='sync')el('error').textContent='';
     offline=false;
     if(s.error)el('error').textContent=s.error;
     else render(s);
   }catch{
-    offline=true;el('error').textContent=beta?'Abra o Beta em uma janela normal do Chrome ou Edge para usar as salas.':'Conexão interrompida. Tentando reconectar…';
-  }finally{busy=false}
+    offline=true;el('error').textContent='Conexão interrompida. Tentando reconectar…';
+  }finally{
+    busy=false;
+    clearTimeout(timer);
+    if(offline||state?.phase!=='idle')timer=setTimeout(()=>send(),offline?12000:beta?3500:1500);
+  }
 }
 document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>send(b.dataset.act));
 document.querySelector('form').onsubmit=e=>{e.preventDefault();send('join')};
 send();
-setInterval(()=>send(),1500);

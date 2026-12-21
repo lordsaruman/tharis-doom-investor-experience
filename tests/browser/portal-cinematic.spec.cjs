@@ -29,22 +29,30 @@ test('cinematic portal valid deck starts battle',async({page})=>{
  try{await expect(page.locator('#tdBattle')).toBeVisible({timeout:30000});}finally{console.log('[PvE runtime]',JSON.stringify(await page.evaluate(()=>({trace:window.__pveTrace,portal:document.getElementById('tdCinematicEntrance').open,preparation:document.getElementById('sbArena').open,disabled:document.getElementById('sbArenaPrepare').disabled,status:document.getElementById('sbArenaStatus').textContent,mode:document.getElementById('sbArenaMode').value,battle:document.getElementById('tdBattle').open,busy:document.getElementById('tdBattle').dataset.busy,cards:window.tharisPublicCards.length}))))}
 });
 
-test('V2 lobby ends at mutual confirmation', async ({page}) => {
+test('V2 lobby ends at mutual confirmation', async ({page,browser}) => {
+  test.skip(!process.env.PLAYER_BETA_URL,'Online lobby requires a running Beta API');
+  test.setTimeout(90000);
+  const url=process.env.PLAYER_BETA_URL;
   await page.goto(url);
   await page.locator('nav a[href="#arena"]').click();
   const portal=page.frameLocator('#tdCinematicEntrance iframe');
   await portal.locator('#pvp').click();
   const a=portal.frameLocator('#notice iframe');
   await a.locator('#name').fill('Ana');
-  const [b]=await Promise.all([page.context().waitForEvent('page'),a.locator('a').click()]);
+  const second=await browser.newPage();
+  await second.goto(url);
+  await second.locator('nav a[href="#arena"]').click();
+  const other=second.frameLocator('#tdCinematicEntrance iframe');
+  await other.locator('#pvp').click();
+  const b=other.frameLocator('#notice iframe');
   await b.locator('#name').fill('Bruno');
   const act=(who,action)=>who.locator('[data-act="'+action+'"]').click();
   for (const mode of ['create','queue']) {
     await act(a,mode);
     if(mode==='create'){
       await expect(a.locator('#code')).toHaveText(/^[A-F0-9]{6}$/);
-      await b.fill('#invite',await a.locator('#code').textContent());
-      await b.click('form button');
+      await b.locator('#invite').fill(await a.locator('#code').textContent());
+      await b.locator('form button').click();
     } else await act(b,'queue');
     await expect(a.locator('#people')).toContainText('Bruno');
     await expect(b.locator('#people')).toContainText('Ana');
@@ -53,7 +61,7 @@ test('V2 lobby ends at mutual confirmation', async ({page}) => {
     await act(a,'leave');
     await expect(b.locator('#home')).toBeVisible();
   }
-  await b.close();
+  await second.close();
   await portal.locator('#notice button').click();
   await portal.locator('#close').click();
   await expect(page.locator('#tdCinematicEntrance')).not.toBeVisible();
