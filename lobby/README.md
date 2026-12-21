@@ -1,5 +1,21 @@
 # Encontro PvP de teste
 
+## Beta online
+
+Na Arena, abra PvP em dois dispositivos com acesso ao mesmo Beta da Vercel.
+Use apelidos temporários. Crie uma sala e compartilhe o código ou entre na
+fila casual. Confirme dos dois lados. O fluxo termina em Encontro confirmado.
+Não há autenticação de conta de jogo nem validação de coleção.
+
+O Beta usa POST /api/session e um Blob privado com escrita condicional por ETag.
+O estado contém apelidos, códigos e identificadores derivados de sessão.
+O navegador consulta a cada 3,5 s enquanto há encontro ou busca. A presença
+expira após 45 s e é removida no próximo acesso. Sem novos acessos o último
+estado permanece armazenado. Use Sair antes de fechar. Respeite a franquia
+Hobby. Não habilite faturamento nem publique o Blob.
+
+## Servidor local independente
+
 Execute `node lobby/server.cjs` na raiz do Player Experience com Node 26.
 Abra http://127.0.0.1:8787/ e use o link de segundo jogador ou outro navegador.
 Duplicar a aba pode copiar a identidade temporária. Atualizar a página conserva a sessão.

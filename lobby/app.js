@@ -3,7 +3,7 @@ const button=a=>document.querySelector('[data-act="'+a+'"]');
 const key=sessionStorage.player ||= Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
 let state, busy=false, offline=false;
 const beta=location.pathname.startsWith('/lobby');
-let timer;
+let timer,pending;
 if(beta){
   document.body.style.backgroundImage='linear-gradient(#120a0555,#0c0703aa),url(/assets/arena/portal-v2/cenario_oficial.webp)';
   el('scope').textContent='Beta online · Use um apelido de teste. Os dois jogadores devem acessar o mesmo Beta e manter a sala aberta.';
@@ -29,11 +29,14 @@ function render(s){
   el('note').textContent=s.note||({waiting:'Compartilhe o código com o segundo jogador.',queue:'Você pode cancelar a busca a qualquer momento.',offer:s.ready?'Aguardando o outro jogador.':'Confirme para concluir o encontro.',confirmed:'Os dois jogadores estão prontos. A simulação termina aqui.'}[s.phase]||'');
   state=s;
 }
-async function send(action='sync'){
-  if(busy)return;
-  busy=true;
+async function send(action='sync',id=state?.id){
+  if(busy){
+    if(busy==='sync' && action!=='sync')pending={action,id};
+    return;
+  }
+  busy=action;
   try{
-    const body={action,id:state?.id};
+    const body={action,id};
     if(['create','join','queue'].includes(action))body.name=el('name').value;
     if(action==='join')body.code=el('invite').value;
     const response=await fetch(beta?'/api/session':'/session',{
@@ -50,7 +53,11 @@ async function send(action='sync'){
   }finally{
     busy=false;
     clearTimeout(timer);
-    if(offline||state?.phase!=='idle')timer=setTimeout(()=>send(),offline?12000:beta?3500:1500);
+    if(pending){
+      const next=pending;
+      pending=null;
+      void send(next.action,next.id);
+    }else if(offline||state?.phase!=='idle')timer=setTimeout(()=>send(),offline?12000:beta?3500:1500);
   }
 }
 document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>send(b.dataset.act));
