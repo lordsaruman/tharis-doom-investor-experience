@@ -1,0 +1,23 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tharis Doom · Encontro PvP</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-items:center;background:linear-gradient(#120a0555,#0c0703aa),url(/arena.webp) center/cover fixed #130e09;color:#f7e7c7;font:16px/1.45 system-ui}
+main{margin:18px auto;width:min(94vw,660px);padding:clamp(16px,4vw,40px);text-align:center;background:#100d0af5;border:4px double #bc985e;box-shadow:0 20px 60px #000,inset 0 0 40px black}
+header{font-size:11px;letter-spacing:.24em;color:#dbb77d}h1{font:normal clamp(28px,5vw,42px) Georgia;margin:14px 0}p{color:#deceb8}button,input{font:inherit;color:inherit;border:1px solid #826441;padding:12px;background:#18120d;min-width:0}
+input{width:100%;text-align:center;margin:6px 0 12px}button{cursor:pointer;background:linear-gradient(#50361c,#251608);font:18px Georgia}button:hover:enabled,button:focus-visible{border-color:#ffdb93;background:#613919}button:disabled{opacity:.6;cursor:default}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}form{border-top:1px solid #665039;margin-top:24px;padding-top:16px}form .grid{grid-template-columns:1fr auto}form input{margin:0;text-transform:uppercase}
+#code{font:32px monospace;letter-spacing:.13em;color:#ffcd75}#people>div{border:1px solid #8b7048;padding:16px 5px;overflow-wrap:anywhere}small{display:block;color:#cdb892;margin-top:9px}#error{color:#ffab8d}footer{margin-top:20px;font-size:12px;color:#c6b497}[hidden]{display:none!important}
+</style>
+<main><header>THARIS DOOM · ARENA PVP</header>
+<h1 id="title">Conectando…</h1>
+<section id="home" hidden>
+<label>Seu apelido<input id="name" maxlength="24" autocomplete="off" placeholder="Como quer aparecer na sala?"></label>
+<div class="grid"><button data-act="queue">Buscar adversário</button><button data-act="create">Criar sala privada</button></div>
+<form><label for="invite">Recebeu um convite?</label><div class="grid"><input id="invite" required maxlength="6" placeholder="Código da sala" autocomplete="off"><button>Entrar</button></div></form>
+</section>
+<section id="meeting" hidden><div id="code"></div><div class="grid" id="people"></div>
+<p id="timer"></p><button data-act="accept">Confirmar presença</button> <button data-act="leave">Sair</button></section>
+<p id="note" role="status"></p><p id="error" role="alert"></p>
+<footer>Ambiente de teste · Apelidos temporários · Sem combate<br>
+<a style="color:#e6c383" href="/" target="_blank" rel="noopener noreferrer">Abrir segundo jogador em outra aba</a></footer>
+</main><script src="/app.js"></script></html>
