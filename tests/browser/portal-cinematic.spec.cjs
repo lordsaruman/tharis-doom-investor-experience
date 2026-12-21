@@ -29,45 +29,33 @@ test('cinematic portal valid deck starts battle',async({page})=>{
  try{await expect(page.locator('#tdBattle')).toBeVisible({timeout:30000});}finally{console.log('[PvE runtime]',JSON.stringify(await page.evaluate(()=>({trace:window.__pveTrace,portal:document.getElementById('tdCinematicEntrance').open,preparation:document.getElementById('sbArena').open,disabled:document.getElementById('sbArenaPrepare').disabled,status:document.getElementById('sbArenaStatus').textContent,mode:document.getElementById('sbArenaMode').value,battle:document.getElementById('tdBattle').open,busy:document.getElementById('tdBattle').dataset.busy,cards:window.tharisPublicCards.length}))))}
 });
 
-test('V2 private local duel and return', async ({page}) => {
+test('V2 lobby ends at mutual confirmation', async ({page}) => {
   await page.goto(url);
   await page.locator('nav a[href="#arena"]').click();
-  const f = page.frameLocator('#tdCinematicEntrance iframe');
-  const click = action => f.locator('[data-action="'+action+'"]').first().click();
-  await f.locator('#pvp').click();
-  await click('create');
-  await click('sol');
-  const code = await f.locator('#notice strong').textContent();
-  await click('seat1');
-  const invite = f.locator('#invite');
-  await invite.fill('wrong');
-  await invite.press('Enter');
-  await expect(f.locator('[role=alert]')).toContainText('inválido');
-  await invite.fill(code);
-  await invite.press('Enter');
-  await click('lua');
-  await click('ready');
-  await click('ready');
-  await expect(f.locator('#duel-title')).toHaveText('Duelo iniciado');
-  const slot = (action,index) => f.locator(`[data-action="${action}"][data-index="${index}"]`).click();
-  for (let turn=0; turn<30; turn++) {
-    await expect(f.locator('#notice .hand')).toHaveCount(0);
-    await click('reveal');
-    await expect(f.locator('#notice .hand')).not.toContainText(turn%2 ? 'Sol' : 'Lua');
-    if (turn<2) {
-      await slot('hand',0);
-      await slot('self',0);
-    }
-    if (turn===2 || turn===4) {
-      await slot('self',0);
-      await slot('enemy',0);
-    }
-    await click('pass');
+  const portal=page.frameLocator('#tdCinematicEntrance iframe');
+  await portal.locator('#pvp').click();
+  const a=portal.frameLocator('#notice iframe');
+  await a.locator('#name').fill('Ana');
+  const [b]=await Promise.all([page.context().waitForEvent('page'),a.locator('a').click()]);
+  await b.locator('#name').fill('Bruno');
+  const act=(who,action)=>who.locator('[data-act="'+action+'"]').click();
+  for (const mode of ['create','queue']) {
+    await act(a,mode);
+    if(mode==='create'){
+      await expect(a.locator('#code')).toHaveText(/^[A-F0-9]{6}$/);
+      await b.fill('#invite',await a.locator('#code').textContent());
+      await b.click('form button');
+    } else await act(b,'queue');
+    await expect(a.locator('#people')).toContainText('Bruno');
+    await expect(b.locator('#people')).toContainText('Ana');
+    await Promise.all([act(a,'accept'),act(b,'accept')]);
+    for(const who of [a,b]) await expect(who.locator('#title')).toHaveText('Encontro confirmado');
+    await act(a,'leave');
+    await expect(b.locator('#home')).toBeVisible();
   }
-  await expect(f.locator('#duel-title')).toHaveText('Vitória do Anfitrião');
-  await click('discard');
-  await click('back');
-  await f.locator('#close').click();
+  await b.close();
+  await portal.locator('#notice button').click();
+  await portal.locator('#close').click();
   await expect(page.locator('#tdCinematicEntrance')).not.toBeVisible();
 });
 

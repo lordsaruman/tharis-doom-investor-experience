@@ -8,7 +8,28 @@ const flags=$('flags'),fc=flags.getContext('2d'),source=new Image();source.src='
 const cloth=[[[239,37],[342,25],[336,320],[288,405],[244,304]],[[1307,30],[1405,30],[1403,306],[1368,402],[1313,319]],[[539,132],[565,145],[592,168],[578,172],[540,162]],[[613,195],[639,206],[669,231],[648,230],[613,222]],[[1011,190],[1032,190],[1052,180],[1050,210],[1012,214]],[[1128,119],[1147,124],[1166,116],[1162,143],[1128,147]]];
 function flagFrame(t){if(fc&&source.complete&&source.naturalWidth){const r=flags.getBoundingClientRect(),w=Math.round(r.width*devicePixelRatio),h=Math.round(r.height*devicePixelRatio);if(flags.width!==w||flags.height!==h){flags.width=w;flags.height=h}fc.clearRect(0,0,w,h);if(w&&h&&!reduced.matches&&!flags.classList.contains('off')){fc.save();fc.scale(w/1648,h/928);for(let i=0;i<cloth.length;i++){const p=cloth[i],xs=p.map(a=>a[0]),ys=p.map(a=>a[1]),x=Math.min(...xs),y=Math.min(...ys),bw=Math.max(...xs)-x,bh=Math.max(...ys)-y;fc.save();fc.beginPath();p.forEach(([a,b],j)=>j?fc.lineTo(a,b):fc.moveTo(a,b));fc.closePath();fc.clip();for(let k=0;k<bh;k+=2){const v=k/bh,shift=Math.sin(t*.002+i*1.7+v*7)*(i<2?2.5:1.4)*v;fc.drawImage(source,(x-4)*source.naturalWidth/1648,(y+k)*source.naturalHeight/928,(bw+8)*source.naturalWidth/1648,2*source.naturalHeight/928,x-4+shift,y+k,bw+8,2.2)}fc.restore()}fc.restore()}}requestAnimationFrame(flagFrame)}requestAnimationFrame(flagFrame);
 </script>
-<link rel="stylesheet" href="assets/js/duel-lobby.css">
-<script src="assets/js/arena-state.js"></script>
-<script src="assets/js/private-duel.js"></script>
-<script src="assets/js/duel-lobby.js"></script></html>
+<style>
+#notice{width:min(780px,95vw);height:min(720px,94dvh);max-height:94dvh;padding:0;background:#100d09}
+#notice[open]{display:flex;flex-direction:column}
+#notice iframe{border:0;flex:1;width:100%;min-height:0}
+#notice button{background:#221811;color:#ffdc9e;border:1px solid #916f40;font:16px Georgia;cursor:pointer}
+#notice::backdrop{background:#070503c9}
+</style>
+<script>
+const meeting=document.getElementById('notice');
+meeting.removeAttribute('aria-labelledby');
+meeting.setAttribute('aria-label','Encontro PvP');
+document.getElementById('pvp').onclick=()=>{
+  if(!meeting.firstChild){
+    const frame=document.createElement('iframe');
+    frame.title='Sala e pareamento';
+    frame.src='/lobby/index.html';
+    const back=document.createElement('button');
+    back.textContent='Voltar ao portal';
+    back.onclick=()=>meeting.close();
+    meeting.append(frame,back);
+  }
+  meeting.showModal();
+};
+meeting.onclose=()=>meeting.replaceChildren();
+</script></html>

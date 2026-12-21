@@ -2,6 +2,21 @@ const el=id=>document.getElementById(id);
 const button=a=>document.querySelector('[data-act="'+a+'"]');
 const key=sessionStorage.player ||= Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
 let state, busy=false, offline=false;
+const beta=location.pathname.startsWith('/lobby');
+let worker;
+function localRequest(body){
+  if(!window.SharedWorker)throw Error('unsupported');
+  worker ||= new SharedWorker('/lobby/shared.js','tharis-beta');
+  return new Promise((resolve,reject)=>{
+    const timer=setTimeout(()=>{worker=null;reject(Error('timeout'))},6000);
+    worker.port.onmessage=e=>{clearTimeout(timer);resolve(e.data)};
+    worker.port.postMessage({key,body});
+  });
+}
+if(beta){
+  document.body.style.backgroundImage='linear-gradient(#120a0555,#0c0703aa),url(/assets/arena/portal-v2/cenario_oficial.webp)';
+  el('scope').textContent='Beta local · Use duas abas no mesmo perfil do navegador. A sala desaparece ao fechar todas as abas.';
+}
 function render(s){
   const home=s.phase==='idle', offer=s.phase==='offer', done=s.phase==='confirmed';
   el('home').hidden=!home; el('meeting').hidden=home;
@@ -26,15 +41,16 @@ async function send(action='sync'){
   if(busy)return;
   busy=true;
   try{
-    const response=await fetch('/session',{method:'POST',headers:{'Content-Type':'application/json','X-Player':key},
-      body:JSON.stringify({action,id:state?.id,name:el('name').value,code:el('invite').value}),signal:AbortSignal.timeout(6000)});
-    const s=await response.json();
+    const body={action,id:state?.id,name:el('name').value,code:el('invite').value};
+    const s=beta ? await localRequest(body) : await (await fetch('/session',{
+      method:'POST',headers:{'Content-Type':'application/json','X-Player':key},
+      body:JSON.stringify(body),signal:AbortSignal.timeout(6000)})).json();
     if(offline||action!=='sync')el('error').textContent='';
     offline=false;
     if(s.error)el('error').textContent=s.error;
     else render(s);
   }catch{
-    offline=true;el('error').textContent='Conexão interrompida. Tentando reconectar…';
+    offline=true;el('error').textContent=beta?'Abra o Beta em uma janela normal do Chrome ou Edge para usar as salas.':'Conexão interrompida. Tentando reconectar…';
   }finally{busy=false}
 }
 document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>send(b.dataset.act));

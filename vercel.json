@@ -1,6 +1,6 @@
 {
   "framework": null,
-  "buildCommand": "python3 scripts/build-vercel-static.py",
+  "buildCommand": "node scripts/build-player-beta.cjs",
   "outputDirectory": "_site",
   "installCommand": "true"
 }
