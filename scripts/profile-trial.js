@@ -1,7 +1,9 @@
 // Included only in the player-beta Preview. No replay of stored history.
 (()=>{
  const legacy='https://tharis-doom-game-beta-csrgtcnql-thilord10-1225.vercel.app'
- const target=document.referrer&&new URL(document.referrer).origin===legacy?legacy:'https://tharis-doom-game-beta-pdmh4ljxr-thilord10-1225.vercel.app'
+ const previous=[legacy,'https://tharis-doom-game-beta-pdmh4ljxr-thilord10-1225.vercel.app']
+ const source=document.referrer&&new URL(document.referrer).origin
+ const target=previous.includes(source)?source:'https://tharis-doom-game-beta-futqd523e-thilord10-1225.vercel.app'
  if(location.origin!=='https://tharis-doom-player-beta-git-codex-player-beta-thilord10-1225.vercel.app'||
     !window.opener||new URLSearchParams(location.search).get('profileTrial')!=='1')return
  const parentWindow=window.opener
