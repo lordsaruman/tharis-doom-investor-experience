@@ -7,13 +7,13 @@ test('Preview pairs only with the profile and filters match data',()=>{
  const opener={postMessage:(msg,target)=>messages.push({msg,target})}
  const w={opener,location:{origin:'https://tharis-doom-player-beta-git-codex-player-beta-thilord10-1225.vercel.app',search:'?profileTrial=1'},
   addEventListener:(type,fn)=>listeners[type]=fn}
- const document={body:{append(){}},createElement(tag){
+ const document={referrer:'',body:{append(){}},createElement(tag){
   const el={style:{},append(){},remove(){}}
   if(tag==='button')buttons.push(el)
   return el
  }}
  vm.runInNewContext(fs.readFileSync(require.resolve('../scripts/profile-trial.js'),'utf8'),{
-  window:w,location:w.location,document,crypto:globalThis.crypto,URLSearchParams,
+  setTimeout,clearTimeout,window:w,location:w.location,document,crypto:globalThis.crypto,URLSearchParams,
   PrivateDuel:require('../assets/js/private-duel'),TharisArenaState:require('../assets/js/arena-state'),
   TharisArenaAI:require('../assets/js/arena-ai'),TharisArenaStatistics:require('../assets/js/arena-statistics')
  })
@@ -28,6 +28,7 @@ test('Preview pairs only with the profile and filters match data',()=>{
  const detail={...messages[2].msg.row,deckName:'private',summary:{...messages[2].msg.row.summary,sides:'private'}}
  listeners['tharis:arena-recorded']({detail:{...detail,mode:'tutorial'}})
  listeners['tharis:arena-recorded']({detail})
+ listeners.message({...hello,data:{type:'profile.receipt',key:'trial',id:detail.id,accepted:true}})
  assert.equal(messages.length,5)
  assert.ok(!JSON.stringify(messages).includes('private'))
  assert.ok(messages.every(m=>m.target===origin))

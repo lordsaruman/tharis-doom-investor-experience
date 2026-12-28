@@ -1,19 +1,30 @@
 // Included only in the player-beta Preview. No replay of stored history.
 (()=>{
- const target='https://tharis-doom-game-beta-csrgtcnql-thilord10-1225.vercel.app'
+ const legacy='https://tharis-doom-game-beta-csrgtcnql-thilord10-1225.vercel.app'
+ const target=document.referrer&&new URL(document.referrer).origin===legacy?legacy:'https://tharis-doom-game-beta-pdmh4ljxr-thilord10-1225.vercel.app'
  if(location.origin!=='https://tharis-doom-player-beta-git-codex-player-beta-thilord10-1225.vercel.app'||
     !window.opener||new URLSearchParams(location.search).get('profileTrial')!=='1')return
  const parentWindow=window.opener
  const send=data=>parentWindow.postMessage(data,target)
- let key=null
+ let key=null,pending=null,timer
+ function clearPending(){
+  if(timer)clearTimeout(timer)
+  pending=null
+ }
  const bar=document.createElement('aside')
  bar.style.cssText='position:fixed;bottom:0;right:0;z-index:2147483646;padding:8px;background:#160f09;color:#ffda83;border:1px solid #aa803f;font:14px Georgia'
  const label=document.createElement('span')
  function finish(row){
   if(!key||parentWindow.closed||!['free','pvp'].includes(row.mode))return
   const {id,finishedAt,mode,summary:{reason,winner,rounds}}=row
+  clearPending()
+  pending=id
+  timer=setTimeout(()=>{
+   pending=null
+   label.textContent='Sem confirmação · Confira o Perfil '
+  },8000)
   send({type:'arena.finished',key,row:{id,finishedAt,mode,summary:{reason,winner,rounds}}})
-  label.textContent=(mode==='free'?'PvE':'PvP')+' enviado · XP real desligado '
+  label.textContent=(mode==='free'?'PvE':'PvP')+' · Aguardando Perfil · XP real desligado '
  }
  // The online lobby has no combat yet. Resolve two simulated seats locally.
  function duel(mode){
@@ -54,7 +65,11 @@
  }
  window.addEventListener('message',e=>{
   if(e.origin!==target||e.source!==parentWindow||!e.data?.key)return
-  if(e.data.type==='profile.close'&&e.data.key===key){key=null;window.tharisProfileTrial=false;bar.remove()}
+  if(e.data.type==='profile.receipt'&&e.data.key===key&&pending&&e.data.id===pending){
+   clearPending()
+   label.textContent=(e.data.accepted?'Partida recebida':e.data.full?'Limite de 4 partidas':'Partida ignorada')+' · XP real desligado '
+  }
+  if(e.data.type==='profile.close'&&e.data.key===key){clearPending();key=null;window.tharisProfileTrial=false;bar.remove()}
   if(e.data.type==='profile.connect'){
    window.tharisProfileTrial=true
    key=e.data.key
